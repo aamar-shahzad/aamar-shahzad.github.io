@@ -30,6 +30,8 @@
 <p>I call the alternative tool-augmented generation, or just-in-time data fetching. The agent maps the question to one API endpoint, and the API returns exact, current data.</p>
 <figure class="dg wide"><div class="zones z3" role="group" aria-label="Retrieval works before the question: split, embed, store, then search. A tool works after the question: choose, call, answer."><div class="zone"><p class="zt">Before anyone asks</p><ul><li class=""><strong>Split and embed</strong><span>all documents or rows</span></li><li class="bad"><strong>Vector database</strong><span>a second copy of the data</span></li><li class="bad"><strong>Keep it up to date</strong><span>after every change</span></li></ul></div><div class="zone"><span class="zl">later</span><p class="zt">Question arrives</p><ul><li class=""><b class="n">1</b><strong>Find similar text</strong><span>good for documents</span></li><li class="key"><b class="n">2</b><strong>Or choose a tool</strong><span>good for live data</span></li></ul></div><div class="zone"><span class="zl">tool call</span><p class="zt">Live system</p><ul><li class="key"><b class="n">3</b><strong>Permission check</strong><span>for the signed-in user</span></li><li class=""><b class="n">4</b><strong>Query</strong><span>store 12, March</span></li><li class="key"><b class="n">5</b><strong>Exact answer</strong><span>total and row count</span></li></ul></div></div><figcaption>The first column is the cost of retrieval. With a tool, that column is empty.</figcaption></figure>
 <p>There is also a cost that is easy to miss. With a vector database you pay to embed the data before anyone has asked a question, and you pay again each time it changes. A tool costs nothing until someone asks.</p>
+<p>Ask how many are in stock at different times of the day:</p>
+<figure class="wide play" id="lab-stale" hidden></figure>
 <h2>Which one to use</h2>
 <div class="tw"><table><thead><tr><th>Question</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>What does our refund policy say?</td><td>Retrieval</td><td>The answer is a passage of text</td></tr><tr><td>How much did store 12 refund in March?</td><td>Tool</td><td>The answer is a number that changes</td></tr><tr><td>Which contracts mention late fees?</td><td>Retrieval, then a tool</td><td>Find by meaning, then list exactly</td></tr><tr><td>Is this item in stock?</td><td>Tool</td><td>A copy from last night is wrong today</td></tr></tbody></table></div>
 <p>The same choice as a set of questions:</p>
@@ -68,6 +70,7 @@ def refund_total(store, month):
 <p>Test the choice as well as the tool. Write twenty real questions, note the right tool for each one, and count how often the model picks it. When it picks wrong, change the description before you change the model.</p>
 <h2>What it costs you</h2>
 <p>The live system now gets the load, so slow endpoints make slow answers. Set a timeout and a rate limit. And if no tool fits a question, the agent must say so instead of picking the nearest one.</p>
+<script src="play.js"></script>
 
 <p>Next: <a href="smart-context.html">Smart context beats large context</a></p>
 

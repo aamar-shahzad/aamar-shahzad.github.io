@@ -122,6 +122,28 @@ ol li + li { margin-top: var(--space-xs); }
 .dg .one { stroke: #7b828c; stroke-width: 2; }
 .dg .two { stroke: var(--color-accent); stroke-width: 2; }
 
+[hidden] { display: none; }
+@media (min-width: 48rem) { #lab-wrap .pl { grid-template-columns: minmax(0, 1fr); } #lab-wrap .chips { max-width: 27rem; } }
+.chips.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chips.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chips span { padding: .4rem .5rem; text-align: center; line-height: 1.25; }
+.rng { display: grid; gap: .5rem; font-weight: 700; } .rng span { display: flex; justify-content: space-between; gap: 1rem; } .rng output { font-variant-numeric: tabular-nums; }
+.rng input { width: 100%; height: 2rem; margin: 0; accent-color: var(--color-accent); cursor: pointer; } .rng input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.play svg text { font-size: 13px; fill: var(--color-ink); } .play svg .small { font-size: 12px; fill: var(--color-muted); } .play .gone { opacity: 0; } .play svg .on { font-weight: 700; }
+.play .dot { stroke-width: 1.5; } .fit .dot { fill: #dbe2fb; stroke: var(--color-accent); } .hit .dot { stroke: var(--color-accent); }
+.play svg .miss text, .play svg .hit text { fill: #fff; } .play svg .num { font-size: 34px; fill: #fff; } .play svg .unit { font-size: 12px; fill: #fff; }
+.bar { transition: x .3s, y .3s, width .3s, height .3s, fill .3s; } .bar.hit { fill: var(--color-accent); } .bar.miss { fill: #b3261e; } .bar.soft { fill: #7b828c; }
+.axis { stroke: #7b828c; } .blob { stroke: none; transition: r .3s, fill .3s; } .blob.fit { fill: #b9c6f7; } .blob.miss { fill: #eab4b0; } .edge { fill: none; stroke: var(--color-ink); stroke-width: 2.5; transition: r .3s; }
+.tiny { fill: var(--color-accent); transition: cx .2s, cy .2s; } .tiny.miss { fill: #b3261e; } .ln { fill: none; stroke-width: 3; } .ln.old { stroke: #9aa0a8; } .ln.new { stroke: var(--color-accent); } .now { stroke: var(--color-ink); stroke-dasharray: 3 4; }
+.vm { fill: #eef1fd; stroke: var(--color-accent); stroke-width: 2; transition: fill .3s; } .vm.off { fill: #f3f4f6; stroke: #7b828c; stroke-dasharray: 4 5; }
+.play .dot, .play .dot + text { transition: cx .4s, cy .4s, fill .3s, stroke .3s; }
+.trail { display: grid; margin: 0; padding: 0; list-style: none; }
+.trail li { position: relative; margin: 0; padding: 0 0 1.1rem 2.6rem; } .trail li:last-child { padding-bottom: 0; } .trail b, .trail span { display: block; } .trail span { color: var(--color-ink-2); }
+.trail li::before { content: ""; position: absolute; z-index: 1; left: 0; top: .1rem; width: 1.5rem; height: 1.5rem; border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-accent); transition: background .3s, border-color .3s; }
+.trail li:not(:last-child)::after { content: ""; position: absolute; left: .68rem; top: 1.6rem; bottom: -.1rem; width: 3px; background: var(--color-accent); transition: background .3s; }
+.trail li.miss::before { border-color: #b3261e; background: #b3261e; } .trail li.miss::after, .trail li.off::after { background: #cfd3d9; }
+.trail li.soft::before { border-color: #7b828c; background: var(--color-paper); } .trail li.soft::after { background: #7b828c; }
+.trail li.off::before { border-color: #cfd3d9; background: #f3f4f6; } .trail li.off b, .trail li.off span { color: #6b7179; font-weight: 400; }
+
 .play { margin: var(--space-lg) 0 0; }
 .pl { display: grid; gap: var(--space-lg); align-items: center; }
 .play svg { display: block; width: 100%; max-width: 27rem; margin-inline: auto; }
@@ -151,8 +173,8 @@ line.miss { stroke: #b3261e; stroke-width: 4; } .miss .dot { fill: #b3261e; stro
 .play .num { font: 800 34px var(--font-display); fill: #fff; } .play .unit { font-size: 11px; fill: #fff; }
 @media (min-width: 48rem) { .live .pl { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl); } }
 @media (min-width: 60rem) { .play { width: 54rem; margin-left: calc((100% - 54rem) / 2); } }
-@media (prefers-reduced-motion: reduce) { .cell, .cell .dot, .cell text { transition: none; } }
-@media print { .play .ctl, .play .said { display: none; } }
+@media (prefers-reduced-motion: reduce) { .play *, .play *::before, .play *::after { transition: none !important; } .cell, .cell .dot, .cell text { transition: none; } }
+@media print { .play[id^="lab-"] { display: none; } .play .ctl, .play .said { display: none; } }
 
 @media (min-width: 60rem) { pre { width: fit-content; min-width: 100%; max-width: 54rem; } }
 .dg .ring { fill: none; stroke: var(--color-rule); }
