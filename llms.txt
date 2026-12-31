@@ -2,7 +2,7 @@
 
 > AI engineer and full stack developer in Ottawa, Canada. Builds LLM agents that hold up in production, and the product around them: interface, API, agent and cloud.
 
-- Current role: Full Stack Developer at Edge Signal, Ottawa, Canada, since March 2025
+- Current role: Senior Software Developer at Edge Signal, Ottawa, Canada, since March 2025
 - Experience: in software since 2018
 - Email: s_aamar@yahoo.com
 - [LinkedIn](https://linkedin.com/in/aamarshahzad): full work history
@@ -33,7 +33,7 @@
 
 ## Experience
 
-- Full Stack Developer, Edge Signal. Mar 2025 to now. Ottawa. Started the company's AI agent service and works across the stack. AI agents, image and video analysis, and evaluation, across interface, API and cloud. Python, TypeScript, React, Node.js, AWS.
+- Senior Software Developer, Edge Signal. Mar 2025 to now. Ottawa. Started the company's AI agent service and works across the stack. AI agents, image and video analysis, and evaluation, across interface, API and cloud. Python, TypeScript, React, Node.js, AWS.
 - Research Assistant and ML Developer, T-RIZE Lab, ÉTS. Jan 2023 to Jan 2025. Montreal. Federated learning research, with Python and PyTorch.
 - Senior Full Stack Developer, BCDapps. Jan 2021 to Dec 2022. Islamabad. E-commerce and smart contracts, with Next.js, NestJS, AWS and Solidity.
 - Full Stack Developer, 01 Hire. Nov 2020 to Dec 2021. Islamabad. Recruitment software, with Vue.js, NestJS, PostgreSQL and TensorFlow.
