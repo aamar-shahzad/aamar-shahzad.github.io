@@ -1,6 +1,6 @@
 # Aamar Shahzad
 
-> Aamar Shahzad is a Senior Software Developer in Ottawa: AI engineering, forward deployed and full stack work with Python, TypeScript, LangGraph and AWS.
+> Aamar Shahzad is a Senior Software Developer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.
 
 - Role: Senior Software Developer, Ottawa, Canada
 - In software since 2018
@@ -12,8 +12,8 @@
 
 - AI agents: Multi-agent orchestration, LangGraph, LangChain, Bedrock AgentCore
 - LLM evals: Evaluation frameworks, Golden datasets, Regression detection, Release gates
-- Forward deployed engineering: Working with customers, Requirements gathering, Rapid prototyping, Prototype to production, Clear communication
-- Full stack AI delivery: End to end ownership, API integration, Streaming chat, React and TypeScript
+- Rapid prototyping: Requirements gathering, Working with customers, Prototype to production
+- Full stack AI: Streaming chat, API integration, React, TypeScript, Python
 - Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
 - LLM observability: OpenTelemetry, Tracing, Token cost and latency
 - RAG and search: Vector search, pgvector, Pinecone
@@ -34,9 +34,17 @@
 ## Experience
 
 - 2025 to now: Senior Software Developer, Edge Signal, Ottawa
+  - Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers
+  - Test prompts and models on saved cases before release, and compare quality and cost
+  - Cut model cost and waiting time with prompt caching, model routing and batched queues
+  - Add human approval, access control and security scans to AI systems
 - 2023 to 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
+  - Researched federated learning that keeps each party's data private, using Intel SGX
+  - Built prototypes with PyTorch and Docker, and published and presented the work
 - 2022 to 2023: Software Engineer, BCDapps, Islamabad
+  - Built and shipped web applications with Node.js, GraphQL and TypeScript
 - 2021 to 2022: Software Engineer, 01 Hire, Islamabad
+  - Developed Node.js backend services, connected outside APIs and deployed to AWS
 - 2018 to 2020: Junior Software Developer, Business Incubation Centre, Islamabad
 
 ## Education

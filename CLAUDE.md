@@ -21,10 +21,10 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
 - Use colours and fonts only through the tokens in `:root`. No gradients, glows or decorative images.
 - No videos.
-- Large type is for what Aamar can do, in the words AI job posts use, with the tools under it. Common tools go in the small list. Add a skill only if it is true.
+- Large type is for what Aamar can do, in words the market knows, with the tools under it. A job title is not a skill, and job-post filler such as "clear communication" stays out. Common tools go in the small list. Add a skill only if it is true.
 - Blue is the only colour: the first screen and links on hover. No slogans; the first screen is the name and one plain sentence.
-- Keep the page short: skills, experience, education, notes and contact. One line per job. No projects, no case studies and no hiring call.
-- About the current employer, show only the job title, company name, city and years. Never describe its products, features or systems.
+- Keep the page short: skills, experience, education, notes and contact. One line per job, plus at most four short lines on the kind of work. No projects, no case studies and no hiring call.
+- About the current employer, show the job title, company name, city, years and the general kind of work any engineer could describe. Never name or describe its products, features, customers, internal systems or numbers.
 - A diagram is inline SVG inside a `<figure>` with a caption, with labelled arrows, and shows one idea.
 - Text contrast meets WCAG AA, every link and button has a visible focus style, and the page works from 320px to 1920px wide without sideways scrolling.
 
