@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools instead of retrieval for live data</title>
+<meta name="description" content="For data in databases and APIs, an agent should call tools, not search embeddings.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>Tools instead of retrieval for live data</h1>
+<p class="meta"><span class="draft">Draft</span> First posted on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> in 2026</p>
+
+<p>The standard way to ground an agent is to chunk the data, embed it, store it in a vector database and run a similarity search. For documents this works. For data that lives in production databases and APIs, it is the wrong tool.</p>
+<p>Vector search finds what is similar, not what is correct. You also pay to embed data before you know what anyone will ask.</p>
+
+<h2>Stop retrieving, start executing</h2>
+<p>I call the alternative tool-augmented generation, or just-in-time data fetching. The live systems become tools. The user asks a question, the agent maps it to one precise API endpoint, and the API returns exact, current data.</p>
+<ul>
+<li><strong>No embeddings and no syncing.</strong> There is no second copy of the data to drift. When the database changes, the agent knows at once.</li>
+<li><strong>Code handles the data.</strong> The raw response goes to a code sandbox that filters and computes. The model receives one short, clean answer.</li>
+</ul>
+
+<figure class="dg"><div class="pair"><div><p class="dg-t">Retrieval</p><svg viewBox="0 0 320 268" role="img" aria-label="With retrieval, data is copied into a vector database ahead of time, and the model answers from similar fragments." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Tables and documents</text><text class="s" x="34" y="52">copied ahead of time</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">chunk, embed, sync</text><rect x="20" y="108" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="130">Vector database</text><text class="s" x="34" y="148">a second copy that can go stale</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">similar chunks</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">answers from fragments</text></svg></div><div><p class="dg-t">Tools</p><svg viewBox="0 0 320 268" role="img" aria-label="With tools, the agent calls one API on the live system as the user and gets exact, current data." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Agent</text><text class="s" x="34" y="52">maps the question to one tool</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">API call, as the user</text><rect x="20" y="108" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="130">Live system</text><text class="s" x="34" y="148">the source of truth</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">exact, current data</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">explains the result</text></svg></div></div><figcaption>Retrieval answers from a copy made earlier. A tool call asks the live system at the moment of the question.</figcaption></figure>
+
+<h2>How to build it</h2>
+<ul>
+<li><strong>Turn APIs into tools.</strong> Give your existing endpoints clear schemas.</li>
+<li><strong>Route by intent.</strong> An orchestration layer such as LangGraph makes sure each question triggers the right tool.</li>
+<li><strong>Wrap every tool with authorization.</strong> The agent can only do what the user is allowed to do.</li>
+</ul>
+
+<h2>When to keep retrieval</h2>
+<p>For unstructured text such as PDFs and wikis, keep retrieval. For metrics, inventory and database lookups, use tools.</p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+</body>
+</html>

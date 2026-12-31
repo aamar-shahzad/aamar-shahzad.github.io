@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent design is loss minimization at runtime</title>
+<meta name="description" content="An agent loop has the same structure as training a model, except it optimises while it runs.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>Agent design is loss minimization at runtime</h1>
+<p class="meta"><span class="draft">Draft</span> First posted on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> in 2026</p>
+
+<p>Building a good agent is an optimisation problem as much as a software problem. An agent loop has the same structure as training a model, except that the optimisation happens while the agent runs.</p>
+
+<h2>How the two map</h2>
+<ul>
+<li><strong>Forward pass.</strong> A model predicts a token. An agent produces a reasoning trace and an intended tool action.</li>
+<li><strong>Feedback.</strong> Training compares predictions with a fixed dataset. An agent acts on real systems and gets noisy, real feedback.</li>
+<li><strong>Backward pass.</strong> Training updates weights with gradient descent. An agent reflects, tracks its state and corrects its course for the next turn.</li>
+</ul>
+
+<figure class="dg"><svg viewBox="0 0 412 268" role="img" aria-label="An agent plans an action, runs it on real systems, gets a result or an error, reflects on it, and starts the next turn." style="max-width:412px"><rect x="112" y="12" width="280" height="52" rx="4"/><text class="t" x="126" y="34">Plan</text><text class="s" x="126" y="52">reasoning and the next action</text><line x1="252.0" y1="64" x2="252.0" y2="99"/><polygon points="247.0,98 257.0,98 252.0,106"/><text class="e" x="264.0" y="90.0">action</text><rect x="112" y="108" width="280" height="52" rx="4"/><text class="t" x="126" y="130">Real systems</text><text class="s" x="126" y="148">APIs and databases</text><line x1="252.0" y1="160" x2="252.0" y2="195"/><polygon points="247.0,194 257.0,194 252.0,202"/><text class="e" x="264.0" y="186.0">result or error</text><rect x="112" y="204" width="280" height="52" rx="4" class="key"/><text class="t" x="126" y="226">Reflect</text><text class="s" x="126" y="244">compare with the goal, update state</text><polyline points="112,230.0 14,230.0 14,38.0 103,38.0"/><polygon points="102,33.0 102,43.0 110,38.0"/><text class="e" x="22" y="138.0">next turn</text></svg><figcaption>One turn of an agent. The step marked in blue does the job that the weight update does in training.</figcaption></figure>
+
+<h2>What this changes</h2>
+<p>An agent’s result depends on how well it recovers from errors in its environment over several turns.</p>
+<p>So I do not treat agents as fixed pipelines. I treat them as closed-loop control systems. For a higher success rate, upgrading the model is not enough: build a tighter loop for correcting state.</p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+</body>
+</html>

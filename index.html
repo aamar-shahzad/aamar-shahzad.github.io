@@ -3,153 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aamar Shahzad, full stack developer</title>
-<meta name="description" content="Aamar Shahzad is a full stack developer in Canada who builds web apps, AI agents and the cloud systems they run on.">
+<title>Aamar Shahzad, AI engineer and full stack developer</title>
+<meta name="description" content="Aamar Shahzad is a full stack developer in Canada who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/">
+<link rel="alternate" type="text/plain" href="https://aamar-shahzad.github.io/llms.txt" title="Profile as plain text">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Aamar Shahzad, AI engineer and full stack developer">
+<meta property="og:description" content="Aamar Shahzad is a full stack developer in Canada who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-:root{color-scheme:light;--paper:#fff;--ink:#16211e;--soft:#51605b;--line:#d5dcd9;--cloth:#0f3b31;--cloth-text:#d5e6df;--mark:#d8202c;--gut:clamp(16px,4vw,56px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-img{display:block;width:100%;height:auto}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:3px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
-h1{font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
-h2{font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
-h3{font-weight:700;font-size:20px;line-height:1.25}
-.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
-
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 24px;padding-block:22px}
-.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
-.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px}
-.top nav a:hover{text-decoration:underline}
-
-/* The opening sentence, marked up like a reviewed screenshot */
-.hero{padding-block:clamp(36px,6vw,88px) clamp(64px,8vw,112px)}
-.say{display:grid;gap:clamp(10px,1.6vw,22px)}
-.say li{display:grid;grid-template-columns:max-content minmax(40px,1fr) clamp(190px,21vw,17em);gap:20px;align-items:center}
-.big{font-weight:800;font-size:clamp(40px,5.25vw,78px);line-height:1.12;letter-spacing:-.045em}
-.big mark{background:none;color:inherit;display:inline-block;border:4px solid var(--mark);padding:0 .14em .06em;margin-inline:.02em}
-.arrow{position:relative;height:4px;background:var(--mark);transform-origin:right}
-.arrow::before{content:"";position:absolute;left:1px;top:50%;width:15px;height:15px;border:solid var(--mark);border-width:0 0 4px 4px;transform:translateY(-50%) rotate(45deg)}
-.note{font-size:17px;line-height:1.42}
-.note b{display:block}
-.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:clamp(36px,4.5vw,64px)}
-.acts a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
-.acts .main{background:var(--cloth);color:#fff;padding:0 22px;text-decoration:none;border-radius:4px}
-.acts .main:hover{background:#0a2b23}
-
-.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:16px clamp(24px,5vw,80px)}
-.study{background:var(--cloth);color:#fff;padding-block:clamp(64px,8vw,120px)}
-.study p{color:var(--cloth-text);max-width:60ch}
-.study .head{margin-bottom:52px}
-.study .head p+p{margin-top:14px}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr) 72px minmax(0,1fr);align-items:center}
-.flow li>b{display:block;font-size:20px;line-height:1.25;margin-bottom:6px}
-.flow li{color:var(--cloth-text);font-size:16px;line-height:1.45}
-.flow b{color:#fff}
-.box{border:2px solid #7fae9f;padding:22px;height:100%}
-.flow svg{display:block;width:44px;margin:auto;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-
-.past{padding-block:clamp(64px,8vw,120px)}
-.past h2{margin-bottom:32px}
-.past li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,8fr);gap:6px 32px;padding-block:22px;border-top:1px solid var(--line)}
-.past .when{color:var(--soft);font-variant-numeric:tabular-nums}
-.past h3+p{color:var(--soft)}
-.past h2.edu{margin-top:72px}
-
-.end{border-top:1px solid var(--line);padding-block:clamp(64px,8vw,120px) 48px}
-.end .mail{display:inline-block;margin-top:18px;font-weight:800;font-size:clamp(26px,5.6vw,76px);line-height:1.1;letter-spacing:-.035em;color:var(--mark);text-decoration-thickness:.05em}
-.end p{margin-top:28px;display:flex;gap:28px;font-weight:700}
-.end p a{display:inline-flex;align-items:center;min-height:44px}
-
-@media(max-width:900px){
- .say{gap:26px}
- .say li{grid-template-columns:minmax(0,1fr);gap:12px}
- .say li:last-child{margin-top:-8px}
- .arrow{display:none}
- .note{border-left:4px solid var(--mark);padding-left:14px;max-width:30em}
- .big{font-size:clamp(26px,7.7vw,64px)}
- .big mark{border-width:3px}
- .head,.flow,.past li{grid-template-columns:minmax(0,1fr)}
- .flow svg{transform:rotate(90deg);margin-block:14px}
+:root {
+  color-scheme: light;
+  --color-key-edge: #81878d; --color-tab-edge: #5b6d89;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(98.6% 0.005 250); --color-paper-2: oklch(96.2% 0.008 252); --color-paper-3: oklch(93% 0.011 252);
+  --color-ink: oklch(21% 0.028 262); --color-ink-2: oklch(36% 0.022 260); --color-muted: oklch(50% 0.018 258);
+  --color-rule: oklch(90% 0.009 252); --color-rule-2: oklch(83% 0.012 252);
+  --color-graphite: oklch(21% 0.024 262); --color-graphite-2: oklch(26.5% 0.026 262); --color-graphite-ink: oklch(93% 0.010 250); --color-graphite-muted: oklch(69% 0.022 256);
+  --color-accent: oklch(52% 0.19 258); --color-accent-2: oklch(76% 0.13 254); --color-accent-wash: oklch(95% 0.028 256); --color-accent-ink: oklch(98.6% 0.005 250); --color-focus: oklch(52% 0.19 258);
+  --color-accent-deep: oklch(43% 0.2 262); --color-accent-edge: oklch(39% 0.16 260);
+  --color-glyph-1: oklch(89% 0.025 254); --color-glyph-2: oklch(81% 0.045 255); --color-glyph-3: oklch(70% 0.085 256); --color-glyph-4: oklch(60% 0.13 257);
+  --color-graphite-glyph-1: oklch(33% 0.03 262); --color-graphite-glyph-2: oklch(41% 0.05 260); --color-graphite-glyph-3: oklch(53% 0.1 258);
+  --color-key-face: oklch(99.4% 0.003 250); --color-key-edge: oklch(80% 0.016 254);
+  --font-display: "Familjen Grotesk", system-ui, sans-serif; --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px;
+  --cell-w: 8px; --cell-h: 16px; --cut: 8px; --cut-l: 16px;
+  --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);
+  --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.9);
+  --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+  --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+  --tracking-display: -0.028em; --display-weight: 600;
 }
-@media(prefers-reduced-motion:no-preference){
- .arrow{animation:draw .5s cubic-bezier(.2,.7,.2,1) both}
- li:nth-child(1) .arrow{animation-delay:.3s}li:nth-child(2) .arrow{animation-delay:.6s}li:nth-child(3) .arrow{animation-delay:.9s}
- @keyframes draw{from{transform:scaleX(0)}}
+:root { --color-error-on-graphite: oklch(74% 0.15 25); --text-head: 2.5rem; --container: 1200px; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: duotone graphite paper */
+[data-slot]:has(> img) { isolation: isolate; background: var(--color-paper); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+[data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+[data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-graphite); mix-blend-mode: lighten; pointer-events: none; }
+
+/* page */
+a { text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--color-accent); }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+dl, dd, figure { margin: 0; }
+h2 { font-size: var(--text-head); }
+h3 { font-size: var(--text-lg); line-height: 1.3; }
+code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
+
+.hero { padding-block: var(--space-xl); }
+.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns) var(--space-2xl); align-items: start; }
+.hero h1 { font-size: var(--text-display-s); }
+.role { margin-top: var(--space-xs); font: 500 var(--text-lg)/1.4 var(--font-display); }
+.now { margin-top: var(--space-2xs); color: var(--color-ink); font-weight: 500; }
+.intro { margin-top: var(--space-md); max-width: 36em; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.keys { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.key { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-key-face); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-key); transition: transform var(--dur-micro) var(--ease-out); }
+.key:hover { transform: translateY(-1px); }
+.key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+.key:not(.key--primary) { border-color: var(--color-key-edge); }
+.key--primary { background: var(--color-accent); border-color: var(--color-accent-edge); color: var(--color-accent-ink); box-shadow: var(--shadow-key-accent); }
+
+.cut { border-radius: var(--radius-card); }
+@supports (corner-shape: bevel) { .cut { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; } }
+
+.skills { padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
+.skills h2 { font-size: var(--text-lg); }
+.stack { margin-top: var(--space-xs); }
+.stack div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.stack dt { font: 500 var(--text-md)/1.55 var(--font-display); }
+.stack dd { color: var(--color-ink-2); }
+
+.side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); align-items: start; }
+.work { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.work .side > h2 { padding-top: var(--space-sm); }
+.jobs li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--space-2xs) var(--gap-columns); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.jobs li:first-child { border-top: 0; }
+.jobs li > span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.jobs h3 { font-weight: 600; }
+.jobs p { color: var(--color-muted); }
+.jobs .scope { margin-top: var(--space-2xs); max-width: 36em; color: var(--color-ink-2); }
+
+.block { padding-top: var(--section-gap-s); }
+.note-line { margin-top: var(--space-sm); color: var(--color-muted); max-width: 30ch; }
+.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); }
+.posts li { display: flex; flex-direction: column; min-height: 11rem; padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
+.posts h3 { font-size: var(--text-title); font-weight: 600; }
+.posts li { position: relative; }
+.posts h3 a { display: inline-block; padding-block: var(--space-2xs); }
+.posts h3 a::after { content: ""; position: absolute; inset: 0; }
+.posts p { margin-top: var(--space-sm); color: var(--color-ink-2); }
+.posts span { margin-top: auto; padding-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+
+
+.parts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); padding: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.school { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.school li { border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-md); }
+.school p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.school span { display: block; margin-top: var(--space-2xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.close { margin-top: var(--section-gap-s); padding-block: var(--section-gap-s) var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
+.close .say { margin-top: var(--space-lg); max-width: 26em; font: 500 var(--text-2xl)/1.35 var(--font-display); letter-spacing: var(--tracking-display); overflow-wrap: break-word; }
+
+@media (max-width: 60rem) {
+  .hero .container, .side { grid-template-columns: minmax(0, 1fr); }
+  .work .side > h2 { padding-top: 0; }
+  .posts { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-lg); }
+  .posts li { min-height: 0; }
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width: 40rem) {
+  .school, .jobs li, .parts li { grid-template-columns: minmax(0, 1fr); }
+  .parts li { gap: var(--space-xs); padding-inline: 0; }
+  .hero { padding-block: var(--space-lg); }
+  .keys li:first-child { flex-basis: 100%; }
+  .skills { padding-inline: var(--space-md); }
+  .stack div { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-xs); }
+  .close .say { font-size: var(--text-xl); }
+  .say a { padding-block: var(--space-sm); }
+}
+.say a { text-decoration-color: var(--color-muted); }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://aamar-shahzad.github.io/",
+   "url": "https://aamar-shahzad.github.io/",
+   "name": "Aamar Shahzad, AI engineer and full stack developer",
+   "inLanguage": "en",
+   "dateModified": "2026-12-31",
+   "mainEntity": {
+    "@id": "https://aamar-shahzad.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://aamar-shahzad.github.io/#person",
+   "name": "Aamar Shahzad",
+   "givenName": "Aamar",
+   "familyName": "Shahzad",
+   "jobTitle": "Full Stack Developer",
+   "description": "Aamar Shahzad is a full stack developer in Canada who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.",
+   "url": "https://aamar-shahzad.github.io/",
+   "email": "mailto:s_aamar@yahoo.com",
+   "sameAs": [
+    "https://github.com/aamar-shahzad",
+    "https://linkedin.com/in/aamarshahzad"
+   ],
+   "workLocation": {
+    "@type": "Place",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Ottawa",
+     "addressRegion": "ON",
+     "addressCountry": "CA"
+    }
+   },
+   "knowsAbout": [
+    "LLM agents",
+    "Serverless",
+    "Multi-agent systems",
+    "Amazon SQS",
+    "AWS Lambda",
+    "Amazon Bedrock AgentCore",
+    "Amazon Bedrock",
+    "AI agents",
+    "LLM evaluation",
+    "Multimodal AI",
+    "Computer vision",
+    "Human in the loop",
+    "Prompt engineering",
+    "AI cost and latency",
+    "AI privacy and security",
+    "Event-driven architecture",
+    "LangGraph",
+    "LangChain",
+    "PyTorch",
+    "Federated learning",
+    "TypeScript",
+    "Python",
+    "C++",
+    "Solidity",
+    "React",
+    "Next.js",
+    "Node.js",
+    "NestJS",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "PostgreSQL",
+    "MongoDB"
+   ],
+   "worksFor": {
+    "@type": "OrganizationRole",
+    "roleName": "Full Stack Developer",
+    "startDate": "2025-03",
+    "worksFor": {
+     "@type": "Organization",
+     "name": "Edge Signal",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ottawa",
+      "addressCountry": "CA"
+     }
+    }
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "École de technologie supérieure"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Quaid-e-Azam University"
+    },
+    {
+     "@type": "Organization",
+     "name": "T-RIZE Lab, ÉTS",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Montreal",
+      "addressCountry": "CA"
+     }
+    },
+    {
+     "@type": "Organization",
+     "name": "BCDapps",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Islamabad",
+      "addressCountry": "PK"
+     }
+    },
+    {
+     "@type": "Organization",
+     "name": "01 Hire",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Islamabad",
+      "addressCountry": "PK"
+     }
+    },
+    {
+     "@type": "Organization",
+     "name": "Business Incubation Centre, Quaid-e-Azam University",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Islamabad",
+      "addressCountry": "PK"
+     }
+    }
+   ],
+   "hasCredential": [
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "M.Sc. in Information Technology Engineering",
+     "credentialCategory": "degree",
+     "recognizedBy": {
+      "@type": "CollegeOrUniversity",
+      "name": "École de technologie supérieure"
+     }
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "B.Sc. in Information Technology",
+     "credentialCategory": "degree",
+     "recognizedBy": {
+      "@type": "CollegeOrUniversity",
+      "name": "Quaid-e-Azam University"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
-<header class="top wrap">
-  <h1>Aamar Shahzad</h1>
-  <nav aria-label="Page"><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<main id="main">
+<header class="hero">
+<div class="container">
+<div>
+<h1>Aamar Shahzad</h1>
+<p class="role">AI engineer and full stack developer, Ottawa, Canada</p>
+<p class="now">In software since 2018, now at Edge Signal.</p>
+<p class="intro">I build AI agents where the model plans and code does the work: they call tools and run code instead of guessing. I build the whole product around them, from interface to cloud.</p>
+<ul class="keys"><li><a class="key key--primary" href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a></li><li><a class="key" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a></li><li><a class="key" href="https://github.com/aamar-shahzad">GitHub</a></li></ul>
+</div>
+<div class="skills cut"><h2>Skills</h2>
+<dl class="stack"><div><dt>Agents</dt><dd>LLM agents, multi-agent systems, LangGraph, LangChain</dd></div><div><dt>Serving</dt><dd>AWS Bedrock, Bedrock AgentCore, Lambda, SQS</dd></div><div><dt>Evaluation</dt><dd>Test sets from real cases, run replay, cost and latency tracking</dd></div><div><dt>Languages and web</dt><dd>Python, TypeScript, React, Next.js, Node.js</dd></div><div><dt>Cloud and data</dt><dd>AWS, CDK, Docker, Kubernetes, PostgreSQL, MongoDB</dd></div></dl></div>
+</div>
 </header>
-
-<main>
-<section class="hero wrap">
-  <ul class="say">
-    <li><span class="big">I build <mark>web apps</mark></span><span class="arrow" aria-hidden="true"></span><p class="note"><b>Full stack, start to finish</b>TypeScript, React, Next.js, Node.js, NestJS and PostgreSQL</p></li>
-    <li><span class="big">and <mark>AI agents</mark>,</span><span class="arrow" aria-hidden="true"></span><p class="note"><b>Grounded in research</b>Python, LangChain and PyTorch</p></li>
-    <li><span class="big">plus the <mark>cloud systems</mark></span><span class="arrow" aria-hidden="true"></span><p class="note"><b>Built to scale</b>AWS, Docker, Kubernetes and Terraform</p></li>
-    <li><span class="big">they run on.</span></li>
-  </ul>
-  <div class="acts">
-    <a class="main" href="mailto:s_aamar@yahoo.com">Email me</a>
-    <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a>
-    <a href="https://github.com/aamar-shahzad">GitHub</a>
-  </div>
-</section>
-
-<section class="study" id="research">
-  <div class="wrap">
-    <div class="head">
-      <h2>Training one model together without sharing the data</h2>
-      <div>
-        <p>My master’s thesis at École de technologie supérieure in Montreal covers federated learning for groups that need a shared model but can’t show each other their data.</p>
-        <p>It combines secure hardware with a shared ledger, so members don’t have to trust one another.</p>
-      </div>
-    </div>
-    <ol class="flow">
-      <li class="box"><b>Each member</b>Trains on its own data. The data never leaves.</li>
-      <li aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M2 12H40M30 3l10 9-10 9"/></svg></li>
-      <li class="box"><b>Secure hardware</b>Handles the model updates where no member can look inside.</li>
-      <li aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M2 12H40M30 3l10 9-10 9"/></svg></li>
-      <li class="box"><b>Shared ledger</b>Records the updates, so every member can check them.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="past wrap" id="experience">
-  <h2>Experience</h2>
-  <ul>
-    <li><span class="when">Mar 2025 to now</span><div><h3>Full Stack Developer</h3><p>Edge Signal, Ottawa</p></div><p>Full stack development, with Next.js, React, Node.js, AWS, Docker and Kubernetes.</p></li>
-    <li><span class="when">Jan 2023 to Jan 2025</span><div><h3>Graduate Research Assistant and ML Developer</h3><p>T-RIZE Lab, ÉTS, Montreal</p></div><p>Federated learning research, with Python, PyTorch, Solidity, Intel SGX and Kubernetes.</p></li>
-    <li><span class="when">Jan 2021 to Dec 2022</span><div><h3>Senior Full Stack Developer</h3><p>BCDapps, Islamabad</p></div><p>E-commerce and smart contracts, with Next.js, NestJS, AWS, PostgreSQL and Solidity.</p></li>
-    <li><span class="when">Nov 2020 to Dec 2021</span><div><h3>Full Stack Developer</h3><p>01 Hire, Islamabad</p></div><p>Recruitment software, with Vue.js, Next.js, NestJS, PostgreSQL and TensorFlow.</p></li>
-    <li><span class="when">Sep 2018 to Oct 2020</span><div><h3>Junior Software Developer</h3><p>Business Incubation Centre, Quaid-e-Azam University</p></div><p>Financial analytics, with C++, React and Firebase.</p></li>
-  </ul>
-  <h2 class="edu">Education</h2>
-  <ul>
-    <li><span class="when">2023 to 2025</span><div><h3>M.Sc. in Information Technology Engineering</h3></div><p>École de technologie supérieure, Montreal</p></li>
-    <li><span class="when">2017 to 2021</span><div><h3>B.Sc. in Information Technology</h3></div><p>Quaid-e-Azam University, Islamabad</p></li>
-  </ul>
-</section>
+<!-- Current job: it is named in the header and in the first row of Experience -->
+<section id="experience"><div class="container"><div class="work"><div class="side"><h2>Experience</h2><ol class="jobs"><li><span>Mar 2025 to now</span><div><h3>Full Stack Developer, Edge Signal</h3><p>Ottawa</p><p class="scope">Started the company’s AI agent service and work across the stack: agents, backend and frontend.</p></div></li><li><span>Jan 2023 to Jan 2025</span><div><h3>Research Assistant and ML Developer, T-RIZE Lab, ÉTS</h3><p>Montreal</p></div></li><li><span>Jan 2021 to Dec 2022</span><div><h3>Senior Full Stack Developer, BCDapps</h3><p>Islamabad</p></div></li><li><span>Nov 2020 to Dec 2021</span><div><h3>Full Stack Developer, 01 Hire</h3><p>Islamabad</p></div></li><li><span>Sep 2018 to Oct 2020</span><div><h3>Junior Software Developer, Business Incubation Centre</h3><p>Islamabad</p></div></li></ol></div></div></div></section>
+<section class="block" id="writing"><div class="container"><h2>Writing</h2>
+<ol class="posts"><li class="cut"><h3><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></h3><p>The model plans, and code in a sandbox does the work</p><span>Draft</span></li><li class="cut"><h3><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></h3><p>Why agents should call APIs, not search embeddings</p><span>Draft</span></li><li class="cut"><h3><a href="notes/smart-context.html">Smart context beats large context</a></h3><p>Managing context matters more than a bigger window</p><span>Draft</span></li><li class="cut"><h3><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></h3><p>An agent loop is a model that learns while it runs</p><span>Draft</span></li></ol></div></section>
+<section class="block" id="research"><div class="container side"><div><h2>Research</h2><p class="note-line">My master’s thesis at École de technologie supérieure: how groups can train one shared model without pooling their data.</p></div>
+<ul class="parts" aria-label="Outline of the thesis system"><li><div><code>member_a</code> <code>member_b</code> <code>member_c</code></div><span>train on their own data</span></li><li><div><code>secure_hardware</code></div><span>combines the updates only</span></li><li><div><code>shared_ledger</code></div><span>records each update</span></li></ul></div></section>
+<section class="block" id="education"><div class="container side"><h2>Education</h2>
+<ol class="school"><li><h3>M.Sc. in Information Technology Engineering</h3><p>École de technologie supérieure, Montreal</p><span>2023 to 2025</span></li><li><h3>B.Sc. in Information Technology</h3><p>Quaid-e-Azam University, Islamabad</p><span>2017 to 2021</span></li></ol></div></section>
 </main>
-
-<footer class="end wrap" id="contact">
-  <h2>Hiring? Write to me.</h2>
-  <a class="mail" href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>
-  <p><a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a href="https://github.com/aamar-shahzad">GitHub</a></p>
-</footer>
-
+<footer class="close"><section id="contact"><div class="container"><h2>Contact</h2><p class="say">Hiring for agent or full stack work? Write to <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>, or find me on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> and <a href="https://github.com/aamar-shahzad">GitHub</a>.</p></div></section></footer>
 </body>
 </html>

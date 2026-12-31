@@ -1,0 +1,45 @@
+# Aamar Shahzad
+
+> AI engineer and full stack developer in Ottawa, Canada. Builds LLM agents that hold up in production, and the product around them: interface, API, agent and cloud.
+
+- Current role: Full Stack Developer at Edge Signal, Ottawa, Canada, since March 2025
+- Experience: in software since 2018
+- Email: s_aamar@yahoo.com
+- [LinkedIn](https://linkedin.com/in/aamarshahzad): full work history
+- [GitHub](https://github.com/aamar-shahzad): developer tools, AI experiments and apps
+- [Website](https://aamar-shahzad.github.io/)
+
+## What Aamar works on
+
+- Multi-agent systems: a supervisor delegates to specialist agents, with memory and a step that asks the user when a request is unclear
+- Multimodal AI: computer vision models combined with language models for images and video
+- Agent design: Single and multi-agent systems that use tools, memory and human review.
+- Evaluation: Testing prompt and model changes on known cases before release.
+- Reliability: Agents that keep working when a model is slow, wrong or unavailable.
+- Cost and speed: Keeping model spend and response time under control.
+- Privacy and security: Keeping private data out of logs, and limiting what an agent can reach.
+- Product engineering: Full stack delivery: interface, API, data and cloud.
+
+## Skills
+
+- Agents: LLM agents, multi-agent systems, LangGraph, LangChain, prompt design
+- Serving: AWS Bedrock, Bedrock AgentCore, Lambda, SQS
+- Evaluation: test sets from real cases, run replay, cost and latency tracking
+- Machine learning: PyTorch, computer vision, federated learning
+- Languages: Python, TypeScript, C++, Solidity
+- Web: React, Next.js, Node.js, NestJS
+- Cloud: AWS Lambda, SQS and CDK (serverless), Docker, Kubernetes, Terraform
+- Data: PostgreSQL, MongoDB
+
+## Experience
+
+- Full Stack Developer, Edge Signal. Mar 2025 to now. Ottawa. Started the company's AI agent service and works across the stack. AI agents, image and video analysis, and evaluation, across interface, API and cloud. Python, TypeScript, React, Node.js, AWS.
+- Research Assistant and ML Developer, T-RIZE Lab, ÉTS. Jan 2023 to Jan 2025. Montreal. Federated learning research, with Python and PyTorch.
+- Senior Full Stack Developer, BCDapps. Jan 2021 to Dec 2022. Islamabad. E-commerce and smart contracts, with Next.js, NestJS, AWS and Solidity.
+- Full Stack Developer, 01 Hire. Nov 2020 to Dec 2021. Islamabad. Recruitment software, with Vue.js, NestJS, PostgreSQL and TensorFlow.
+- Junior Software Developer, Business Incubation Centre, Quaid-e-Azam University. Sep 2018 to Oct 2020. Islamabad. Financial analytics, with C++, React and Firebase.
+
+## Education
+
+- M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal, 2023 to 2025. Thesis on federated learning: training one shared model without pooling data.
+- B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad, 2017 to 2021
