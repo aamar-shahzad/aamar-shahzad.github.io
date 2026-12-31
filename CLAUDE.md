@@ -6,7 +6,7 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 
 - `index.html`: the profile page. All its CSS is in one `<style>` block.
 - `notes/*.html` and `notes/note.css`: short notes linked from the Notes section.
-- `media/`: the picture shown when a link to the site is shared, and the project pictures.
+- `media/`: the picture shown when a link to the site is shared.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.
 - `profile.html`: a redirect kept for old links.
@@ -20,7 +20,9 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
 - Use colours and fonts only through the tokens in `:root`. No gradients, glows or decorative images.
 - No videos.
-- Orange marks what a model or an outside party said; blue marks what code did or checked. Do not use either as decoration.
+- Orange and blue appear only in the headline.
+- Keep the page short: skills first, one line per job and per project. No case studies and no hiring call.
+- About the current employer, show only the job title, company name, city and years. Never describe its products, features or systems.
 - A diagram is inline SVG inside a `<figure>` with a caption, with labelled arrows, and shows one idea.
 - Text contrast meets WCAG AA, every link and button has a visible focus style, and the page works from 320px to 1920px wide without sideways scrolling.
 

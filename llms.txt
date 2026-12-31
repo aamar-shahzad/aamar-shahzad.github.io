@@ -1,69 +1,47 @@
 # Aamar Shahzad
 
-> Aamar Shahzad builds AI agents where the model plans and code does the work. Senior Software Developer at Edge Signal in Ottawa. Four pieces of work explained, with code.
+> Aamar Shahzad is a Senior Software Developer in Ottawa who builds AI agents and full stack products with Python, TypeScript, LangGraph, AWS Bedrock and React.
 
-- Current role: Senior Software Developer at Edge Signal, Ottawa, Canada, since March 2025
-- Experience: in software since 2018
+- Role: Senior Software Developer, Ottawa, Canada
+- In software since 2018
 - Email: s_aamar@yahoo.com
-- [LinkedIn](https://linkedin.com/in/aamarshahzad): full work history
-- [GitHub](https://github.com/aamar-shahzad): developer tools, AI experiments and apps
-- [Website](https://aamar-shahzad.github.io/)
-
-## What Aamar works on
-
-- Agents: single and multi-agent systems that use tools, memory and human review
-- Multimodal AI: computer vision models combined with language models for images and video
-- Evaluation: Testing prompt and model changes on known cases before release.
-- Reliability: Agents that keep working when a model is slow, wrong or unavailable.
-- Cost and speed: Keeping model spend and response time under control.
-- Privacy and security: Keeping private data out of logs, and limiting what an agent can reach.
-- Product engineering: Full stack delivery: interface, API, data and cloud.
-
-## How Aamar works
-
-1. The model plans, code does the work: facts and figures come from tool calls and executed code, not from the model's guess.
-2. Ask the live system: for data that changes, the agents call the API instead of searching a copy.
-3. Small contexts beat one large one: each agent gets only what its step needs.
-4. Build the feedback first: an agent loop can only correct what it can see, so Aamar starts with stored cases to replay, run artifacts to read, and cost and latency per run.
-5. Tests travel with the change: most commits carry a test and stay within a few files.
-6. Private data stays out of logs and traces, proven by reading what was stored, not by trusting the setting.
+- [LinkedIn](https://linkedin.com/in/aamarshahzad)
+- [GitHub](https://github.com/aamar-shahzad)
 
 ## Skills
 
-Each line names where the technology was used.
+- AI agents: LangGraph, LangChain, AWS Bedrock, MCP, Bedrock AgentCore, Human in the loop, Prompt caching, Structured output
+- Models: Claude, Gemini, OpenAI, PyTorch, Ollama, PEFT fine-tuning, Object detection and segmentation
+- Evaluation: LLM evaluation, OpenTelemetry, Replay testing, Cost and latency tracking, CloudWatch
+- Backend: Python, TypeScript, Node.js, NestJS, C++
+- Frontend: React, Next.js, Vue.js, MUI, TanStack Query, Vite, Offline-first web apps, Swift
+- Cloud: AWS Lambda, CDK, Docker, API Gateway, SQS, SNS, S3, GitHub Actions
+- Data: MongoDB, PostgreSQL, Redis, Firebase
+- Testing: pytest, Jest, Cypress, React Testing Library
+- Distributed trust: Federated learning, Solidity, Microsoft CCF, Paillier encryption
 
-- Agents and LLM tooling: LangGraph and LangChain (Edge Signal, sysAgent); AWS Bedrock and Bedrock AgentCore (Edge Signal); MCP servers (Edge Signal, mcp-screenshot-server, ci-triage-mcp); Human-in-the-loop and checkpoint memory (Edge Signal, sysAgent); Prompt caching and structured output (Edge Signal)
-- Models: Claude, Gemini, OpenAI models, open detection and segmentation models (Edge Signal); Local models with Ollama (sysAgent); PyTorch (T-RIZE Lab); PEFT fine-tuning (autoresearch-oss)
-- Evaluation and observability: Replay and evaluation tooling, cost and latency tracking, OpenTelemetry, CloudWatch (Edge Signal)
-- Backend: Python, Node.js and TypeScript (Edge Signal and most projects); NestJS (BCDapps, 01 Hire); AWS Lambda, API Gateway, SQS and SNS (Edge Signal); C++ (T-RIZE Lab, CCF_FL_Block, Business Incubation Centre)
-- Frontend: React (Edge Signal, expensTrack, Business Incubation Centre); Next.js (BCDapps); Vue.js (01 Hire); MUI, TanStack Query and Vite (Edge Signal); Offline-first PWAs (expensTrack); Swift (blinkEye)
-- Data: MongoDB, Redis and S3 (Edge Signal); PostgreSQL (01 Hire); Firebase (Business Incubation Centre)
-- Cloud and delivery: AWS CDK (Edge Signal); Docker and GitHub Actions (Edge Signal and projects)
-- Testing: Jest, pytest, React Testing Library and Cypress (Edge Signal)
-- Distributed trust: Solidity smart contracts (BCDapps); Microsoft CCF and federated learning (T-RIZE Lab, CCF_FL_Block); Paillier encryption (CCF_FL_Block)
+## Work
 
-## Experience
-
-- Senior Software Developer, Edge Signal. Mar 2025 to now. Ottawa. Started the company's AI agent service and is still its main contributor; works across the agent service, the backend and the web app. Built there: multi-agent systems with a supervisor and specialist agents, tool calling, human-in-the-loop steps, durable conversation memory, prompt caching and structured output, built with LangGraph, LangChain and AWS Bedrock AgentCore; a pipeline that combines object detection and segmentation models with language models to analyse images and video; evaluation tooling that replays stored cases against a prompt or model change before release, keeps run artifacts and tracks tokens, cost and latency; provider fallbacks, timeouts, retries and circuit breakers around model calls, and queue-driven pipelines with dead-letter queues and idempotent handlers; the web app around the agents (streaming chat, a prompt-management interface, dashboards, image annotation, role-based access, translations); logging and tracing that keep prompts and private data out by design, defences against prompt injection, and security scanning in CI. Technologies: Python, TypeScript, Node.js, LangGraph, LangChain, AWS Bedrock, Bedrock AgentCore, MCP, Lambda, SQS, CDK, MongoDB, Redis, React, OpenTelemetry, pytest, Jest, Cypress.
-- Research Assistant and ML Developer, T-RIZE Lab, École de technologie supérieure. Jan 2023 to Jan 2025. Montreal. Federated learning research for a master's thesis: aggregation of model updates inside secure hardware, with a shared ledger recording each update. Technologies: Python, PyTorch, C++, Microsoft CCF, federated learning.
-- Senior Full Stack Developer, BCDapps. Jan 2021 to Dec 2022. Islamabad. E-commerce and smart contracts. Technologies: Next.js, NestJS, AWS, Solidity.
-- Full Stack Developer, 01 Hire. Nov 2020 to Dec 2021. Islamabad. Recruitment software. Technologies: Vue.js, NestJS, PostgreSQL, TensorFlow.
-- Junior Software Developer, Business Incubation Centre, Quaid-e-Azam University. Sep 2018 to Oct 2020. Islamabad. Financial analytics. Technologies: C++, React, Firebase.
-
-## Projects
-
-- [mcp-screenshot-server](https://github.com/aamar-shahzad/mcp-screenshot-server) (2026): An MCP server that lets an AI assistant capture and annotate screenshots. Published on [PyPI](https://pypi.org/project/mcp-screenshot-server/). Python, MCP, Pillow, Docker.
-- [ci-triage-mcp](https://github.com/aamar-shahzad/ci-triage-mcp) (2026): A dependency-free MCP server with five tools that use the gh CLI to find why a GitHub Actions run failed. Node.js, MCP, GitHub Actions.
-- [CCF_FL_Block](https://github.com/aamar-shahzad/CCF_FL_Block) (2024 to 2026): Federated learning aggregation (FedAvg, Krum, Paillier encryption) running inside Microsoft's Confidential Consortium Framework. Master's thesis code, built on Microsoft's CCF app template and extended in 2026. C++, Python, Microsoft CCF.
-- [sysAgent](https://github.com/aamar-shahzad/sysAgent) (2025): A LangGraph agent with human approval steps and operating-system tools, with a command line and a desktop interface. Python, LangGraph, LangChain, Ollama.
-- [autoresearch-oss](https://github.com/aamar-shahzad/autoresearch-oss) (2026): An experiment: a fine-tuning workbench that picks a model for the available hardware, searches training recipes and blocks deployment until evaluation passes. Python, PEFT, Docker.
-- [expensTrack](https://github.com/aamar-shahzad/expensTrack) (2026): An offline-first expense tracker that reads receipts with the camera and syncs between devices peer to peer. React, TypeScript, Dexie, Yjs, PeerJS.
-- [blinkEye](https://github.com/aamar-shahzad/blinkEye) (2026): A macOS menu-bar app that uses the camera to track blinking and remind you to rest your eyes. Swift, Vision.
+- 2025 to now: Senior Software Developer, Edge Signal, Ottawa
+- 2023 to 2025: Research Assistant and ML Developer, T-RIZE Lab, Montreal
+- 2021 to 2022: Senior Full Stack Developer, BCDapps, Islamabad
+- 2020 to 2021: Full Stack Developer, 01 Hire, Islamabad
+- 2018 to 2020: Junior Software Developer, Business Incubation Centre, Islamabad
 
 ## Education
 
-- M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal, 2023 to 2025. Thesis on federated learning: members train on their own data, secure hardware combines only the updates, and a shared ledger records each one.
-- B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad, 2017 to 2021
+- 2023 to 2025: M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal
+- 2017 to 2021: B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad
+
+## Personal projects
+
+- [mcp-screenshot-server](https://github.com/aamar-shahzad/mcp-screenshot-server): Lets an AI assistant capture and annotate screenshots. Python, MCP.
+- [ci-triage-mcp](https://github.com/aamar-shahzad/ci-triage-mcp): Finds why a GitHub Actions run failed. Node.js, MCP.
+- [sysAgent](https://github.com/aamar-shahzad/sysAgent): An agent for system tasks that asks before it acts. Python, LangGraph.
+- [CCF_FL_Block](https://github.com/aamar-shahzad/CCF_FL_Block): My master’s thesis code: federated learning in secure hardware. C++, Python.
+- [autoresearch-oss](https://github.com/aamar-shahzad/autoresearch-oss): A fine-tuning experiment that must pass evaluation before deployment. Python, PEFT.
+- [expensTrack](https://github.com/aamar-shahzad/expensTrack): An expense tracker that works offline and reads receipts. React, TypeScript.
+- [blinkEye](https://github.com/aamar-shahzad/blinkEye): A macOS app that reminds you to rest your eyes. Swift.
 
 ## Notes
 
