@@ -1,6 +1,6 @@
 # Aamar Shahzad
 
-> Aamar Shahzad is a Senior Software Developer in Ottawa who builds AI agents and full stack products with Python, TypeScript, LangGraph, AWS Bedrock and React.
+> Aamar Shahzad is a Senior Software Developer in Ottawa: AI engineering, forward deployed and full stack work with Python, TypeScript, LangGraph and AWS.
 
 - Role: Senior Software Developer, Ottawa, Canada
 - In software since 2018
@@ -12,8 +12,8 @@
 
 - AI agents: Multi-agent orchestration, LangGraph, LangChain, Bedrock AgentCore
 - LLM evals: Golden datasets, Regression detection, Release gates
-- Forward deployed engineering: Working with customers, Problem scoping, Rapid prototyping, Clear communication
-- Full stack AI delivery: End to end ownership, Production launches, API integration, Streaming chat
+- Forward deployed engineering: Working with customers, Requirements gathering, Rapid prototyping, Prototype to production, Clear communication
+- Full stack AI delivery: End to end ownership, API integration, Streaming chat, React and TypeScript
 - Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
 - LLM observability: OpenTelemetry, Tracing, Token cost and latency
 - RAG and search: Vector search, pgvector, Pinecone
