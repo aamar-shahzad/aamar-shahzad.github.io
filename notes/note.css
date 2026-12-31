@@ -90,4 +90,37 @@ footer a { display: inline-block; padding-block: var(--space-sm); }
 .dg .e { font-size: 12.5px; fill: var(--color-muted); }
 .dg figcaption { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
 @media (max-width: 40rem) { .dg .pair { grid-template-columns: minmax(0, 1fr); } }
+/* the diagram builds itself when it scrolls into view, then one dot runs along the arrows */
+.js .dg svg > * { opacity: 0; }
+.js .dg.on svg > * { animation: dg-in 0.4s var(--ease-out, ease-out) both; }
+.js .dg.on svg > :nth-child(1) { animation-delay: 0.07s; }
+.js .dg.on svg > :nth-child(2) { animation-delay: 0.14s; }
+.js .dg.on svg > :nth-child(3) { animation-delay: 0.21s; }
+.js .dg.on svg > :nth-child(4) { animation-delay: 0.28s; }
+.js .dg.on svg > :nth-child(5) { animation-delay: 0.35s; }
+.js .dg.on svg > :nth-child(6) { animation-delay: 0.42s; }
+.js .dg.on svg > :nth-child(7) { animation-delay: 0.49s; }
+.js .dg.on svg > :nth-child(8) { animation-delay: 0.56s; }
+.js .dg.on svg > :nth-child(9) { animation-delay: 0.63s; }
+.js .dg.on svg > :nth-child(10) { animation-delay: 0.70s; }
+.js .dg.on svg > :nth-child(11) { animation-delay: 0.77s; }
+.js .dg.on svg > :nth-child(12) { animation-delay: 0.84s; }
+.js .dg.on svg > :nth-child(13) { animation-delay: 0.91s; }
+.js .dg.on svg > :nth-child(14) { animation-delay: 0.98s; }
+.js .dg.on svg > :nth-child(15) { animation-delay: 1.05s; }
+.js .dg.on svg > :nth-child(16) { animation-delay: 1.12s; }
+.js .dg.on svg > :nth-child(17) { animation-delay: 1.19s; }
+.js .dg.on svg > :nth-child(18) { animation-delay: 1.26s; }
+.js .dg.on svg > :nth-child(19) { animation-delay: 1.33s; }
+.js .dg.on svg > :nth-child(20) { animation-delay: 1.40s; }
+.js .dg.on svg > :nth-child(21) { animation-delay: 1.47s; }
+.js .dg.on svg > :nth-child(22) { animation-delay: 1.54s; }
+.js .dg.on svg > :nth-child(23) { animation-delay: 1.61s; }
+.js .dg.on svg > :nth-child(24) { animation-delay: 1.68s; }
+.dg .tok { fill: var(--color-accent); }
+.js .dg.on svg > .tok { animation: dg-tok 2.2s ease-in-out var(--d, 1.5s) both; }
+html:not(.js) .dg .tok { display: none; }
+@keyframes dg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes dg-tok { 0% { opacity: 0; transform: translateY(var(--y0)); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--y1)); } }
+@media (prefers-reduced-motion: reduce) { .js .dg svg > * { opacity: 1; animation: none !important; } .dg .tok { display: none; } }
 /* end diagrams */
