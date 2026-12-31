@@ -18,7 +18,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 
 - Plain HTML and CSS. No framework, and no JavaScript unless a feature needs it.
 - `index.html` has no script. The résumé is one page and one column, with no tables or right-aligned text, so any program reads it in the right order. No phone number and no company details in it. Only use a number that is true and already public.
-- Each note has one script: it starts a diagram's build when the diagram scrolls into view. With scripting off or reduced motion on, the diagram shows complete and still.
+- Each note has one small script that builds a diagram when it scrolls into view. A diagram the reader can use may add its own inline script, as in `notes/ask-question.html`. With scripting off, every diagram shows complete and still.
 - Name each skill or tool once. The build stops if one appears twice.
 - Never add a phone number, details from inside an employer (customers, product names, numbers), or invented metrics, quotes and logos.
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
