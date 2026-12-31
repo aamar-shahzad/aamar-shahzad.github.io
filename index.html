@@ -233,6 +233,7 @@ h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}
 .s2{font-size:1.5rem;margin:2rem 0 .8rem}
 .st>li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;padding-block:.5rem;border-top:1px solid var(--rule)}.st .more{margin:0}
 .g{font-weight:700}
+.why{margin-top:.5rem;font-weight:600;color:var(--b)}
 .more{display:flex;flex-wrap:wrap;gap:.1rem 1.3rem;color:var(--soft);margin-top:.35rem}
 .two{display:grid;gap:2.6rem 4rem}
 .two>*{min-width:0}
@@ -246,7 +247,7 @@ footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 @media(max-width:560px){.more{gap:.35rem 1.3rem}}
 @page{margin:12mm 14mm}
 @media print{
-body{font-size:9.5pt;line-height:1.35}.wrap{max-width:none;padding:0}.bar,.skip,#notes,#print,main .links{display:none!important}
+body{font-size:9.5pt;line-height:1.35}.wrap{max-width:none;padding:0}.bar,.skip,#notes,.why,main .links{display:none!important}
 .hero{padding:0 0 8pt;background:none;color:inherit}h1{font-size:26pt;line-height:1.05}.hero p{font-size:9.5pt;margin-top:2pt}.hero .say{font-size:12pt;margin-top:3pt}
 section{padding:8pt 0;border-top:1px solid #101214;break-inside:avoid}h2{font-size:13pt;margin-bottom:3pt}
 .sk,.st{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2em}.sk>li,.st>li{padding:2.5pt 0;border:0}h3{font-size:11pt;font-stretch:100%;font-weight:700}
@@ -271,14 +272,14 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <a class="cv" href="aamar-shahzad-resume.pdf" download>Download résumé (PDF, one page)</a>
 </div></div>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
-<li><h3>AI agents</h3><ul class="more"><li>Multi-agent orchestration</li><li>LangGraph</li><li>LangChain</li><li>Bedrock AgentCore</li></ul></li>
+<li><h3>AI agents</h3><ul class="more"><li>Multi-agent orchestration</li><li>LangGraph</li><li>LangChain</li><li>Bedrock AgentCore</li></ul><p class="why"><a href="notes/runtime-loss.html">My note: Agent design is loss minimization at runtime</a></p></li>
 <li><h3>LLM evals</h3><ul class="more"><li>Evaluation frameworks</li><li>Golden datasets</li><li>Regression detection</li><li>Release gates</li></ul></li>
 <li><h3>Forward deployed engineering</h3><ul class="more"><li>Working with customers</li><li>Requirements gathering</li><li>Rapid prototyping</li><li>Prototype to production</li><li>Clear communication</li></ul></li>
 <li><h3>Full stack AI delivery</h3><ul class="more"><li>End to end ownership</li><li>API integration</li><li>Streaming chat</li><li>React and TypeScript</li></ul></li>
-<li><h3>Agent reliability</h3><ul class="more"><li>Multi-model routing</li><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li></ul></li>
+<li><h3>Agent reliability</h3><ul class="more"><li>Multi-model routing</li><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li></ul><p class="why"><a href="notes/heavy-lifting.html">My note: Stop letting the model do the heavy lifting</a></p></li>
 <li><h3>LLM observability</h3><ul class="more"><li>OpenTelemetry</li><li>Tracing</li><li>Token cost and latency</li></ul></li>
-<li><h3>RAG and search</h3><ul class="more"><li>Vector search</li><li>pgvector</li><li>Pinecone</li></ul></li>
-<li><h3>Context engineering</h3><ul class="more"><li>Prompt engineering</li><li>Prompt caching</li><li>Agent memory</li></ul></li>
+<li><h3>RAG and search</h3><ul class="more"><li>Vector search</li><li>pgvector</li><li>Pinecone</li></ul><p class="why"><a href="notes/tools-not-retrieval.html">My note: Tools instead of retrieval for live data</a></p></li>
+<li><h3>Context engineering</h3><ul class="more"><li>Prompt engineering</li><li>Prompt caching</li><li>Agent memory</li></ul><p class="why"><a href="notes/smart-context.html">My note: Smart context beats large context</a></p></li>
 <li><h3>Tool use and MCP</h3><ul class="more"><li>MCP servers</li><li>Function calling</li><li>Structured output</li></ul></li>
 <li><h3>AI guardrails</h3><ul class="more"><li>Prompt injection defence</li><li>Human in the loop</li><li>Data privacy</li></ul></li>
 <li><h3>Distributed systems</h3><ul class="more"><li>System design</li><li>Event-driven queues</li><li>Idempotent handlers</li><li>Serverless</li></ul></li>
