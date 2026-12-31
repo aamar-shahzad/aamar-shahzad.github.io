@@ -6,6 +6,7 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 
 - `index.html`: the profile page. All its CSS is in one `<style>` block.
 - `notes/*.html` and `notes/note.css`: short notes linked from the Writing section.
+- `media/`: the two short videos on the page and their still first frames.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.
 - `profile.html`: a redirect kept for old links.
@@ -18,6 +19,7 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 - Never add a phone number, details from inside an employer (customers, product names, numbers), or invented metrics, quotes and logos.
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
 - Use colours and fonts only through the tokens in `:root`. No gradients, glows or decorative images.
+- A video is an MP4 under `media/` with a still first frame as its poster. It never plays by itself, and its caption says what it shows.
 - A diagram is inline SVG inside a `<figure>` with a caption, with labelled arrows, and shows one idea.
 - Text contrast meets WCAG AA, every link and button has a visible focus style, and the page works from 320px to 1920px wide without sideways scrolling.
 
