@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stop letting the model do the heavy lifting</title>
 <meta name="description" content="Treat the model as the orchestrator and let code process the data.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/heavy-lifting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stop letting the model do the heavy lifting">
+<meta property="og:description" content="Treat the model as the orchestrator and let code process the data.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/heavy-lifting.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +22,7 @@
 <article>
 <a href="../index.html">Aamar Shahzad</a>
 <h1>Stop letting the model do the heavy lifting</h1>
-<p class="meta">First posted on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> in 2026</p>
+<p class="meta">First posted on LinkedIn in 2026</p>
 
 <p>Many companies hold back on AI agents for three reasons: cost, wrong answers and security. All three get worse when the model is treated as the engine instead of the orchestrator.</p>
 <p>Ask a model to read a large dataset from your internal services and you fill its context window, raise the bill and invite made-up answers.</p>
@@ -25,19 +31,21 @@
 <p>I keep the model out of the data. It decides what to do, and code does it.</p>
 <ul>
 <li><strong>Connect through existing service entry points.</strong> The agent triggers the retrieval, but it never reads ten megabytes of JSON.</li>
-<li><strong>Compute in a sandbox.</strong> The agent writes a small script that processes the data inside a secure, sandboxed file system.</li>
+<li><strong>Compute in a sandbox.</strong> The agent writes a small script that processes the data inside a secure sandbox.</li>
 <li><strong>Return only the result.</strong> The code runs on your own infrastructure and hands back the final figure or summary.</li>
 </ul>
 
-<figure class="dg"><div class="pair"><div><p class="dg-t">Model as the engine</p><svg viewBox="0 0 320 268" role="img" aria-label="With the model as the engine, every row of data goes into the model's context, and the answer may be made up." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Internal service</text><text class="s" x="34" y="52">a large dataset</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">all rows into context</text><rect x="20" y="108" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="130">Model</text><text class="s" x="34" y="148">reads every row and computes</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">answer, may be made up</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">User</text><text class="s" x="34" y="244">gets the answer</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div><div><p class="dg-t">Model as the orchestrator</p><svg viewBox="0 0 320 268" role="img" aria-label="With the model as the orchestrator, the model sends a small script to a sandbox, the code runs on the data there, and only one result comes back." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Model</text><text class="s" x="34" y="52">plans and writes a short script</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">small script</text><rect x="20" y="108" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="130">Sandbox</text><text class="s" x="34" y="148">code runs on the data, which stays here</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">one result</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">writes the answer</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>With the model as the orchestrator, the data never enters the model. Only a script goes in and one result comes out.</figcaption></figure>
+<figure class="dg"><div class="pair"><div><p class="dg-t">Model as the engine</p><svg viewBox="0 0 320 268" role="img" aria-label="With the model as the engine, every row of data goes into the model's context, and the answer may be made up." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Internal service</text><text class="s" x="34" y="52">a large dataset</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">all rows into context</text><rect x="20" y="108" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="130">Model</text><text class="s" x="34" y="148">reads every row and computes</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">answer, may be made up</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">User</text><text class="s" x="34" y="244">gets the answer</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div><div><p class="dg-t">Model as the orchestrator</p><svg viewBox="0 0 320 268" role="img" aria-label="With the model as the orchestrator, the model sends a small script to a sandbox, the code runs on the data there, and only one result comes back." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Model</text><text class="s" x="34" y="52">plans and writes a short script</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">small script</text><rect x="20" y="108" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="130">Sandbox</text><text class="s" x="34" y="148">code runs on the data, which stays here</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">one result</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">writes the answer</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>With the model as the orchestrator, the data never enters the model. A script goes to the sandbox and one result comes back.</figcaption></figure>
 
 <h2>Why this works</h2>
 <ul>
 <li><strong>Security.</strong> The data stays in a controlled environment.</li>
-<li><strong>Accuracy.</strong> Code does not make up math or logic.</li>
+<li><strong>Accuracy.</strong> Code computes exactly what it says, and you can test it.</li>
 <li><strong>Cost.</strong> You do not pay for thousands of tokens to filter a CSV file.</li>
 </ul>
-<p>The future of agents is a secure bridge between reasoning and execution, not a chat window.</p>
+<p>Useful agents need a safe way to run what they decide, not just a chat window.</p>
+
+<p>Next: <a href="tools-not-retrieval.html">Tools instead of retrieval for live data</a></p>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>

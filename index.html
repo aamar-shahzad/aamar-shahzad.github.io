@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aamar Shahzad, AI engineer and full stack developer</title>
-<meta name="description" content="Aamar Shahzad is a full stack developer in Canada who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.">
+<meta name="description" content="Aamar Shahzad is an AI engineer and full stack developer in Ottawa, Canada, who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.">
 <link rel="canonical" href="https://aamar-shahzad.github.io/">
 <link rel="alternate" type="text/plain" href="https://aamar-shahzad.github.io/llms.txt" title="Profile as plain text">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Aamar Shahzad, AI engineer and full stack developer">
-<meta property="og:description" content="Aamar Shahzad is a full stack developer in Canada who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.">
+<meta property="og:description" content="Aamar Shahzad is an AI engineer and full stack developer in Ottawa, Canada, who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aamar Shahzad, AI engineer and full stack developer">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,26 +62,14 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
-.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
 p { margin: 0; text-wrap: pretty; }
 p:not([class]) { max-width: 65ch; }
 img, video { max-width: 100%; height: auto; display: block; }
 svg { display: block; }
-[hidden] { display: none !important; }
-button, input, select, textarea { font: inherit; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
-.num, .figure, td.num { font-variant-numeric: tabular-nums; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
-[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
 @media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-/* photographs: duotone graphite paper */
-[data-slot]:has(> img) { isolation: isolate; background: var(--color-paper); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
-[data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
-[data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-graphite); mix-blend-mode: lighten; pointer-events: none; }
 
 /* page */
 a { text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
@@ -86,13 +78,12 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 dl, dd, figure { margin: 0; }
 h2 { font-size: var(--text-head); }
 h3 { font-size: var(--text-lg); line-height: 1.3; }
-code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
 
 .hero { padding-block: var(--space-xl); }
-.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns) var(--space-2xl); align-items: start; }
+.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; }
 .hero h1 { font-size: var(--text-display-s); }
 .role { margin-top: var(--space-xs); font: 500 var(--text-lg)/1.4 var(--font-display); }
-.now { margin-top: var(--space-2xs); color: var(--color-ink); font-weight: 500; }
+.now { margin-top: var(--space-2xs); color: var(--color-ink-2); font-weight: 400; }
 .intro { margin-top: var(--space-md); max-width: 36em; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
 .keys { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 .key { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-key-face); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-key); transition: transform var(--dur-micro) var(--ease-out); }
@@ -100,9 +91,6 @@ code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
 .key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
 .key:not(.key--primary) { border-color: var(--color-key-edge); }
 .key--primary { background: var(--color-accent); border-color: var(--color-accent-edge); color: var(--color-accent-ink); box-shadow: var(--shadow-key-accent); }
-
-.cut { border-radius: var(--radius-card); }
-@supports (corner-shape: bevel) { .cut { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; } }
 
 .skills { padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
 .skills h2 { font-size: var(--text-lg); }
@@ -114,7 +102,8 @@ code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
 .side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); align-items: start; }
 .work { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .work .side > h2 { padding-top: var(--space-sm); }
-.jobs li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--space-2xs) var(--gap-columns); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.work .side > div > p:first-child { padding-top: var(--space-sm); }
+.jobs li { display: grid; grid-template-columns: minmax(0, calc(100% / 3 - var(--gap-columns))) minmax(0, 1fr); gap: var(--space-2xs) var(--gap-columns); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .jobs li:first-child { border-top: 0; }
 .jobs li > span { font-weight: 500; font-variant-numeric: tabular-nums; }
 .jobs h3 { font-weight: 600; }
@@ -122,43 +111,31 @@ code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
 .jobs .scope { margin-top: var(--space-2xs); max-width: 36em; color: var(--color-ink-2); }
 
 .block { padding-top: var(--section-gap-s); }
-.note-line { margin-top: var(--space-sm); color: var(--color-muted); max-width: 30ch; }
-.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); }
-.posts li { display: flex; flex-direction: column; min-height: 11rem; padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
-.posts h3 { font-size: var(--text-title); font-weight: 600; }
-.clip { margin: var(--space-xl) 0 0; max-width: 960px; }
-.side > .clip { margin-top: 0; }
+.posts li { padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.posts li:first-child { border-top: 0; }
+.posts h3 { font-weight: 600; }
+.posts h3 a { display: inline-block; padding-block: var(--space-2xs); }
+.posts p { color: var(--color-ink-2); }
+.clip { margin: var(--space-xl) 0 0; max-width: none; }
+.clip:first-child { margin-top: var(--space-sm); }
 .clip video { display: block; width: 100%; height: auto; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
 .clip figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
-.posts li { position: relative; }
-.posts h3 a { display: inline-block; padding-block: var(--space-2xs); }
-.posts h3 a::after { content: ""; position: absolute; inset: 0; }
-.posts p { margin-top: var(--space-sm); color: var(--color-ink-2); }
-.posts span { margin-top: auto; padding-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.transcript { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.transcript summary { padding-block: var(--space-2xs); cursor: pointer; }
+.close { margin-top: var(--section-gap-s); padding-block: var(--space-lg) var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
+.close .say { margin-top: var(--space-md); max-width: 26em; font: 400 var(--text-lg)/1.5 var(--font-body); overflow-wrap: break-word; }
 
-
-.parts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); padding: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.school { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
-.school li { border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-md); }
-.school p { margin-top: var(--space-xs); color: var(--color-ink-2); }
-.school span { display: block; margin-top: var(--space-2xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.close { margin-top: var(--section-gap-s); padding-block: var(--section-gap-s) var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
-.close .say { margin-top: var(--space-lg); max-width: 26em; font: 500 var(--text-2xl)/1.35 var(--font-display); letter-spacing: var(--tracking-display); overflow-wrap: break-word; }
-
+@media (min-width: 60.01rem) { .work .side > h2 { font-size: min(var(--text-head), 3.5vw); } }
 @media (max-width: 60rem) {
   .hero .container, .side { grid-template-columns: minmax(0, 1fr); }
   .work .side > h2 { padding-top: 0; }
-  .posts { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-lg); }
-  .posts li { min-height: 0; }
 }
 @media (max-width: 40rem) {
-  .school, .jobs li, .parts li { grid-template-columns: minmax(0, 1fr); }
-  .parts li { gap: var(--space-xs); padding-inline: 0; }
+  .jobs li { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: var(--space-lg); }
   .keys li:first-child { flex-basis: 100%; }
   .skills { padding-inline: var(--space-md); }
   .stack div { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-xs); }
-  .close .say { font-size: var(--text-xl); }
   .say a { padding-block: var(--space-sm); }
 }
 .say a { text-decoration-color: var(--color-muted); }
@@ -185,7 +162,7 @@ code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
    "givenName": "Aamar",
    "familyName": "Shahzad",
    "jobTitle": "Senior Software Developer",
-   "description": "Aamar Shahzad is a full stack developer in Canada who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.",
+   "description": "Aamar Shahzad is an AI engineer and full stack developer in Ottawa, Canada, who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.",
    "url": "https://aamar-shahzad.github.io/",
    "email": "mailto:s_aamar@yahoo.com",
    "sameAs": [
@@ -328,25 +305,24 @@ code, time { font-family: var(--font-outlier); font-size: var(--text-md); }
 <div class="container">
 <div>
 <h1>Aamar Shahzad</h1>
-<p class="role">AI engineer and full stack developer, Ottawa, Canada</p>
-<p class="now">In software since 2018, now at Edge Signal.</p>
-<p class="intro">I build AI agents where the model plans and code does the work: they call tools and run code instead of guessing. I build the whole product around them, from interface to cloud.</p>
+<p class="role">Senior Software Developer, AI agents. Ottawa, Canada</p>
+<p class="now">In software since 2018, building AI agents at Edge Signal.</p>
+<p class="intro">I build AI agents where the model plans and code does the work: facts and figures come from tool calls and executed code, not from the model's guess. I build the whole product around them, from interface to cloud.</p>
 <ul class="keys"><li><a class="key key--primary" href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a></li><li><a class="key" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a></li><li><a class="key" href="https://github.com/aamar-shahzad">GitHub</a></li></ul>
 </div>
-<div class="skills cut"><h2>Skills</h2>
-<dl class="stack"><div><dt>Agents</dt><dd>LLM agents, multi-agent systems, LangGraph, LangChain</dd></div><div><dt>Serving</dt><dd>AWS Bedrock, Bedrock AgentCore, Lambda, SQS</dd></div><div><dt>Evaluation</dt><dd>Test sets from real cases, run replay, cost and latency tracking</dd></div><div><dt>Languages and web</dt><dd>Python, TypeScript, React, Next.js, Node.js</dd></div><div><dt>Cloud and data</dt><dd>AWS, CDK, Docker, Kubernetes, PostgreSQL, MongoDB</dd></div></dl></div>
+<div class="skills"><h2>Skills</h2>
+<dl class="stack"><div><dt>Agents</dt><dd>LLM agents, multi-agent systems, LangGraph, LangChain</dd></div><div><dt>Multimodal</dt><dd>Image and video analysis, computer vision, PyTorch</dd></div><div><dt>Platform</dt><dd>AWS Bedrock, Bedrock AgentCore, Lambda, SQS, CDK</dd></div><div><dt>Evaluation</dt><dd>Test sets from real cases, run replay, cost and latency tracking</dd></div><div><dt>Languages and web</dt><dd>Python, TypeScript, React, Next.js, Node.js</dd></div><div><dt>Data and infrastructure</dt><dd>PostgreSQL, MongoDB, Docker, Kubernetes</dd></div></dl></div>
 </div>
 </header>
 <!-- Current job: it is named in the header and in the first row of Experience -->
-<section id="experience"><div class="container"><div class="work"><div class="side"><h2>Experience</h2><ol class="jobs"><li><span>Mar 2025 to now</span><div><h3>Senior Software Developer, Edge Signal</h3><p>Ottawa</p><p class="scope">Started the company’s AI agent service and work across the stack: agents, backend and frontend.</p></div></li><li><span>Jan 2023 to Jan 2025</span><div><h3>Research Assistant and ML Developer, T-RIZE Lab, ÉTS</h3><p>Montreal</p></div></li><li><span>Jan 2021 to Dec 2022</span><div><h3>Senior Full Stack Developer, BCDapps</h3><p>Islamabad</p></div></li><li><span>Nov 2020 to Dec 2021</span><div><h3>Full Stack Developer, 01 Hire</h3><p>Islamabad</p></div></li><li><span>Sep 2018 to Oct 2020</span><div><h3>Junior Software Developer, Business Incubation Centre</h3><p>Islamabad</p></div></li></ol></div></div></div></section>
-<section class="block" id="intro"><div class="container side"><h2>Introduction</h2><figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/intro.jpg" aria-label="Video: introduction to Aamar Shahzad"><source src="media/intro.mp4" type="video/mp4"></video><figcaption>A 22 second introduction, with music and no speech</figcaption></figure></div></section>
-<section class="block" id="writing"><div class="container"><h2>Writing</h2>
-<figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/notes.jpg" aria-label="Video: four notes on AI agents"><source src="media/notes.mp4" type="video/mp4"></video><figcaption>All four notes in 32 seconds, with music and no speech</figcaption></figure>
-<ol class="posts"><li class="cut"><h3><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></h3><p>The model plans, and code in a sandbox does the work</p></li><li class="cut"><h3><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></h3><p>Why agents should call APIs, not search embeddings</p></li><li class="cut"><h3><a href="notes/smart-context.html">Smart context beats large context</a></h3><p>Managing context matters more than a bigger window</p></li><li class="cut"><h3><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></h3><p>An agent loop is a model that learns while it runs</p></li></ol></div></section>
-<section class="block" id="research"><div class="container side"><div><h2>Research</h2><p class="note-line">My master’s thesis at École de technologie supérieure: how groups can train one shared model without pooling their data.</p></div>
-<ul class="parts" aria-label="Outline of the thesis system"><li><div><code>member_a</code> <code>member_b</code> <code>member_c</code></div><span>train on their own data</span></li><li><div><code>secure_hardware</code></div><span>combines the updates only</span></li><li><div><code>shared_ledger</code></div><span>records each update</span></li></ul></div></section>
-<section class="block" id="education"><div class="container side"><h2>Education</h2>
-<ol class="school"><li><h3>M.Sc. in Information Technology Engineering</h3><p>École de technologie supérieure, Montreal</p><span>2023 to 2025</span></li><li><h3>B.Sc. in Information Technology</h3><p>Quaid-e-Azam University, Islamabad</p><span>2017 to 2021</span></li></ol></div></section>
+<section id="experience"><div class="container"><div class="work"><div class="side"><h2>Experience</h2><ol class="jobs"><li><span>Mar 2025 to now</span><div><h3>Senior Software Developer, Edge Signal</h3><p>Ottawa</p><p class="scope">Started the company’s AI agent service and remain its main contributor. Recent work: evaluation, prompt tooling, and image and video analysis. I also work on the backend and frontend.</p></div></li><li><span>Jan 2023 to Jan 2025</span><div><h3>Research Assistant and ML Developer, T-RIZE Lab, ÉTS</h3><p>Montreal</p><p class="scope">Federated learning research with Python and PyTorch.</p></div></li><li><span>Jan 2021 to Dec 2022</span><div><h3>Senior Full Stack Developer, BCDapps</h3><p>Islamabad</p><p class="scope">E-commerce and smart contracts with Next.js, NestJS, AWS and Solidity.</p></div></li><li><span>Nov 2020 to Dec 2021</span><div><h3>Full Stack Developer, 01 Hire</h3><p>Islamabad</p><p class="scope">Recruitment software with Vue.js, NestJS, PostgreSQL and TensorFlow.</p></div></li><li><span>Sep 2018 to Oct 2020</span><div><h3>Junior Software Developer, Business Incubation Centre</h3><p>Islamabad</p><p class="scope">Financial analytics with C++, React and Firebase.</p></div></li></ol></div></div></div></section>
+<section class="block" id="writing"><div class="container"><div class="work"><div class="side"><h2>Writing</h2><div><ol class="posts"><li><h3><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></h3><p>The model plans, and code in a sandbox does the work</p></li><li><h3><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></h3><p>Why agents should call APIs, not search embeddings, for live data</p></li><li><h3><a href="notes/smart-context.html">Smart context beats large context</a></h3><p>Managing context matters more than a bigger window</p></li><li><h3><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></h3><p>An agent loop corrects itself the way training does, without changing weights</p></li></ol>
+<figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/notes.jpg" aria-label="Video: four notes on AI agents"><source src="media/notes.mp4" type="video/mp4"></video><figcaption>All four notes in 32 seconds</figcaption></figure>
+<details class="transcript"><summary>Text of this video</summary><p>Four notes on AI agents. The model plans, code does the work. Ask the live system, not a copy. Small contexts beat one large one. An agent is a loop that corrects itself: plan, act, reflect. Read the notes at aamar-shahzad.github.io.</p></details></div></div></div></div></section>
+<section class="block" id="research"><div class="container"><div class="work"><div class="side"><h2>Research</h2><div><p>My master’s thesis at École de technologie supérieure: how groups can train one shared model without pooling their data. Members train on their own data, secure hardware combines only the updates, and a shared ledger records each one.</p></div></div></div></div></section>
+<section class="block" id="education"><div class="container"><div class="work"><div class="side"><h2>Education</h2><ol class="jobs"><li><span>2023 to 2025</span><div><h3>M.Sc. in Information Technology Engineering</h3><p>École de technologie supérieure, Montreal</p></div></li><li><span>2017 to 2021</span><div><h3>B.Sc. in Information Technology</h3><p>Quaid-e-Azam University, Islamabad</p></div></li></ol></div></div></div></section>
+<section class="block" id="intro"><div class="container"><div class="work"><div class="side"><h2>Video introduction</h2><div><figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/intro.jpg" aria-label="Video: introduction to Aamar Shahzad"><source src="media/intro.mp4" type="video/mp4"></video><figcaption>A 22-second introduction</figcaption></figure>
+<details class="transcript"><summary>Text of this video</summary><p>Aamar Shahzad, AI engineer and full stack developer. The model plans. Code does the work. I build the whole product, from interface to cloud: Interface, API, Agent, Cloud. See my work at aamar-shahzad.github.io.</p></details></div></div></div></div></section>
 </main>
 <footer class="close"><section id="contact"><div class="container"><h2>Contact</h2><p class="say">Hiring for agent or full stack work? Write to <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>, or find me on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> and <a href="https://github.com/aamar-shahzad">GitHub</a>.</p></div></section></footer>
 </body>

@@ -1,6 +1,6 @@
 # Aamar Shahzad
 
-> AI engineer and full stack developer in Ottawa, Canada. Builds LLM agents that hold up in production, and the product around them: interface, API, agent and cloud.
+> Aamar Shahzad is an AI engineer and full stack developer in Ottawa, Canada, who builds AI agents that hold up in production, with Python, TypeScript, React, Node.js and AWS.
 
 - Current role: Senior Software Developer at Edge Signal, Ottawa, Canada, since March 2025
 - Experience: in software since 2018
@@ -11,9 +11,8 @@
 
 ## What Aamar works on
 
-- Multi-agent systems: a supervisor delegates to specialist agents, with memory and a step that asks the user when a request is unclear
+- Agents: single and multi-agent systems that use tools, memory and human review
 - Multimodal AI: computer vision models combined with language models for images and video
-- Agent design: Single and multi-agent systems that use tools, memory and human review.
 - Evaluation: Testing prompt and model changes on known cases before release.
 - Reliability: Agents that keep working when a model is slow, wrong or unavailable.
 - Cost and speed: Keeping model spend and response time under control.
@@ -23,7 +22,7 @@
 ## Skills
 
 - Agents: LLM agents, multi-agent systems, LangGraph, LangChain, prompt design
-- Serving: AWS Bedrock, Bedrock AgentCore, Lambda, SQS
+- Platform: AWS Bedrock, Bedrock AgentCore, Lambda, SQS
 - Evaluation: test sets from real cases, run replay, cost and latency tracking
 - Machine learning: PyTorch, computer vision, federated learning
 - Languages: Python, TypeScript, C++, Solidity
@@ -43,3 +42,10 @@
 
 - M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal, 2023 to 2025. Thesis on federated learning: training one shared model without pooling data.
 - B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad, 2017 to 2021
+
+## Notes
+
+- [Stop letting the model do the heavy lifting](https://aamar-shahzad.github.io/notes/heavy-lifting.html)
+- [Tools instead of retrieval for live data](https://aamar-shahzad.github.io/notes/tools-not-retrieval.html)
+- [Smart context beats large context](https://aamar-shahzad.github.io/notes/smart-context.html)
+- [Agent design is loss minimization at runtime](https://aamar-shahzad.github.io/notes/runtime-loss.html)

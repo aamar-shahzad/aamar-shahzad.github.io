@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tools instead of retrieval for live data</title>
 <meta name="description" content="For data in databases and APIs, an agent should call tools, not search embeddings.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/tools-not-retrieval.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tools instead of retrieval for live data">
+<meta property="og:description" content="For data in databases and APIs, an agent should call tools, not search embeddings.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/tools-not-retrieval.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,15 +22,15 @@
 <article>
 <a href="../index.html">Aamar Shahzad</a>
 <h1>Tools instead of retrieval for live data</h1>
-<p class="meta">First posted on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> in 2026</p>
+<p class="meta">First posted on LinkedIn in 2026</p>
 
 <p>The standard way to ground an agent is to chunk the data, embed it, store it in a vector database and run a similarity search. For documents this works. For data that lives in production databases and APIs, it is the wrong tool.</p>
 <p>Vector search finds what is similar, not what is correct. You also pay to embed data before you know what anyone will ask.</p>
 
-<h2>Stop retrieving, start executing</h2>
+<h2>Call the live system</h2>
 <p>I call the alternative tool-augmented generation, or just-in-time data fetching. The live systems become tools. The user asks a question, the agent maps it to one precise API endpoint, and the API returns exact, current data.</p>
 <ul>
-<li><strong>No embeddings and no syncing.</strong> There is no second copy of the data to drift. When the database changes, the agent knows at once.</li>
+<li><strong>No embeddings and no syncing.</strong> There is no second copy of the data to drift. When the database changes, the next call returns the new data.</li>
 <li><strong>Code handles the data.</strong> The raw response goes to a code sandbox that filters and computes. The model receives one short, clean answer.</li>
 </ul>
 
@@ -33,12 +39,14 @@
 <h2>How to build it</h2>
 <ul>
 <li><strong>Turn APIs into tools.</strong> Give your existing endpoints clear schemas.</li>
-<li><strong>Route by intent.</strong> An orchestration layer such as LangGraph makes sure each question triggers the right tool.</li>
+<li><strong>Route by intent.</strong> An orchestration layer such as LangGraph routes each question to a tool.</li>
 <li><strong>Wrap every tool with authorization.</strong> The agent can only do what the user is allowed to do.</li>
 </ul>
 
 <h2>When to keep retrieval</h2>
 <p>For unstructured text such as PDFs and wikis, keep retrieval. For metrics, inventory and database lookups, use tools.</p>
+
+<p>Next: <a href="smart-context.html">Smart context beats large context</a></p>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>

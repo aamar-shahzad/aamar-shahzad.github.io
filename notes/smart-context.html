@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart context beats large context</title>
 <meta name="description" content="Why managing context matters more than a bigger context window.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/smart-context.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Smart context beats large context">
+<meta property="og:description" content="Why managing context matters more than a bigger context window.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/smart-context.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +22,11 @@
 <article>
 <a href="../index.html">Aamar Shahzad</a>
 <h1>Smart context beats large context</h1>
-<p class="meta">First posted on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> in 2025</p>
+<p class="meta">First posted on LinkedIn in 2025</p>
 
-<p>Every new model release advertises a larger context window. A bigger window does not mean a better answer, because models lose track long before they reach the limit.</p>
+<p>Every new model release advertises a larger context window. A bigger window does not mean a better answer, because models can lose track long before they reach the limit.</p>
 
-<h2>Treat the model like an operating system</h2>
+<h2>Manage context the way an operating system manages memory</h2>
 <p>An operating system runs well on limited memory because it manages that memory. Do the same with context. The gain comes less from a stronger model and more from how you engineer the context.</p>
 <ul>
 <li><strong>Offload computation.</strong> When accuracy matters, ask the model for code or logic, not for the final answer.</li>
@@ -37,10 +43,12 @@
 </ul>
 <p>It is the same idea as microservices: loose coupling and specialised parts.</p>
 
-<figure class="dg"><div class="pair"><div><p class="dg-t">One agent</p><svg viewBox="0 0 320 172" role="img" aria-label="One agent holds requirements, plan, code and logs in a single context window, and quality drops as it fills." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="34">One context window</text><text class="s" x="34" y="52">requirements, plan, code, logs</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">everything at once</text><rect x="20" y="108" width="280" height="52" rx="4"/><text class="t" x="34" y="130">Answer</text><text class="s" x="34" y="148">quality drops as the window fills</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:108px;--d:0.71s"/></svg></div><div><p class="dg-t">Several agents</p><svg viewBox="0 0 320 268" role="img" aria-label="A setup agent passes a specification to a manager agent, which passes one task to each implementation agent, so every context stays small." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Setup agent</text><text class="s" x="34" y="52">requirements only</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">specification</text><rect x="20" y="108" width="280" height="52" rx="4"/><text class="t" x="34" y="130">Manager agent</text><text class="s" x="34" y="148">the plan only</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">one task each</text><rect x="20" y="204" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="226">Implementation agents</text><text class="s" x="34" y="244">one domain each</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>With several agents, each one receives only what its job needs, so no window fills up.</figcaption></figure>
+<figure class="dg"><div class="pair"><div><p class="dg-t">One agent</p><svg viewBox="0 0 320 172" role="img" aria-label="One agent holds requirements, plan, code and logs in a single context window, and quality drops as it fills." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="34">One context window</text><text class="s" x="34" y="52">requirements, plan, code, logs</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">everything at once</text><rect x="20" y="108" width="280" height="52" rx="4"/><text class="t" x="34" y="130">Answer</text><text class="s" x="34" y="148">quality drops as the window fills</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:108px;--d:0.71s"/></svg></div><div><p class="dg-t">Several agents</p><svg viewBox="0 0 320 268" role="img" aria-label="A setup agent passes a specification to a manager agent, which passes one task to each implementation agent, so every context stays small." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Setup agent</text><text class="s" x="34" y="52">requirements only</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">specification</text><rect x="20" y="108" width="280" height="52" rx="4"/><text class="t" x="34" y="130">Manager agent</text><text class="s" x="34" y="148">specification only</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">one task each</text><rect x="20" y="204" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="226">Implementation agents</text><text class="s" x="34" y="244">one domain each</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>With several agents, each one receives only what its job needs, so each window stays small.</figcaption></figure>
 
 <h2>Tools that carry context</h2>
-<p>Protocols such as MCP let tools hold the context, so agents query it on demand instead of hoarding it.</p>
+<p>Protocols such as MCP give agents a standard way to reach tools and data, so they fetch context on demand instead of hoarding it.</p>
+
+<p>Next: <a href="runtime-loss.html">Agent design is loss minimization at runtime</a></p>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>
