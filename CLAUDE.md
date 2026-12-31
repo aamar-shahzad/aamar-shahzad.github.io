@@ -5,8 +5,8 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 ## Files
 
 - `index.html`: the profile page. All its CSS is in one `<style>` block.
-- `notes/*.html` and `notes/note.css`: short notes linked from the Writing section.
-- `media/`: the picture shown when a link to the site is shared.
+- `notes/*.html` and `notes/note.css`: short notes linked from the Notes section.
+- `media/`: the picture shown when a link to the site is shared, and the project pictures.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.
 - `profile.html`: a redirect kept for old links.
@@ -20,13 +20,14 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
 - Use colours and fonts only through the tokens in `:root`. No gradients, glows or decorative images.
 - No videos.
+- Orange marks what a model or an outside party said; blue marks what code did or checked. Do not use either as decoration.
 - A diagram is inline SVG inside a `<figure>` with a caption, with labelled arrows, and shows one idea.
 - Text contrast meets WCAG AA, every link and button has a visible focus style, and the page works from 320px to 1920px wide without sideways scrolling.
 
 ## Common tasks
 
 - Preview: run `python3 -m http.server` in the repo and open `http://localhost:8000`.
-- Add a note: copy an existing file in `notes/`, add its card to the Writing section of `index.html`, and add its URL to `sitemap.xml`.
+- Add a note: copy an existing file in `notes/`, add it to the Notes section of `index.html`, and add its URL to `sitemap.xml`.
 - Change a job, title or skill: update `index.html` (text and JSON-LD) and `llms.txt` together.
 
 ## Publishing
