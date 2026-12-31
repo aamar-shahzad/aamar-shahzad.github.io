@@ -82,6 +82,7 @@
 ## Notes
 
 - [Let the agent ask before it guesses](https://aamar-shahzad.github.io/notes/ask-question.html)
+- [Build LLM evaluations you can trust](https://aamar-shahzad.github.io/notes/build-evals.html)
 - [Your existing Lambdas can be the agent's tools](https://aamar-shahzad.github.io/notes/lambdas-as-tools.html)
 - [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
 - [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)

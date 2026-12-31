@@ -140,4 +140,22 @@
     });
     return [svg(400, 275, b), !s.e ? 'All is well while the session runs. Now end it.' : lost.length ? 'Lost: ' + lost.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' + (s.c ? '' : ' The user has to start again.') : 'Nothing is lost. A new session loads the chat and goes on.'];
   }, 'A session ends when it is idle for too long, reaches its time limit or crashes.');
+
+  // Evaluations: a judge against people, 100 answers, 10 of them bad
+  lab('judge', [range('c', 'Bad answers it catches', 0, 100, 10, 0, '%'), range('f', 'Good answers it rejects', 0, 50, 5, 0, '%')], function (s) {
+    var caught = s.c / 10, wrong = Math.round(s.f * 0.9), b = '', agree = 90 - wrong + caught;
+    for (var i = 0; i < 100; i++) {
+      var a = i * 2.39996, d = 58 + Math.sqrt(i) * 12.6, bad = i % 10 === 7, k = bad ? (i - 7) / 10 : i - Math.floor((i + 2) / 10);
+      b += dot(200 + d * Math.cos(a), 200 + d * Math.sin(a), bad ? 9 : 6, bad ? (k < caught ? 'hit' : 'miss') : (k < wrong ? 'soft' : 'fit'));
+    }
+    return [svg(400, 400, b + mid(agree, '% agree')), 'It agrees with people on ' + agree + ' of 100 answers. It ' + (caught ? 'catches ' + caught : 'misses all') + ' of the 10 bad ones' + (wrong ? ' and rejects ' + wrong + ' good ones.' : '.')];
+  }, 'Large dots are bad answers: red are missed, dark blue are caught. Small dots are good answers: grey ones are rejected by mistake.');
+
+  // Evaluations: how far a pass rate can be off (95% Wilson interval)
+  lab('size', [range('n', 'Number of cases', 10, 500, 10, 20), range('p', 'Pass rate you measured', 50, 100, 5, 90, '%')], function (s) {
+    var k = Math.round(s.n * s.p / 100), q = k / s.n, z = 1.96, d = 1 + z * z / s.n, c = (q + z * z / 2 / s.n) / d, h = z * Math.sqrt(q * (1 - q) / s.n + z * z / 4 / s.n / s.n) / d;
+    var lo = Math.round((c - h) * 100), hi = Math.min(100, Math.round((c + h) * 100)), X = function (v) { return 24 + (v - 20) * 4.4; };
+    return [svg(400, 170, '<text x="' + X(q * 100).toFixed(1) + '" y="34" text-anchor="' + (q > 0.93 ? 'end' : 'middle') + '" class="on">measured ' + Math.round(q * 100) + '%</text><rect class="bar soft2" x="' + X(lo).toFixed(1) + '" y="58" width="' + ((hi - lo) * 4.4).toFixed(1) + '" height="44" rx="4"/><rect class="bar hit" x="' + (X(q * 100) - 2).toFixed(1) + '" y="46" width="4" height="68"/><line class="axis" x1="24" y1="128" x2="376" y2="128"/>' + [20, 40, 60, 80, 100].map(function (v) { return '<text class="small" x="' + X(v) + '" y="148" text-anchor="' + (v === 100 ? 'end' : v === 20 ? 'start' : 'middle') + '">' + v + '%</text>'; }).join('')),
+      k + ' of ' + S(s.n) + ' passed. The true rate is probably between ' + lo + '% and ' + hi + '%.' + (hi - lo > 20 ? ' Too wide to compare two prompts.' : '')];
+  }, 'The light bar is the range. It gets narrow slowly: four times the cases make it about half as wide.');
 })();

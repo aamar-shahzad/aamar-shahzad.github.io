@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build LLM evaluations you can trust</title>
+<meta name="description" content="How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/build-evals.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build LLM evaluations you can trust">
+<meta property="og:description" content="How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/build-evals.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>Build LLM evaluations you can trust</h1>
+<p class="meta">December 2026</p>
+
+<p>Many teams start with a score. They pick "helpfulness from 1 to 5", ask a model to grade, and get 4.2. Next week it is 4.3. Nobody can say what got better.</p>
+<p>I have built evaluation tools at work. The order below is the one I would follow again: read first, then check, then automate.</p>
+<h2>Read before you measure</h2>
+<p>Take 100 real runs. Read each one and write one short note about the first thing that went wrong. Then group the notes and count them:</p>
+<figure class="dg"><svg viewBox="0 0 340 188" role="img" aria-label="Failures in 100 made-up runs: wrong dates 14, a number that is not in the data 9, missing data not mentioned 6, too long 4." style="max-width:459px"><text class="t" x="8" y="20" >Used the wrong dates</text><rect class="keyfill" x="8" y="27" width="270" height="14" rx="2"/><rect x="8" y="27" width="37.8" height="14" rx="2" class="red"/><text class="t" x="332" y="39" text-anchor="end">14%</text><text class="t" x="8" y="66" >Stated a number that is not in the data</text><rect class="keyfill" x="8" y="73" width="270" height="14" rx="2"/><rect x="8" y="73" width="24.3" height="14" rx="2" class="red"/><text class="t" x="332" y="85" text-anchor="end">9%</text><text class="t" x="8" y="112" >Did not say that data was missing</text><rect class="keyfill" x="8" y="119" width="270" height="14" rx="2"/><rect x="8" y="119" width="16.2" height="14" rx="2" class="red"/><text class="t" x="332" y="131" text-anchor="end">6%</text><text class="t" x="8" y="158" >Answer too long to use</text><rect class="keyfill" x="8" y="165" width="270" height="14" rx="2"/><rect x="8" y="165" width="10.8" height="14" rx="2" class="red"/><text class="t" x="332" y="177" text-anchor="end">4%</text></svg><figcaption>A made-up count from 100 runs. This list tells you what to measure, and in which order.</figcaption></figure>
+<p>Now there is a target that means something. "Wrong dates fell from 14 to 3" is a result. "4.2 rose to 4.3" is not.</p>
+<h2>One check for each failure</h2>
+<div class="tw"><table><thead><tr><th>Failure</th><th>Check</th><th>Done by</th></tr></thead><tbody><tr><td>Wrong dates</td><td>The dates in the tool call are the dates in the question</td><td>Code</td></tr><tr><td>Invented number</td><td>Every number in the answer is in the tool results</td><td>Code</td></tr><tr><td>Missing data not mentioned</td><td>Does the answer say that data is missing?</td><td>A second model</td></tr><tr><td>Too long</td><td>Fewer than 120 words</td><td>Code</td></tr></tbody></table></div>
+<p>Ask for yes or no, not for a mark out of five. Two people rarely agree on what a 3 is. They mostly agree on whether an answer names the missing data. For more on who should check what, see <a href="prompt-tests.html">testing a prompt change</a>.</p>
+<h2>Test the judge before you trust it</h2>
+<p>A model that grades answers is one more model that can be wrong. In <a href="https://arxiv.org/abs/2306.05685">a well-known study</a>, a strong judge agreed with people more than 80% of the time, about as often as people agree with each other. The same study found that judges can prefer longer answers and the answer that is shown first.</p>
+<p>Agreement alone can fool you. Say 10 of 100 answers are bad. A judge that passes everything still agrees with people 90 times:</p>
+<figure class="wide play" id="lab-judge" hidden></figure>
+<p>So look at two numbers. How many bad answers does the judge catch? How many good answers does it reject? Get them from about 100 answers that a person has labelled, and keep some of those answers aside, unseen, for the final test of the judge.</p>
+<h2>How many cases you need</h2>
+<p>A pass rate from a few cases is a rough guess. Move the number of cases and watch the range:</p>
+<figure class="wide play" id="lab-size" hidden></figure>
+<div class="tw"><table><thead><tr><th>Cases</th><th>Passed</th><th>The true rate is probably between</th></tr></thead><tbody><tr><td>20</td><td>18</td><td>70% and 97%</td></tr><tr><td>50</td><td>45</td><td>79% and 96%</td></tr><tr><td>100</td><td>90</td><td>83% and 94%</td></tr><tr><td>200</td><td>180</td><td>85% and 93%</td></tr><tr><td>500</td><td>450</td><td>87% and 92%</td></tr></tbody></table></div>
+<p>This is a 95% Wilson interval. If you compare two prompts on the same cases, you can see more with fewer, because you look only at the cases that changed.</p>
+<h2>The platform is four parts</h2>
+<p>You do not need a big product to start. You need four parts that fit together:</p>
+<figure class="dg wide"><div class="zones z4" role="group" aria-label="Four parts: capture with run record and private data removed, library with cases and labels, runner with old and new version, checks and judge, and report with fixed and broken cases and a decision."><div class="zone"><p class="zt">Capture</p><ul><li class="key"><b class="n">1</b><strong>Run record</strong><span>input, tools, answer, cost</span></li><li class=""><b class="n">2</b><strong>Private data</strong><span>removed before it is stored</span></li></ul></div><div class="zone"><span class="zl">pick a run</span><p class="zt">Library</p><ul><li class="key"><b class="n">3</b><strong>Cases</strong><span>frozen input and rules</span></li><li class=""><b class="n">4</b><strong>Labels</strong><span>what a person said</span></li></ul></div><div class="zone"><span class="zl">run all</span><p class="zt">Runner</p><ul><li class=""><b class="n">5</b><strong>Old and new</strong><span>same cases, several tries</span></li><li class="key"><b class="n">6</b><strong>Checks</strong><span>code first, then the judge</span></li><li class=""><b class="n">7</b><strong>Test mode</strong><span>sends nothing real</span></li></ul></div><div class="zone"><span class="zl">compare</span><p class="zt">Report</p><ul><li class="key"><b class="n">8</b><strong>What changed</strong><span>fixed, broken, cost, time</span></li><li class=""><b class="n">9</b><strong>Decision</strong><span>a person reads the broken ones</span></li></ul></div></div><figcaption>Saving a bad run as a case should take one click. If it is slow, nobody does it.</figcaption></figure>
+<p>A change goes through it like this:</p>
+<figure class="dg wide"><svg class="sq" viewBox="0 0 760 448" role="img" aria-label="A developer sends prompt version 8 to the runner. The runner sends 200 cases three times to the agent and gets 600 answers. Code checks run first, the judge checks the rest, and the report shows 6 fixed and 2 broken cases, which the developer reads."><line class="lane" x1="76" y1="42" x2="76" y2="444"/><rect x="5" y="6" width="142" height="36" rx="4"/><text class="t" x="76.0" y="29" text-anchor="middle">Developer</text><line class="lane" x1="228" y1="42" x2="228" y2="444"/><rect x="157" y="6" width="142" height="36" rx="4"/><text class="t" x="228.0" y="29" text-anchor="middle">Runner</text><line class="lane" x1="380" y1="42" x2="380" y2="444"/><rect x="309" y="6" width="142" height="36" rx="4"/><text class="t" x="380.0" y="29" text-anchor="middle">Agent</text><line class="lane" x1="532" y1="42" x2="532" y2="444"/><rect x="461" y="6" width="142" height="36" rx="4"/><text class="t" x="532.0" y="29" text-anchor="middle">Judge</text><line class="lane" x1="684" y1="42" x2="684" y2="444"/><rect x="613" y="6" width="142" height="36" rx="4"/><text class="t" x="684.0" y="29" text-anchor="middle">Report</text><g class=""><line x1="76" y1="74" x2="219" y2="74"/><polygon points="218,69 218,79 227,74"/></g><text class="s hl" x="152" y="66" text-anchor="middle"><tspan class="num">1</tspan> new prompt, version 8</text><g class=""><line x1="228" y1="118" x2="371" y2="118"/><polygon points="370,113 370,123 379,118"/></g><text class="s hl" x="304" y="110" text-anchor="middle"><tspan class="num">2</tspan> 200 cases, 3 tries each</text><g class=""><line x1="380" y1="162" x2="237" y2="162"/><polygon points="238,157 238,167 229,162"/></g><text class="s hl" x="304" y="154" text-anchor="middle"><tspan class="num">3</tspan> 600 answers and costs</text><rect class="key" x="148" y="189" width="161" height="25" rx="3"/><text class="s" x="228.0" y="206" text-anchor="middle">code checks run first</text><g class="keyl"><line x1="228" y1="244" x2="523" y2="244"/><polygon points="522,239 522,249 531,244"/></g><text class="s hl" x="380" y="236" text-anchor="middle"><tspan class="num">4</tspan> only what code cannot check</text><g class=""><line x1="532" y1="288" x2="237" y2="288"/><polygon points="238,283 238,293 229,288"/></g><text class="s hl" x="380" y="280" text-anchor="middle"><tspan class="num">5</tspan> yes or no, and why</text><g class="keyl"><line x1="228" y1="332" x2="675" y2="332"/><polygon points="674,327 674,337 683,332"/></g><text class="s hl" x="456" y="324" text-anchor="middle"><tspan class="num">6</tspan> version 7 against 8</text><g class="badl"><line x1="684" y1="376" x2="85" y2="376"/><polygon points="86,371 86,381 77,376"/></g><text class="s hl" x="380" y="368" text-anchor="middle"><tspan class="num">7</tspan> 6 fixed, 2 broken</text><rect class="key" x="2" y="403" width="181" height="25" rx="3"/><text class="s" x="92.4" y="420" text-anchor="middle">reads the 2 broken cases</text></svg><ol class="sql"><li><strong>Developer to Runner</strong> new prompt, version 8</li><li><strong>Runner to Agent</strong> 200 cases, 3 tries each</li><li><strong>Agent to Runner</strong> 600 answers and costs</li><li class="in"><strong>Runner</strong> code checks run first</li><li><strong>Runner to Judge</strong> only what code cannot check</li><li><strong>Judge to Runner</strong> yes or no, and why</li><li><strong>Runner to Report</strong> version 7 against 8</li><li><strong>Report to Developer</strong> 6 fixed, 2 broken</li><li class="in"><strong>Developer</strong> reads the 2 broken cases</li></ol><figcaption>Made-up numbers. The judge comes last because it is the slowest and least certain check.</figcaption></figure>
+<h2>The first version fits in one file</h2>
+<p>This is enough to begin. I ran it with Python 3.15. You add the agent, the judge and the cases:</p>
+<pre><code>import re
+
+def check(rule, answer):
+    if rule[&quot;by&quot;] == &quot;code&quot;:
+        found = re.search(rule[&quot;pattern&quot;], answer) is not None
+        return found == rule[&quot;want&quot;]
+    return judge(rule[&quot;question&quot;], answer)   # a second model, answers yes or no
+
+def run(cases, agent, tries=3):
+    report = {}
+    for case in cases:
+        answers = [agent(case[&quot;input&quot;], case[&quot;data&quot;]) for _ in range(tries)]
+        good = sum(all(check(r, a) for r in case[&quot;rules&quot;]) for a in answers)
+        report[case[&quot;id&quot;]] = good / tries
+    return report
+
+def compare(old, new):
+    for case in old:
+        if new[case] != old[case]:
+            print(case, f&quot;{old[case]:.0%} -&gt; {new[case]:.0%}&quot;)</code></pre>
+<p>One case can look like this:</p>
+<pre><code>{&quot;id&quot;: &quot;late-orders-03&quot;,
+ &quot;input&quot;: &quot;Which orders are late today?&quot;,
+ &quot;data&quot;: {&quot;today&quot;: &quot;2026-03-14&quot;, &quot;orders&quot;: &quot;orders-7.json&quot;},
+ &quot;rules&quot;: [
+   {&quot;by&quot;: &quot;code&quot;, &quot;pattern&quot;: &quot;A-1042&quot;, &quot;want&quot;: true},
+   {&quot;by&quot;: &quot;code&quot;, &quot;pattern&quot;: &quot;[0-9]{3}-[0-9]{4}&quot;, &quot;want&quot;: false},
+   {&quot;by&quot;: &quot;model&quot;, &quot;question&quot;: &quot;Does it say which orders are late?&quot;}]}</code></pre>
+<h2>What to build next, in order</h2>
+<ol><li><strong>A button that turns a run into a case.</strong> Without it, the library stops growing after a month.</li><li><strong>A page that compares two versions.</strong> Show the changed cases first and the average last.</li><li><strong>A run on every pull request.</strong> Use a small, fast set there and the full set before a release.</li><li><strong>A page to label answers.</strong> One answer, two buttons, one field for the reason.</li><li><strong>A sample of live runs.</strong> Users ask things your cases do not cover.</li></ol>
+<h2>Before and after the release</h2>
+<div class="tw"><table><thead><tr><th></th><th>Saved cases</th><th>Live runs</th></tr></thead><tbody><tr><td>When</td><td>Before the release</td><td>Every day</td></tr><tr><td>Tells you</td><td>If a change broke something you know</td><td>What you did not think of</td></tr><tr><td>Right answer known</td><td>Yes</td><td>Mostly not</td></tr><tr><td>Use</td><td>Stop a bad release</td><td>Find new cases</td></tr></tbody></table></div>
+<h2>What goes wrong</h2>
+<div class="tw"><table><thead><tr><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Everything passes</td><td>The cases are too easy. Add runs that failed</td></tr><tr><td>The score rises, users still complain</td><td>You measure the wrong thing. Read 50 new runs</td></tr><tr><td>The judge changed, so all scores moved</td><td>Fix the judge&#x27;s model and prompt, and test it again after a change</td></tr><tr><td>You wrote the prompt to fit the cases</td><td>Keep some cases aside and look at them only before a release</td></tr><tr><td>The full run is slow and expensive</td><td>Run cases side by side, and reuse answers that did not change</td></tr></tbody></table></div>
+<h2>When you do not need this</h2>
+<p>If the output has one right answer and code can check it, normal tests are enough. If ten people use the agent, read all their runs. Build the platform when you change prompts often and can no longer read everything.</p>
+<script src="play.js"></script>
+
+<p>Next: <a href="lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a></p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>

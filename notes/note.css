@@ -131,7 +131,7 @@ ol li + li { margin-top: var(--space-xs); }
 .play svg text { font-size: 13px; fill: var(--color-ink); } .play svg .small { font-size: 12px; fill: var(--color-muted); } .play .gone { opacity: 0; } .play svg .on { font-weight: 700; }
 .play .dot { stroke-width: 1.5; } .fit .dot { fill: #dbe2fb; stroke: var(--color-accent); } .hit .dot { stroke: var(--color-accent); }
 .play svg .miss text, .play svg .hit text { fill: #fff; } .play svg .num { font-size: 34px; fill: #fff; } .play svg .unit { font-size: 12px; fill: #fff; }
-.bar { transition: x .3s, y .3s, width .3s, height .3s, fill .3s; } .bar.hit { fill: var(--color-accent); } .bar.miss { fill: #b3261e; } .bar.soft { fill: #7b828c; }
+.bar { transition: x .3s, y .3s, width .3s, height .3s, fill .3s; } .bar.hit { fill: var(--color-accent); } .bar.miss { fill: #b3261e; } .bar.soft2 { fill: #b9c6f7; } .play .soft .dot { fill: #7b828c; stroke: #7b828c; } .bar.soft { fill: #7b828c; }
 .axis { stroke: #7b828c; } .blob { stroke: none; transition: r .3s, fill .3s; } .blob.fit { fill: #b9c6f7; } .blob.miss { fill: #eab4b0; } .edge { fill: none; stroke: var(--color-ink); stroke-width: 2.5; transition: r .3s; }
 .tiny { fill: var(--color-accent); transition: cx .2s, cy .2s; } .tiny.miss { fill: #b3261e; } .ln { fill: none; stroke-width: 3; } .ln.old { stroke: #9aa0a8; } .ln.new { stroke: var(--color-accent); } .now { stroke: var(--color-ink); stroke-dasharray: 3 4; }
 .vm { fill: #eef1fd; stroke: var(--color-accent); stroke-width: 2; transition: fill .3s; } .vm.off { fill: #f3f4f6; stroke: #7b828c; stroke-dasharray: 4 5; }

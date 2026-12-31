@@ -154,7 +154,7 @@
       "problem": "Nobody can say what the agent did",
       "solution": "Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.",
       "steps": ["Run", "Record", "Replay", "Find the step", "Fix"],
-      "post": ""
+      "post": "build-evals"
     },
     {
       "problem": "The AI cannot use the systems you already have",
@@ -277,7 +277,7 @@
       "link": "https://academy.langchain.com/certificates/y7xl8vfsxj"
     }
   ],
-  "posts": ["ask-question", "lambdas-as-tools", "fails-halfway", "prompt-tests", "same-message-twice", "agents-on-aws", "heavy-lifting", "tools-not-retrieval", "smart-context", "runtime-loss"],
+  "posts": ["ask-question", "build-evals", "lambdas-as-tools", "fails-halfway", "prompt-tests", "same-message-twice", "agents-on-aws", "heavy-lifting", "tools-not-retrieval", "smart-context", "runtime-loss"],
   "cv": {
     "headline": "Senior Software Developer, AI agents and full stack",
     "summary": "I build AI agents and the software around them. I take ideas to a working prototype fast, then take the prototype to production.",
