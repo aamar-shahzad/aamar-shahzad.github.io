@@ -50,7 +50,7 @@
   - Built the company's first AI agents on AWS Lambda, then moved them to Bedrock AgentCore, with live data through tools
   - Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers
   - Built evaluation tools and a replayable record of each AI run, which the team uses to improve results
-  - Cut model cost and waiting time with prompt caching, model routing and batched queues
+  - Cut model cost by about 40% with prompt caching and by picking the model for each task
   - Add human approval, access control and security scans to AI systems
 - 2023 to 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
   - Researched federated learning that keeps each party's data private, using Intel SGX
