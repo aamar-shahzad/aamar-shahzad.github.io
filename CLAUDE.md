@@ -14,14 +14,16 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 ## Rules
 
 - Plain HTML and CSS that can be edited by hand. No framework, no build, and no JavaScript unless a feature needs it.
-- The one script on the site is in each note: it starts a diagram's build when the diagram scrolls into view. With scripting off or reduced motion on, the diagram shows complete and still.
+- `index.html` has one script: the button that prints the page.
+- The print styles turn the page into a one-page résumé. Check that it still fits after adding text.
+- Each note has one script: it starts a diagram's build when the diagram scrolls into view. With scripting off or reduced motion on, the diagram shows complete and still.
 - Keep facts the same in three places: the visible page, the JSON-LD block in `index.html`, and `llms.txt`.
 - Never add a phone number, details from inside an employer (customers, product names, numbers), or invented metrics, quotes and logos.
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
 - Use colours and fonts only through the tokens in `:root`. No gradients, glows or decorative images.
 - No videos.
-- Orange and blue appear only in the headline.
-- Keep the page short: skills first, one line per job and per project. No case studies and no hiring call.
+- Blue is the only colour: the first screen and links on hover. No slogans; the first screen is the name and one plain sentence.
+- Keep the page short: skills, experience, education, notes and contact. One line per job. No projects, no case studies and no hiring call.
 - About the current employer, show only the job title, company name, city and years. Never describe its products, features or systems.
 - A diagram is inline SVG inside a `<figure>` with a caption, with labelled arrows, and shows one idea.
 - Text contrast meets WCAG AA, every link and button has a visible focus style, and the page works from 320px to 1920px wide without sideways scrolling.

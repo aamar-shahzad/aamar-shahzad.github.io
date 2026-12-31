@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aamar Shahzad. I build AI agents where the model plans and code does the work.">
+<meta property="og:image:alt" content="Aamar Shahzad, Senior Software Developer, Ottawa. I build AI agents and the software around them.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,7 +163,7 @@
 }
 </script>
 <style>
-:root{--ink:#101214;--soft:#4a4f57;--rule:#c9ccd1;--o:#ff6a13;--b:#1f3fe0;--sans:"Archivo","Helvetica Neue",Arial,sans-serif}
+:root{--ink:#101214;--soft:#4a4f57;--rule:#c9ccd1;--b:#1f3fe0;--sans:"Archivo","Helvetica Neue",Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.5 var(--sans)}
@@ -179,11 +179,10 @@ a:hover{color:var(--b)}
 .bar ul{display:flex;gap:1.3rem;font-size:1rem}.bar li a{text-decoration:none}
 @media(max-width:560px){.bar li:nth-child(-n+3){display:none}}
 h1,h2,.big{font-stretch:68%;font-weight:800;line-height:1.08}
-h1{font-size:clamp(2.6rem,6.2vw,4.9rem);max-width:12em;text-wrap:balance}
-.m,.c{padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.m{background:var(--o)}.c{background:var(--b);color:#fff}
+h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.95}
 .hero{padding-block:clamp(2.2rem,5vw,4rem)}
-.hero p{margin-top:1.4rem;font-size:1.25rem;max-width:36em}
+.hero{background:var(--b);color:#fff}.hero a:hover,.hero button:hover{color:#fff;text-decoration-thickness:.16em}.hero :focus-visible{outline-color:#fff}
+.hero p{margin-top:.5rem;font-size:1.125rem}.hero .say{margin-top:1.2rem;font-size:clamp(1.35rem,2.6vw,2rem);font-weight:600;line-height:1.25}
 .links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1rem;font-weight:700}
 section{padding-block:clamp(2.4rem,5vw,4rem);border-top:2px solid var(--ink)}
 h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1.4rem}
@@ -195,24 +194,37 @@ h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1.4rem}
 .two>*{min-width:0}
 .rows li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;padding-block:.6rem;border-top:1px solid var(--rule)}
 .rows b{display:block}.y{color:var(--soft)}
-.pr{display:grid;gap:0 4rem}
-.pr li{padding-block:.9rem;border-top:1px solid var(--rule)}
-.pr a{font-weight:800;font-size:1.25rem}.pr span{display:block;color:var(--soft)}
 .nt li{padding-block:.6rem;border-top:1px solid var(--rule)}.nt a{font-weight:700}.nt{display:grid;gap:0 4rem}
-@media(min-width:820px){.sk>li{grid-template-columns:11rem minmax(0,1fr)}.sk .g{padding-top:.5rem}.two,.pr,.nt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:820px){.sk>li{grid-template-columns:11rem minmax(0,1fr)}.sk .g{padding-top:.5rem}.two,.nt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
+[hidden]{display:none!important}
+button{font:inherit;font-stretch:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.2em}
+button:hover{color:var(--b)}
+@media(max-width:560px){.more{gap:.35rem 1.3rem}}
+@page{margin:12mm 14mm}
+@media print{
+body{font-size:9.5pt;line-height:1.35}.wrap{max-width:none;padding:0}.bar,.skip,#notes,#print,main .links{display:none!important}
+.hero{padding:0 0 8pt;background:none;color:inherit}h1{font-size:26pt;line-height:1.05}.hero p{font-size:9.5pt;margin-top:2pt}.hero .say{font-size:12pt;margin-top:3pt}
+section{padding:8pt 0;border-top:1px solid #101214;break-inside:avoid}h2{font-size:13pt;margin-bottom:3pt}
+.sk>li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 1em;padding:1.5pt 0;border:0}.sk .g{padding:0}
+.sk>li>div{display:flex;flex-wrap:wrap;gap:0 .9em}.big,.more{display:contents;color:inherit}.big li{font-size:9.5pt;font-weight:700;font-stretch:100%;line-height:1.35}
+button,a{text-decoration:none!important}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2em}.rows li{padding:2.5pt 0;border:0}.rows li{grid-template-columns:6.6em minmax(0,1fr);gap:.6em}
+footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}footer a[href^=http]::after{content:" " attr(data-u);font-weight:400}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap"><a class="me" href="#main">Aamar Shahzad</a><nav aria-label="Sections"><ul><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<header class="bar"><div class="wrap"><a class="me" href="#main">Aamar Shahzad</a><nav aria-label="Sections"><ul><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#notes">Notes</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
 <main id="main">
-<div class="wrap hero">
-<h1>I build AI agents where <span class="m">the model plans</span> and <span class="c">code does the work</span>.</h1>
-<p>Senior Software Developer in Ottawa, Canada. I work across AI, backend, frontend and cloud, and have been in software since 2018.</p>
-<div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a href="https://github.com/aamar-shahzad">GitHub</a></div>
-</div>
+<div class="hero"><div class="wrap">
+<h1>Aamar Shahzad</h1>
+<p class="say">I build AI agents and the software around them.</p>
+<p>Senior Software Developer in Ottawa, Canada. In software since 2018.</p>
+<div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a><button id="print" type="button" hidden>Print a one-page résumé</button></div>
+</div></div>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
 <li><span class="g">AI agents</span><div><ul class="big"><li>LangGraph</li><li>LangChain</li><li>AWS Bedrock</li><li>MCP</li></ul><ul class="more"><li>Bedrock AgentCore</li><li>Human in the loop</li><li>Prompt caching</li><li>Structured output</li></ul></div></li>
 <li><span class="g">Models</span><div><ul class="big"><li>Claude</li><li>Gemini</li><li>OpenAI</li><li>PyTorch</li></ul><ul class="more"><li>Ollama</li><li>PEFT fine-tuning</li><li>Object detection and segmentation</li></ul></div></li>
@@ -224,7 +236,7 @@ footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 <li><span class="g">Testing</span><div><ul class="big"><li>pytest</li><li>Jest</li><li>Cypress</li></ul><ul class="more"><li>React Testing Library</li></ul></div></li>
 <li><span class="g">Distributed trust</span><div><ul class="big"><li>Federated learning</li><li>Solidity</li></ul><ul class="more"><li>Microsoft CCF</li><li>Paillier encryption</li></ul></div></li>
 </ul></div></section>
-<section id="work"><div class="wrap two"><div><h2>Work</h2><ul class="rows">
+<section id="experience"><div class="wrap two"><div><h2>Experience</h2><ul class="rows">
 <li><span class="y">2025 to now</span><span><b>Senior Software Developer</b> Edge Signal, Ottawa</span></li>
 <li><span class="y">2023 to 2025</span><span><b>Research Assistant and ML Developer</b> T-RIZE Lab, Montreal</span></li>
 <li><span class="y">2021 to 2022</span><span><b>Senior Full Stack Developer</b> BCDapps, Islamabad</span></li>
@@ -234,15 +246,6 @@ footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 <li><span class="y">2023 to 2025</span><span><b>M.Sc. in Information Technology Engineering</b> École de technologie supérieure, Montreal</span></li>
 <li><span class="y">2017 to 2021</span><span><b>B.Sc. in Information Technology</b> Quaid-e-Azam University, Islamabad</span></li>
 </ul></div></div></section>
-<section id="projects"><div class="wrap"><h2>Personal projects</h2><ul class="pr">
-<li><a href="https://github.com/aamar-shahzad/mcp-screenshot-server">mcp-screenshot-server</a><p>Lets an AI assistant capture and annotate screenshots.</p><span>Python, MCP</span></li>
-<li><a href="https://github.com/aamar-shahzad/ci-triage-mcp">ci-triage-mcp</a><p>Finds why a GitHub Actions run failed.</p><span>Node.js, MCP</span></li>
-<li><a href="https://github.com/aamar-shahzad/sysAgent">sysAgent</a><p>An agent for system tasks that asks before it acts.</p><span>Python, LangGraph</span></li>
-<li><a href="https://github.com/aamar-shahzad/CCF_FL_Block">CCF_FL_Block</a><p>My master’s thesis code: federated learning in secure hardware.</p><span>C++, Python</span></li>
-<li><a href="https://github.com/aamar-shahzad/autoresearch-oss">autoresearch-oss</a><p>A fine-tuning experiment that must pass evaluation before deployment.</p><span>Python, PEFT</span></li>
-<li><a href="https://github.com/aamar-shahzad/expensTrack">expensTrack</a><p>An expense tracker that works offline and reads receipts.</p><span>React, TypeScript</span></li>
-<li><a href="https://github.com/aamar-shahzad/blinkEye">blinkEye</a><p>A macOS app that reminds you to rest your eyes.</p><span>Swift</span></li>
-</ul></div></section>
 <section id="notes"><div class="wrap"><h2>Notes</h2><ul class="nt">
 <li><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></li>
 <li><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></li>
@@ -250,6 +253,13 @@ footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 <li><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></li>
 </ul></div></section>
 </main>
-<footer id="contact"><div class="wrap links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a href="https://github.com/aamar-shahzad">GitHub</a></div></footer>
+<footer id="contact"><div class="wrap links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('print');
+  b.hidden = false;
+  b.addEventListener('click', function () { window.print(); });
+})();
+</script>
 </body>
 </html>

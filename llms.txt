@@ -20,7 +20,7 @@
 - Testing: pytest, Jest, Cypress, React Testing Library
 - Distributed trust: Federated learning, Solidity, Microsoft CCF, Paillier encryption
 
-## Work
+## Experience
 
 - 2025 to now: Senior Software Developer, Edge Signal, Ottawa
 - 2023 to 2025: Research Assistant and ML Developer, T-RIZE Lab, Montreal
@@ -32,16 +32,6 @@
 
 - 2023 to 2025: M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal
 - 2017 to 2021: B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad
-
-## Personal projects
-
-- [mcp-screenshot-server](https://github.com/aamar-shahzad/mcp-screenshot-server): Lets an AI assistant capture and annotate screenshots. Python, MCP.
-- [ci-triage-mcp](https://github.com/aamar-shahzad/ci-triage-mcp): Finds why a GitHub Actions run failed. Node.js, MCP.
-- [sysAgent](https://github.com/aamar-shahzad/sysAgent): An agent for system tasks that asks before it acts. Python, LangGraph.
-- [CCF_FL_Block](https://github.com/aamar-shahzad/CCF_FL_Block): My master’s thesis code: federated learning in secure hardware. C++, Python.
-- [autoresearch-oss](https://github.com/aamar-shahzad/autoresearch-oss): A fine-tuning experiment that must pass evaluation before deployment. Python, PEFT.
-- [expensTrack](https://github.com/aamar-shahzad/expensTrack): An expense tracker that works offline and reads receipts. React, TypeScript.
-- [blinkEye](https://github.com/aamar-shahzad/blinkEye): A macOS app that reminds you to rest your eyes. Swift.
 
 ## Notes
 
