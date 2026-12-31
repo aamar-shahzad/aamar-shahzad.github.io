@@ -70,7 +70,6 @@ p { margin: 0; text-wrap: pretty; }
 p:not([class]) { max-width: 65ch; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 dl, dd, figure { margin: 0; }
-video { max-width: 100%; height: auto; display: block; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 @media (max-width: 60rem) { :root { --gutter: 24px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; } }
@@ -141,11 +140,6 @@ main { min-width: 0; max-width: 50rem; padding-bottom: var(--space-2xl); contain
 }
 
 /* videos and contact */
-.clip { margin-top: var(--space-lg); max-width: 40rem; }
-.clip video { width: 100%; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
-.clip figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
-.transcript { margin-top: var(--space-2xs); max-width: 40rem; font-size: var(--text-sm); color: var(--color-muted); }
-.transcript summary { padding-block: var(--space-2xs); cursor: pointer; }
 .say { max-width: 28em; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink); overflow-wrap: break-word; }
 .say a { text-decoration-color: var(--color-muted); }
 
@@ -457,8 +451,6 @@ main { min-width: 0; max-width: 50rem; padding-bottom: var(--space-2xl); contain
 <li><p class="when">2025</p><div><h3><a href="notes/smart-context.html">Smart context beats large context</a></h3><p class="what">Managing context matters more than a bigger window</p></div></li>
 <li><p class="when">2026</p><div><h3><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></h3><p class="what">An agent loop corrects itself the way training does, without changing weights</p></div></li>
 </ol>
-<figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/notes.jpg" aria-label="Video: four notes on AI agents"><source src="media/notes.mp4" type="video/mp4"></video><figcaption>All four notes in 32 seconds</figcaption></figure>
-<details class="transcript"><summary>Text of this video</summary><p>Four notes on AI agents. The model plans, code does the work. Ask the live system, not a copy. Small contexts beat one large one. An agent is a loop that corrects itself: plan, act, reflect. Read the notes at aamar-shahzad.github.io.</p></details>
 </section>
 
 <section class="sec" id="research"><h2>Research and education</h2>
@@ -467,11 +459,6 @@ main { min-width: 0; max-width: 50rem; padding-bottom: var(--space-2xl); contain
 <li><p class="when">2023 to 2025</p><div><h3>M.Sc. in Information Technology Engineering</h3><p class="org">École de technologie supérieure, Montreal</p></div></li>
 <li><p class="when">2017 to 2021</p><div><h3>B.Sc. in Information Technology</h3><p class="org">Quaid-e-Azam University, Islamabad</p></div></li>
 </ol>
-</section>
-
-<section class="sec" id="intro"><h2>Video introduction</h2>
-<figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/intro.jpg" aria-label="Video: introduction to Aamar Shahzad"><source src="media/intro.mp4" type="video/mp4"></video><figcaption>A 22-second introduction</figcaption></figure>
-<details class="transcript"><summary>Text of this video</summary><p>Aamar Shahzad, AI engineer and full stack developer. The model plans. Code does the work. I build the whole product, from interface to cloud: Interface, API, Agent, Cloud. See my work at aamar-shahzad.github.io.</p></details>
 </section>
 
 <section class="sec" id="contact"><h2>Contact</h2>
