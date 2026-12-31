@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stop letting the model do the heavy lifting</title>
-<meta name="description" content="Treat the model as the orchestrator and let code process the data.">
+<meta name="description" content="Let the model plan and let code process the data. Measured on 40,000 made-up orders.">
 <link rel="canonical" href="https://aamar-shahzad.github.io/notes/heavy-lifting.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Stop letting the model do the heavy lifting">
-<meta property="og:description" content="Treat the model as the orchestrator and let code process the data.">
+<meta property="og:description" content="Let the model plan and let code process the data. Measured on 40,000 made-up orders.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/heavy-lifting.html">
 <meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <link rel="icon" href="../favicon.ico">
@@ -22,28 +22,27 @@
 <article>
 <a href="../index.html">Aamar Shahzad</a>
 <h1>Stop letting the model do the heavy lifting</h1>
-<p class="meta">First posted on LinkedIn in 2026</p>
+<p class="meta">First posted on LinkedIn in 2026. Expanded in December 2026.</p>
 
 <p>Many companies hold back on AI agents for three reasons: cost, wrong answers and security. All three get worse when the model is treated as the engine instead of the orchestrator.</p>
-<p>Ask a model to read a large dataset from your internal services and you fill its context window, raise the bill and invite made-up answers.</p>
-
+<h2>One question, two ways</h2>
+<p>Take 40,000 made-up orders in a JSON file and ask: how much did store 12 refund in March? You can give the model the data, or let it write a short script that reads the data. I measured both with <a href="example.py">example.py</a>.</p>
+<figure class="dg"><svg viewBox="0 0 340 142" role="img" aria-label="Reading the data takes 1,521,975 tokens. Writing a script and reading its result takes 91." style="max-width:459px"><text class="t" x="8" y="18" >Model reads the data</text><rect x="8" y="26" width="324.0" height="16" rx="2" class="gry"/><text class="s" x="8" y="59" >1,521,975 tokens</text><text class="t" x="8" y="92" >Model writes a script, reads the result</text><rect x="8" y="100" width="2.0" height="16" rx="2" class="acc"/><text class="s" x="8" y="133" >91 tokens</text></svg><figcaption>The file is 3.5 MB. The second bar is drawn wider than it should be, or you would not see it. The question and the instructions are left out of both.</figcaption></figure>
+<p>The first way does not even fit into a context window of one million tokens. This is all the model has to write for the second way:</p>
+<pre><code>import json
+rows = json.load(open(&quot;orders.json&quot;))
+hit = [r[&quot;amount&quot;] for r in rows
+       if r[&quot;store&quot;] == 12 and r[&quot;status&quot;] == &quot;refunded&quot; and r[&quot;date&quot;].startswith(&quot;2026-03&quot;)]
+print(json.dumps({&quot;refunds&quot;: len(hit), &quot;total&quot;: round(sum(hit), 2)}))</code></pre>
+<p>And this is all it reads back:</p>
+<pre><code>{&quot;refunds&quot;: 5, &quot;total&quot;: 564.79}</code></pre>
 <h2>Keep the model out of the data</h2>
-<p>The model decides what to do, and code does it.</p>
-<ul>
-<li><strong>Connect through existing service entry points.</strong> The agent triggers the retrieval, but it never reads ten megabytes of JSON.</li>
-<li><strong>Compute in a sandbox.</strong> The agent writes a small script that processes the data inside a secure sandbox.</li>
-<li><strong>Return only the result.</strong> The code runs on your own infrastructure and hands back the final figure or summary.</li>
-</ul>
-
 <figure class="dg"><div class="pair"><div><p class="dg-t">Model as the engine</p><svg viewBox="0 0 320 268" role="img" aria-label="With the model as the engine, every row of data goes into the model's context, and the answer may be made up." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Internal service</text><text class="s" x="34" y="52">a large dataset</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">all rows into context</text><rect x="20" y="108" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="130">Model</text><text class="s" x="34" y="148">reads every row and computes</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">answer, may be made up</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">User</text><text class="s" x="34" y="244">gets the answer</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div><div><p class="dg-t">Model as the orchestrator</p><svg viewBox="0 0 320 268" role="img" aria-label="With the model as the orchestrator, the model sends a small script to a sandbox, the code runs on the data there, and only one result comes back." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Model</text><text class="s" x="34" y="52">plans and writes a short script</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">small script</text><rect x="20" y="108" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="130">Sandbox</text><text class="s" x="34" y="148">code runs on the data, which stays here</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">one result</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">writes the answer</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>With the model as the orchestrator, the data never enters the model. A script goes to the sandbox and one result comes back.</figcaption></figure>
-
-<h2>Why this works</h2>
-<ul>
-<li><strong>Security.</strong> The data stays in a controlled environment.</li>
-<li><strong>Accuracy.</strong> Code computes exactly what it says, and you can test it.</li>
-<li><strong>Cost.</strong> You do not pay for thousands of tokens to filter a CSV file.</li>
-</ul>
-<p>Useful agents need a safe way to run what they decide, not just a chat window.</p>
+<ul><li><strong>Connect through existing service entry points.</strong> The agent triggers the retrieval, but it never reads the full response.</li><li><strong>Compute in a sandbox.</strong> No network, no secrets, a time limit and a memory limit. Treat the script as code from a stranger.</li><li><strong>Return only the result.</strong> Set a size limit on the output, or one careless print brings all the data back.</li></ul>
+<h2>What can go wrong</h2>
+<ul><li><strong>The script is wrong but runs.</strong> A misspelled status gives a total of 0, and the model reports it with confidence. Return the row count with every total, so that 0 rows looks suspicious.</li><li><strong>The model guesses the columns.</strong> Give it the column names and two sample rows first.</li><li><strong>The same question comes back every day.</strong> Then stop generating the script. Make it a tested tool.</li></ul>
+<h2>When to let the model read</h2>
+<p>When meaning matters more than counting: a contract, a complaint, a short list. Code cannot tell you if a customer is angry.</p>
 
 <p>Next: <a href="tools-not-retrieval.html">Tools instead of retrieval for live data</a></p>
 

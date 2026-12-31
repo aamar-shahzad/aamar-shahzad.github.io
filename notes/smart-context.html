@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart context beats large context</title>
-<meta name="description" content="Why managing context matters more than a bigger context window.">
+<meta name="description" content="Every model call sends the whole conversation again. What you keep in it decides the cost.">
 <link rel="canonical" href="https://aamar-shahzad.github.io/notes/smart-context.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Smart context beats large context">
-<meta property="og:description" content="Why managing context matters more than a bigger context window.">
+<meta property="og:description" content="Every model call sends the whole conversation again. What you keep in it decides the cost.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/smart-context.html">
 <meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <link rel="icon" href="../favicon.ico">
@@ -22,31 +22,29 @@
 <article>
 <a href="../index.html">Aamar Shahzad</a>
 <h1>Smart context beats large context</h1>
-<p class="meta">First posted on LinkedIn in 2025</p>
+<p class="meta">First posted on LinkedIn in 2025. Expanded in December 2026.</p>
 
-<p>Every new model release advertises a larger context window. A bigger window does not mean a better answer, because models can lose track long before they reach the limit.</p>
-
+<p>Every new model release advertises a larger context window. A bigger window does not mean a better answer, because models can lose track long before they reach the limit. It also costs more than it seems.</p>
+<h2>You pay for the same text on every call</h2>
+<p>An agent sends the whole conversation with each model call. So one large tool result is not read once. It is read on every call that follows. I measured it with 500 made-up orders and 10 calls in <a href="example.py">example.py</a>.</p>
+<figure class="dg"><svg viewBox="0 0 340 142" role="img" aria-label="Over 10 calls, keeping the full tool result sends 223,680 tokens. Keeping a pointer sends 33,700." style="max-width:459px"><text class="t" x="8" y="18" >Keep the full tool result</text><rect x="8" y="26" width="324.0" height="16" rx="2" class="gry"/><text class="s" x="8" y="59" >223,680 tokens</text><text class="t" x="8" y="92" >Keep a pointer to a file</text><rect x="8" y="100" width="48.8" height="16" rx="2" class="acc"/><text class="s" x="8" y="133" >33,700 tokens</text></svg><figcaption>Input tokens over 10 calls. The tool result is 19,018 tokens and the pointer is 20. Instructions (2,000) and new text per call (300) are assumed.</figcaption></figure>
+<p>The pointer is one line. The agent opens the file again only when it needs a detail:</p>
+<pre><code>Saved 500 orders to orders.json. Columns: id, store, date, amount, status.</code></pre>
 <h2>Manage context the way an operating system manages memory</h2>
-<p>An operating system runs well on limited memory because it manages that memory. Do the same with context. The gain comes less from a stronger model and more from how you engineer the context.</p>
-<ul>
-<li><strong>Offload computation.</strong> When accuracy matters, ask the model for code or logic, not for the final answer.</li>
-<li><strong>Use tools, APIs and files as context carriers.</strong> The data stays outside, and the agent fetches only what it needs.</li>
-</ul>
-
+<p>An operating system runs well on limited memory because it decides what stays in memory and what goes to disk. Do the same with context.</p>
+<div class="tw"><table><thead><tr><th>Keep in the window</th><th>Move out, keep a pointer</th><th>Drop</th></tr></thead><tbody><tr><td>The goal and the rules</td><td>Large tool results</td><td>Failed attempts, after noting the reason</td></tr><tr><td>Decisions made so far</td><td>Full documents</td><td>Old versions of the same data</td></tr><tr><td>The last few steps</td><td>Logs</td><td>Small talk</td></tr></tbody></table></div>
+<h2>Put the stable part first</h2>
+<p>Many providers can cache the start of a prompt and charge less for it on the next call. The cache only works while that start stays exactly the same. So the order matters: instructions and tool list first, then the conversation, and changing values such as the current time last. One timestamp on the first line can switch the whole cache off.</p>
 <h2>Split context across agents</h2>
-<p>One agent on a complex task reaches its limit, and quality drops. It is like asking one person to remember every detail of a large project. I give each specialised agent its own context:</p>
-<ul>
-<li>a setup agent that turns requirements into a structured specification</li>
-<li>a manager agent that allocates the tasks</li>
-<li>implementation agents that each focus on one domain</li>
-<li>ad-hoc agents for context-heavy jobs such as debugging</li>
-</ul>
-<p>It is the same idea as microservices: loose coupling and specialised parts.</p>
-
+<p>One agent on a complex task reaches its limit, and quality drops. I give each specialised agent its own context: one that turns requirements into a specification, one that hands out the tasks, and one for each domain.</p>
 <figure class="dg"><div class="pair"><div><p class="dg-t">One agent</p><svg viewBox="0 0 320 172" role="img" aria-label="One agent holds requirements, plan, code and logs in a single context window, and quality drops as it fills." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="34">One context window</text><text class="s" x="34" y="52">requirements, plan, code, logs</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">everything at once</text><rect x="20" y="108" width="280" height="52" rx="4"/><text class="t" x="34" y="130">Answer</text><text class="s" x="34" y="148">quality drops as the window fills</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:108px;--d:0.71s"/></svg></div><div><p class="dg-t">Several agents</p><svg viewBox="0 0 320 268" role="img" aria-label="A setup agent passes a specification to a manager agent, which passes one task to each implementation agent, so every context stays small." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Setup agent</text><text class="s" x="34" y="52">requirements only</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">specification</text><rect x="20" y="108" width="280" height="52" rx="4"/><text class="t" x="34" y="130">Manager agent</text><text class="s" x="34" y="148">specification only</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">one task each</text><rect x="20" y="204" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="226">Implementation agents</text><text class="s" x="34" y="244">one domain each</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>With several agents, each one receives only what its job needs, so each window stays small.</figcaption></figure>
-
-<h2>Tools that carry context</h2>
-<p>Protocols such as MCP give agents a standard way to reach tools and data, so they fetch context on demand instead of hoarding it.</p>
+<p>The handover between agents decides if this works. Pass a short, structured note, not the whole conversation:</p>
+<pre><code>{&quot;goal&quot;: &quot;Find why March refunds went up&quot;,
+ &quot;known&quot;: [&quot;Only store 12 went up&quot;, &quot;Prices did not change&quot;],
+ &quot;files&quot;: [&quot;orders.json&quot;],
+ &quot;return&quot;: &quot;One cause, with the row count behind it&quot;}</code></pre>
+<h2>When one agent is better</h2>
+<p>Splitting has a price: every handover loses something. If the steps depend closely on each other, or the task fits easily in one window, keep one agent.</p>
 
 <p>Next: <a href="runtime-loss.html">Agent design is loss minimization at runtime</a></p>
 

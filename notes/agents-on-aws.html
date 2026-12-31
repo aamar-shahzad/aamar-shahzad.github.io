@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running an AI agent on AWS with live data</title>
+<meta name="description" content="Where the agent should run, how it knows the user, and how existing APIs become its tools.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/agents-on-aws.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Running an AI agent on AWS with live data">
+<meta property="og:description" content="Where the agent should run, how it knows the user, and how existing APIs become its tools.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/agents-on-aws.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>Running an AI agent on AWS with live data</h1>
+<p class="meta">December 2026</p>
+
+<p>Getting an agent to answer on your laptop takes a day. Serving it to many users takes other decisions: where it runs, how it knows who is asking, and how it reads live data without waiting or cost getting out of hand. I built the first AI agents at my company. They started on AWS Lambda, and later I moved them to Bedrock AgentCore. This is what I would tell someone who starts today.</p>
+<h2>The path of one question</h2>
+<figure class="dg"><svg viewBox="0 0 340 420" role="img" aria-label="The app sends a question with the sign-in token. AgentCore Runtime checks the token and isolates the session. The agent asks a Bedrock model, which picks a tool. The tool checks permission and reads the live system." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Your app</text><text class="s" x="20" y="48" >sends the question and the sign-in token</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" ></text><rect x="8" y="96" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="118" >AgentCore Runtime</text><text class="s" x="20" y="136" >checks the token, isolates the session</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" >token is valid</text><rect x="8" y="184" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="206" >Agent</text><text class="s" x="20" y="224" >asks a Bedrock model what to do</text><line x1="166.0" y1="236" x2="166.0" y2="263"/><polygon points="161.0,262 171.0,262 166.0,270"/><text class="e" x="178.0" y="256" >the model picks a tool</text><rect x="8" y="272" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="294" >Tools</text><text class="s" x="20" y="312" >your existing code, as Lambda functions</text><line x1="166.0" y1="324" x2="166.0" y2="351"/><polygon points="161.0,350 171.0,350 166.0,358"/><text class="e" x="178.0" y="344" >permission checked again</text><rect x="8" y="360" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="382" >Live systems</text><text class="s" x="20" y="400" >APIs and databases</text></svg><figcaption>The token is checked at the door and the permission is checked again in the tool. The answer streams back to the app.</figcaption></figure>
+<h2>Lambda or AgentCore</h2>
+<div class="tw"><table><thead><tr><th></th><th>Lambda</th><th>AgentCore Runtime</th></tr></thead><tbody><tr><td>Good for</td><td>Short, separate jobs and tools</td><td>Conversations and long tasks</td></tr><tr><td>Longest run</td><td>30 minutes</td><td>15 minutes for a normal request, 60 for a stream, 8 hours for a background job</td></tr><tr><td>Between messages</td><td>No session of its own</td><td>Session stays in its own microVM until it ends</td></tr><tr><td>User sign-in</td><td>You check it, or API Gateway does</td><td>Can check the token before your code runs</td></tr></tbody></table></div>
+<p>These are the standard limits in the AWS documentation in December 2026. They change, so check them before you design around them.</p>
+<p>I like to use both: the agent on AgentCore, its tools on Lambda. Even with a session, save the conversation outside it. A microVM and everything in its memory go away when the session ends.</p>
+<h2>Turn what you have into tools</h2>
+<p>Most companies already have the code that knows the answer. It sits in an API or a library. The work is to wrap it, not to rebuild it or to copy the data into a search index.</p>
+<pre><code>def order_status(session, order_id):
+    &quot;&quot;&quot;Status of one order. order_id looks like A-1042.&quot;&quot;&quot;
+    order = orders.get(order_id, account=session[&quot;account&quot;])  # existing library
+    if order is None:
+        return {&quot;error&quot;: &quot;No such order. Ask the user to check the number.&quot;}
+    return {&quot;status&quot;: order.status, &quot;updated&quot;: order.updated_at}  # not the full record</code></pre>
+<p>The wrapper does three things: it takes the account from the session, it returns only the fields the model needs, and its errors say what to do next. AgentCore Gateway can offer Lambda functions and APIs like this to an agent through MCP.</p>
+<h2>Where the waiting time and the cost go</h2>
+<ul><li><strong>Cache the start of the prompt.</strong> Instructions and tool descriptions repeat on every call. Bedrock can reuse them only if they stay exactly the same, so keep the current time out of them.</li><li><strong>Run independent tools at the same time.</strong> Three lookups of one second each then take about one second, not three.</li><li><strong>Use a smaller model for simple steps.</strong> Sorting a question into a category rarely needs the largest one.</li><li><strong>Stream the answer.</strong> It does not make the work shorter, but the user starts reading sooner.</li></ul>
+<h2>Questions people ask</h2>
+<ul><li><strong>Why not RAG?</strong> For documents, use it. For data that changes, a search index is a copy that gets old, and someone has to keep it up to date. <a href="tools-not-retrieval.html">Tools read the source</a>.</li><li><strong>Is the token check at the door enough?</strong> No. It proves who the user is, not what they may see. Each tool still checks that.</li><li><strong>What limits the number of users?</strong> Often the model quota and your own database, before the compute. Set a limit per user, and a timeout on every tool.</li></ul>
+
+<p>Next: <a href="heavy-lifting.html">Stop letting the model do the heavy lifting</a></p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>

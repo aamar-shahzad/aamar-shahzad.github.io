@@ -104,3 +104,17 @@ html:not(.js) .dg .tok { display: none; }
 @media (prefers-reduced-motion: reduce) { .js .dg svg > * { opacity: 1; animation: none !important; } .dg .tok { display: none; } }
 @media print { .js .dg svg > * { opacity: 1 !important; animation: none !important; } .dg .tok { display: none; } }
 /* end diagrams */
+/* note extras */
+pre { margin: var(--space-md) 0 0; padding: var(--space-md); background: var(--color-paper-2); overflow-x: auto; font: 400 var(--text-sm)/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+code { font-family: inherit; }
+.tw { margin-top: var(--space-md); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-md); line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-md) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+th { font-weight: 700; border-bottom-color: var(--color-ink); }
+.dg .acc { fill: var(--color-accent); stroke: none; }
+.dg .gry { fill: #7b828c; stroke: none; }
+.dg .red { fill: var(--color-error); stroke: none; }
+.dg .x { stroke: #fff; stroke-width: 1.6; fill: none; }
+.dg .grid { stroke: var(--color-rule); }
+.dg .one { stroke: #7b828c; stroke-width: 2; }
+.dg .two { stroke: var(--color-accent); stroke-width: 2; }

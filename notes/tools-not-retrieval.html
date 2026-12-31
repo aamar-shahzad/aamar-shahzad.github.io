@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tools instead of retrieval for live data</title>
-<meta name="description" content="For data in databases and APIs, an agent should call tools, not search embeddings.">
+<meta name="description" content="Vector search finds what is similar. For live data, call the system that knows.">
 <link rel="canonical" href="https://aamar-shahzad.github.io/notes/tools-not-retrieval.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tools instead of retrieval for live data">
-<meta property="og:description" content="For data in databases and APIs, an agent should call tools, not search embeddings.">
+<meta property="og:description" content="Vector search finds what is similar. For live data, call the system that knows.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/tools-not-retrieval.html">
 <meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
 <link rel="icon" href="../favicon.ico">
@@ -22,29 +22,27 @@
 <article>
 <a href="../index.html">Aamar Shahzad</a>
 <h1>Tools instead of retrieval for live data</h1>
-<p class="meta">First posted on LinkedIn in 2026</p>
+<p class="meta">First posted on LinkedIn in 2026. Expanded in December 2026.</p>
 
-<p>The standard way to ground an agent is to chunk the data, embed it, store it in a vector database and run a similarity search. For documents this works. For data that lives in production databases and APIs, it is the wrong tool.</p>
-<p>Vector search finds what is similar, not what is correct. You also pay to embed data before you know what anyone will ask.</p>
-
+<p>The standard way to ground an agent is to split the data into chunks, embed them, store them in a vector database and run a similarity search. For documents this works. For data that lives in production databases and APIs, it is the wrong tool.</p>
+<p>Vector search finds what is similar, not what is correct. "Refunds for store 12 in March" and "refunds for store 21 in May" look almost the same to it. For the person asking, one is right and one is wrong.</p>
 <h2>Call the live system</h2>
-<p>I call the alternative tool-augmented generation, or just-in-time data fetching. The live systems become tools. The user asks a question, the agent maps it to one precise API endpoint, and the API returns exact, current data.</p>
-<ul>
-<li><strong>No embeddings and no syncing.</strong> There is no second copy of the data to drift. When the database changes, the next call returns the new data.</li>
-<li><strong>Code handles the data.</strong> The raw response goes to a code sandbox that filters and computes. The model receives one short, clean answer.</li>
-</ul>
-
+<p>I call the alternative tool-augmented generation, or just-in-time data fetching. The agent maps the question to one API endpoint, and the API returns exact, current data.</p>
 <figure class="dg"><div class="pair"><div><p class="dg-t">Retrieval</p><svg viewBox="0 0 320 268" role="img" aria-label="With retrieval, data is copied into a vector database ahead of time, and the model answers from similar fragments." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Tables and documents</text><text class="s" x="34" y="52">copied ahead of time</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">chunk, embed, sync</text><rect x="20" y="108" width="280" height="52" rx="4" class="bad"/><text class="t" x="34" y="130">Vector database</text><text class="s" x="34" y="148">a second copy that can go stale</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">similar chunks</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">answers from fragments</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div><div><p class="dg-t">Tools</p><svg viewBox="0 0 320 268" role="img" aria-label="With tools, the agent calls one API on the live system as the user and gets exact, current data." style="max-width:320px"><rect x="20" y="12" width="280" height="52" rx="4"/><text class="t" x="34" y="34">Agent</text><text class="s" x="34" y="52">maps the question to one tool</text><line x1="160.0" y1="64" x2="160.0" y2="99"/><polygon points="155.0,98 165.0,98 160.0,106"/><text class="e" x="172.0" y="90.0">API call, as the user</text><rect x="20" y="108" width="280" height="52" rx="4" class="key"/><text class="t" x="34" y="130">Live system</text><text class="s" x="34" y="148">the source of truth</text><line x1="160.0" y1="160" x2="160.0" y2="195"/><polygon points="155.0,194 165.0,194 160.0,202"/><text class="e" x="172.0" y="186.0">exact, current data</text><rect x="20" y="204" width="280" height="52" rx="4"/><text class="t" x="34" y="226">Model</text><text class="s" x="34" y="244">explains the result</text><circle class="tok" cx="160.0" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.85s"/></svg></div></div><figcaption>Retrieval answers from a copy made earlier. A tool call asks the live system at the moment of the question.</figcaption></figure>
-
-<h2>How to build it</h2>
-<ul>
-<li><strong>Turn APIs into tools.</strong> Give your existing endpoints clear schemas.</li>
-<li><strong>Route by intent.</strong> An orchestration layer such as LangGraph routes each question to a tool.</li>
-<li><strong>Wrap every tool with authorization.</strong> The agent can only do what the user is allowed to do.</li>
-</ul>
-
-<h2>When to keep retrieval</h2>
-<p>For unstructured text such as PDFs and wikis, keep retrieval. For metrics, inventory and database lookups, use tools.</p>
+<h2>Which one to use</h2>
+<div class="tw"><table><thead><tr><th>Question</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>What does our refund policy say?</td><td>Retrieval</td><td>The answer is a passage of text</td></tr><tr><td>How much did store 12 refund in March?</td><td>Tool</td><td>The answer is a number that changes</td></tr><tr><td>Which contracts mention late fees?</td><td>Retrieval, then a tool</td><td>Find by meaning, then list exactly</td></tr><tr><td>Is this item in stock?</td><td>Tool</td><td>A copy from last night is wrong today</td></tr></tbody></table></div>
+<h2>Never let the model say who the user is</h2>
+<figure class="dg"><svg viewBox="0 0 340 332" role="img" aria-label="The model picks the tool and its inputs. Code checks the permission with the user from the session. Only then is the live API called." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Question</text><text class="s" x="20" y="48" >refunds for store 15 in March?</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" ></text><rect x="8" y="96" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="118" >Model</text><text class="s" x="20" y="136" >picks the tool, the store and the month</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" >store 15, 2026-03</text><rect x="8" y="184" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="206" >Permission check</text><text class="s" x="20" y="224" >user comes from the session, not the model</text><line x1="166.0" y1="236" x2="166.0" y2="263"/><polygon points="161.0,262 171.0,262 166.0,270"/><text class="e" x="178.0" y="256" >allowed</text><rect x="8" y="272" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="294" >Live API</text><text class="s" x="20" y="312" >returns one exact row</text></svg><figcaption>The model fills in the store and the month. It never fills in the user.</figcaption></figure>
+<p>If the user is one of the tool's inputs, a clever message can make the model fill in someone else. So the tool takes the user from the signed-in session, where the model cannot reach it.</p>
+<pre><code>def refund_total(session, store, month):   # the model sees only store and month
+    if store not in session[&quot;stores&quot;]:
+        raise NotAllowed(f&quot;no access to store {store}&quot;)
+    return api.refunds(store=store, month=month)</code></pre>
+<p>A version you can run is in <a href="example.py">example.py</a>.</p>
+<h2>What makes a tool easy to use</h2>
+<ul><li><strong>One clear job.</strong> Two tools that sound alike get mixed up. Merge them or rename them.</li><li><strong>Few inputs, with formats.</strong> Say "month, such as 2026-03", not "date".</li><li><strong>Small results.</strong> Return the total and the row count, not every row.</li><li><strong>Errors the model can act on.</strong> "Month must look like 2026-03" gets fixed on the next try. "Bad request" does not.</li></ul>
+<h2>What it costs you</h2>
+<p>The live system now gets the load, so slow endpoints make slow answers. Set a timeout and a rate limit. And if no tool fits a question, the agent must say so instead of picking the nearest one.</p>
 
 <p>Next: <a href="smart-context.html">Smart context beats large context</a></p>
 

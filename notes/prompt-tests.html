@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test a prompt change like a code change</title>
+<meta name="description" content="Saved cases, frozen inputs and a comparison case by case, not by average.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/prompt-tests.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Test a prompt change like a code change">
+<meta property="og:description" content="Saved cases, frozen inputs and a comparison case by case, not by average.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/prompt-tests.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>Test a prompt change like a code change</h1>
+<p class="meta">December 2026</p>
+
+<p>A prompt change that fixes one answer can break another. Trying it on three examples will not show that. I treat a prompt like code: a change runs against saved cases before it ships.</p>
+<h2>The average can hide the damage</h2>
+<figure class="dg"><svg viewBox="0 0 340 112" role="img" aria-label="Twenty saved cases. The old prompt fails cases 1 and 2. The new prompt passes those but fails cases 6 and 13. Both pass 18 of 20." style="max-width:459px"><text class="t" x="8" y="16" >Old prompt</text><text class="s" x="332" y="16" text-anchor="end">18 of 20 pass</text><rect x="8.0" y="24" width="13" height="22" rx="2" class="red"/><path class="x" d="M11.5 32l6 6m0-6l-6 6"/><rect x="24.4" y="24" width="13" height="22" rx="2" class="red"/><path class="x" d="M27.9 32l6 6m0-6l-6 6"/><rect x="40.8" y="24" width="13" height="22" rx="2" class="gry"/><rect x="57.2" y="24" width="13" height="22" rx="2" class="gry"/><rect x="73.6" y="24" width="13" height="22" rx="2" class="gry"/><rect x="90.0" y="24" width="13" height="22" rx="2" class="gry"/><rect x="106.4" y="24" width="13" height="22" rx="2" class="gry"/><rect x="122.8" y="24" width="13" height="22" rx="2" class="gry"/><rect x="139.2" y="24" width="13" height="22" rx="2" class="gry"/><rect x="155.6" y="24" width="13" height="22" rx="2" class="gry"/><rect x="172.0" y="24" width="13" height="22" rx="2" class="gry"/><rect x="188.4" y="24" width="13" height="22" rx="2" class="gry"/><rect x="204.8" y="24" width="13" height="22" rx="2" class="gry"/><rect x="221.2" y="24" width="13" height="22" rx="2" class="gry"/><rect x="237.6" y="24" width="13" height="22" rx="2" class="gry"/><rect x="254.0" y="24" width="13" height="22" rx="2" class="gry"/><rect x="270.4" y="24" width="13" height="22" rx="2" class="gry"/><rect x="286.8" y="24" width="13" height="22" rx="2" class="gry"/><rect x="303.2" y="24" width="13" height="22" rx="2" class="gry"/><rect x="319.6" y="24" width="13" height="22" rx="2" class="gry"/><text class="t" x="8" y="78" >New prompt</text><text class="s" x="332" y="78" text-anchor="end">18 of 20 pass</text><rect x="8.0" y="86" width="13" height="22" rx="2" class="gry"/><rect x="24.4" y="86" width="13" height="22" rx="2" class="gry"/><rect x="40.8" y="86" width="13" height="22" rx="2" class="gry"/><rect x="57.2" y="86" width="13" height="22" rx="2" class="gry"/><rect x="73.6" y="86" width="13" height="22" rx="2" class="gry"/><rect x="90.0" y="86" width="13" height="22" rx="2" class="red"/><path class="x" d="M93.5 94l6 6m0-6l-6 6"/><rect x="106.4" y="86" width="13" height="22" rx="2" class="gry"/><rect x="122.8" y="86" width="13" height="22" rx="2" class="gry"/><rect x="139.2" y="86" width="13" height="22" rx="2" class="gry"/><rect x="155.6" y="86" width="13" height="22" rx="2" class="gry"/><rect x="172.0" y="86" width="13" height="22" rx="2" class="gry"/><rect x="188.4" y="86" width="13" height="22" rx="2" class="gry"/><rect x="204.8" y="86" width="13" height="22" rx="2" class="red"/><path class="x" d="M208.3 94l6 6m0-6l-6 6"/><rect x="221.2" y="86" width="13" height="22" rx="2" class="gry"/><rect x="237.6" y="86" width="13" height="22" rx="2" class="gry"/><rect x="254.0" y="86" width="13" height="22" rx="2" class="gry"/><rect x="270.4" y="86" width="13" height="22" rx="2" class="gry"/><rect x="286.8" y="86" width="13" height="22" rx="2" class="gry"/><rect x="303.2" y="86" width="13" height="22" rx="2" class="gry"/><rect x="319.6" y="86" width="13" height="22" rx="2" class="gry"/></svg><figcaption>Made-up example. Each block is one saved case and a cross is a failure. Both prompts pass 18 of 20, but the new one breaks two cases that used to work.</figcaption></figure>
+<p>Both prompts score 90%. The useful result is the list: two cases fixed, two cases broken. Read the broken ones before you decide.</p>
+<h2>Freeze everything except the prompt</h2>
+<p>A saved case is more than the question. If the settings or the data behind it change between two runs, you are no longer testing the prompt.</p>
+<div class="tw"><table><thead><tr><th>Save with each case</th><th>Because</th></tr></thead><tbody><tr><td>The exact input, with images and files</td><td>Live data changes</td></tr><tr><td>The settings and context the model saw</td><td>Someone will edit them later</td></tr><tr><td>The model name and version</td><td>A new version is a different test</td></tr><tr><td>The expected answer, or how to judge it</td><td>&quot;Looks good&quot; cannot be repeated</td></tr><tr><td>Cost and time of the run</td><td>A better answer can be too slow or too expensive</td></tr></tbody></table></div>
+<h2>Where the cases come from</h2>
+<ul><li><strong>Real runs that went wrong.</strong> Each fixed failure becomes a case, so it cannot return unseen.</li><li><strong>Ordinary runs that went right.</strong> Without them you only measure the hard cases.</li><li><strong>Cases with no answer.</strong> The model should say that it does not know. Score these apart, or they distort the result.</li></ul>
+<h2>Record every run</h2>
+<p>You cannot save a case you did not record. For each run, keep what the model saw, which tools it called, what it answered, and the cost and time. I built this kind of record at work, and the team uses it to see why an answer came out the way it did. It also makes a new case easy: pick a run and replay it. Decide first what must not be stored, such as private data, and how long to keep the rest.</p>
+<h2>Keep test results away from real ones</h2>
+<p>A replayed case looks like a real run to the rest of the system. Mark it at the start and store it apart, or your tests end up in reports and send real notifications.</p>
+<h2>Questions people ask</h2>
+<ul><li><strong>How many cases are enough?</strong> More than feels natural. If a prompt fails 10% of the time, 20 cases will still all pass about 12% of the time. With 50 cases that falls to 0.5%.</li><li><strong>Can a model be the judge?</strong> Yes, for things code cannot check, such as tone. Compare the judge with human answers first. Where code can check the answer, use code.</li><li><strong>The same prompt gives different answers. Now what?</strong> Run important cases several times and look at the pass rate, not at one result.</li></ul>
+
+<p>Next: <a href="same-message-twice.html">The same message will arrive twice</a></p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>

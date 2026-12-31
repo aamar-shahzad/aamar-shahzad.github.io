@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same message will arrive twice</title>
+<meta name="description" content="How to stop a queue from doing the same expensive work two times.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/same-message-twice.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The same message will arrive twice">
+<meta property="og:description" content="How to stop a queue from doing the same expensive work two times.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/same-message-twice.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>The same message will arrive twice</h1>
+<p class="meta">December 2026</p>
+
+<p>Most message queues promise to deliver a message at least once. That means sometimes twice. For a log line it does not matter. For a paid model call or an email to a customer it does. I have fixed this kind of bug in event-driven systems, and the cause is usually the order of two steps.</p>
+<h2>Claim the job, then do the work</h2>
+<figure class="dg"><div class="pair"><div><p class="dg-t">Check, then work</p><svg viewBox="0 0 340 244" role="img" aria-label="Two workers both read the status as waiting, and both do the work." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Worker A reads: waiting</text><text class="s" x="20" y="48" >starts the work</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" >a moment later</text><rect x="8" y="96" width="316" height="52" rx="4" class="bad"/><text class="t" x="20" y="118" >Worker B reads: waiting</text><text class="s" x="20" y="136" >starts the same work</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" ></text><rect x="8" y="184" width="316" height="52" rx="4" class="bad"/><text class="t" x="20" y="206" >Two model calls</text><text class="s" x="20" y="224" >two emails</text></svg></div><div><p class="dg-t">Claim, then work</p><svg viewBox="0 0 340 244" role="img" aria-label="Worker A claims the job first. Worker B changes no row and stops, so the work happens once." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="30" >Worker A claims the job</text><text class="s" x="20" y="48" >one row changed, starts the work</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" >a moment later</text><rect x="8" y="96" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="118" >Worker B claims the job</text><text class="s" x="20" y="136" >no row changed, stops</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" ></text><rect x="8" y="184" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="206" >One model call</text><text class="s" x="20" y="224" >one email</text></svg></div></div><figcaption>Checking and claiming must be one step in the database. Between two separate steps there is room for a second worker.</figcaption></figure>
+<pre><code>claimed = db.execute(
+    &quot;UPDATE jobs SET status = &#x27;running&#x27; WHERE id = ? AND status = &#x27;waiting&#x27;&quot;,
+    (job_id,),
+).rowcount
+if claimed == 0:
+    return  # another worker has it, or it is done</code></pre>
+<p>The database decides who wins. The same idea works in MongoDB with an update that includes the old status in its filter.</p>
+<h2>What the claim does not solve</h2>
+<p>If the worker claims a job and then crashes, the job stays in "running" and nobody picks it up. So store the time of the claim, and return jobs that have been running too long to "waiting". That job may then run twice, so the last step, such as the email, still needs its own key that the receiver can check.</p>
+<h2>Settings that cause duplicates</h2>
+<ul><li><strong>The queue hides a message for less time than the work takes.</strong> The message comes back while the first worker is still busy. For Lambda with SQS, AWS recommends a visibility timeout of at least six times the function timeout.</li><li><strong>One bad message fails the whole batch.</strong> Nine finished messages come back with it. Report the failed ones on their own.</li><li><strong>Nowhere for broken messages to go.</strong> A message that always fails returns until it expires. After a few tries, move it to a dead-letter queue and raise an alarm.</li></ul>
+<h2>Questions people ask</h2>
+<ul><li><strong>Why not use a queue that delivers exactly once?</strong> That covers the queue, not your worker. The worker can still crash after the email and before it confirms the message.</li><li><strong>Why not keep the claims in a cache?</strong> A cache can lose them. If a duplicate costs money, keep the claim in the database that holds the job.</li></ul>
+
+<p>Next: <a href="agents-on-aws.html">Running an AI agent on AWS with live data</a></p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>

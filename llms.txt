@@ -1,6 +1,6 @@
 # Aamar Shahzad
 
-> Aamar Shahzad is a Senior Software Developer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.
+> Aamar Shahzad is a Senior Software Developer and AI engineer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.
 
 - Role: Senior Software Developer, Ottawa, Canada
 - In software since 2018
@@ -10,32 +10,46 @@
 
 ## Skills
 
-- AI agents: Multi-agent orchestration, LangGraph, LangChain, Bedrock AgentCore
-- LLM evals: Evaluation frameworks, Golden datasets, Regression detection, Release gates
+- AI agents: Multi-agent orchestration, LangGraph, LangChain, Long-running agents
+- AI agents on AWS: Bedrock, AgentCore, Lambda, Agent authentication, Live data tools
+- LLM evals: Evaluation frameworks, Eval datasets, Regression testing, Model comparison
 - Rapid prototyping: Requirements gathering, Working with customers, Prototype to production
 - Full stack AI: Streaming chat, API integration, React, TypeScript, Python
 - Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
-- LLM observability: OpenTelemetry, Tracing, Token cost and latency
+- LLM observability: OpenTelemetry, Tracing, Monitoring and alarms, Token cost and latency
 - RAG and search: Vector search, pgvector, Pinecone
 - Context engineering: Prompt engineering, Prompt caching, Agent memory
 - Tool use and MCP: MCP servers, Function calling, Structured output
 - AI guardrails: Prompt injection defence, Human in the loop, Data privacy
-- Distributed systems: System design, Event-driven queues, Idempotent handlers, Serverless
+- Distributed systems: System design, Scalable backends, Event-driven queues, Serverless
 - AI coding agents: Claude Code, Custom skills, Agent workflows
 - Multimodal AI: Vision language models, Object detection, Segmentation
 - Privacy-preserving ML: Federated learning, Confidential computing, Intel SGX
-- Models: Claude, GPT, Gemini, PyTorch
+- Models: Claude, GPT, Gemini, Vertex AI, PyTorch
 - Languages: Python, TypeScript, JavaScript, SQL, C++, Solidity
 - Backend: FastAPI, Node.js, NestJS, Express, GraphQL, REST
-- Cloud: AWS Lambda, Bedrock, SQS, SNS, S3, CDK, CloudWatch, Docker, GitHub Actions
+- Cloud: AWS Lambda, Bedrock, SQS, SNS, S3, CDK, CloudWatch, Docker, CI/CD, GitHub Actions
 - Data: MongoDB, PostgreSQL, DynamoDB, Redis
 - Web and testing: React, Next.js, Vue.js, pytest, Jest, Cypress
+
+## Problems I solve
+
+- Nobody knows yet what the AI should do: I work with the people who will use it, write down what they need and build a prototype they can try.
+- The demo works, but production does not: I test every change on saved cases, so one fix does not break old answers.
+- The model provider goes down: The agent retries when it is safe, switches to a second model and keeps the conversation intact.
+- The answers have wrong numbers: The agent asks the live system, and code does the maths.
+- The AI cannot use the systems you already have: I turn existing APIs and libraries into tools the agent can call, so it answers with live data and there is no second copy to maintain.
+- The model bill is too high: I keep large data out of the model, cache what repeats and send easy work to cheaper models.
+- The agent could show private data: Code checks permission with the signed-in user. The model never decides who is asking.
+- The agent gets stuck on long tasks: Clear errors, a retry that learns something new, and a rule for when to stop.
+- The same job runs twice: A worker claims each job before it starts, so nobody pays or gets an email twice.
 
 ## Experience
 
 - 2025 to now: Senior Software Developer, Edge Signal, Ottawa
+  - Built the company's first AI agents on AWS Lambda, then moved them to Bedrock AgentCore, with live data through tools
   - Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers
-  - Test prompts and models on saved cases before release, and compare quality and cost
+  - Built evaluation tools and a replayable record of each AI run, which the team uses to improve results
   - Cut model cost and waiting time with prompt caching, model routing and batched queues
   - Add human approval, access control and security scans to AI systems
 - 2023 to 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
@@ -59,6 +73,10 @@
 
 ## Notes
 
+- [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
+- [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)
+- [The same message will arrive twice](https://aamar-shahzad.github.io/notes/same-message-twice.html)
+- [Running an AI agent on AWS with live data](https://aamar-shahzad.github.io/notes/agents-on-aws.html)
 - [Stop letting the model do the heavy lifting](https://aamar-shahzad.github.io/notes/heavy-lifting.html)
 - [Tools instead of retrieval for live data](https://aamar-shahzad.github.io/notes/tools-not-retrieval.html)
 - [Smart context beats large context](https://aamar-shahzad.github.io/notes/smart-context.html)
