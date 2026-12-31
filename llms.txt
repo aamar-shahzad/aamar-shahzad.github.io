@@ -36,10 +36,10 @@ Each line names where the technology was used.
 - Models: Claude, Gemini, OpenAI models, open detection and segmentation models (Edge Signal); Local models with Ollama (sysAgent); PyTorch (T-RIZE Lab); PEFT fine-tuning (autoresearch-oss)
 - Evaluation and observability: Replay and evaluation tooling, cost and latency tracking, OpenTelemetry, CloudWatch (Edge Signal)
 - Backend: Python, Node.js and TypeScript (Edge Signal and most projects); NestJS (BCDapps, 01 Hire); AWS Lambda, API Gateway, SQS and SNS (Edge Signal); C++ (T-RIZE Lab, CCF_FL_Block, Business Incubation Centre)
-- Frontend: React (Edge Signal, expensTrack, Business Incubation Centre); Next.js (BCDapps); Vue.js (01 Hire); MUI, TanStack Query and Vite (Edge Signal); Offline-first PWAs (expensTrack, quran-mobile); Swift (blinkEye)
+- Frontend: React (Edge Signal, expensTrack, Business Incubation Centre); Next.js (BCDapps); Vue.js (01 Hire); MUI, TanStack Query and Vite (Edge Signal); Offline-first PWAs (expensTrack); Swift (blinkEye)
 - Data: MongoDB, Redis and S3 (Edge Signal); PostgreSQL (01 Hire); Firebase (Business Incubation Centre)
 - Cloud and delivery: AWS CDK (Edge Signal); Docker and GitHub Actions (Edge Signal and projects)
-- Testing: Jest, pytest, React Testing Library and Cypress (Edge Signal); Playwright (quran-mobile)
+- Testing: Jest, pytest, React Testing Library and Cypress (Edge Signal)
 - Distributed trust: Solidity smart contracts (BCDapps); Microsoft CCF and federated learning (T-RIZE Lab, CCF_FL_Block); Paillier encryption (CCF_FL_Block)
 
 ## Experience
@@ -58,7 +58,6 @@ Each line names where the technology was used.
 - [sysAgent](https://github.com/aamar-shahzad/sysAgent) (2025): A LangGraph agent with human approval steps and operating-system tools, with a command line and a desktop interface. Python, LangGraph, LangChain, Ollama.
 - [autoresearch-oss](https://github.com/aamar-shahzad/autoresearch-oss) (2026): An experiment: a fine-tuning workbench that picks a model for the available hardware, searches training recipes and blocks deployment until evaluation passes. Python, PEFT, Docker.
 - [expensTrack](https://github.com/aamar-shahzad/expensTrack) (2026): An offline-first expense tracker that reads receipts with the camera and syncs between devices peer to peer. React, TypeScript, Dexie, Yjs, PeerJS.
-- [quran-mobile](https://github.com/aamar-shahzad/quran-mobile) (2026): An offline Quran reader for the web, with pages that turn like a book, live at https://aamar-shahzad.github.io/quran-mobile/ . JavaScript, service worker, Playwright.
 - [blinkEye](https://github.com/aamar-shahzad/blinkEye) (2026): A macOS menu-bar app that uses the camera to track blinking and remind you to rest your eyes. Swift, Vision.
 
 ## Education
