@@ -60,59 +60,75 @@
    },
    "knowsAbout": [
     "AI agents",
-    "Multi-agent systems",
+    "LLM evals",
+    "Agent reliability",
+    "LLM observability",
+    "Context engineering",
+    "Tool use and MCP",
+    "AI guardrails",
+    "Full stack AI",
+    "Distributed systems",
+    "AI coding agents",
+    "Multimodal AI",
+    "Privacy-preserving ML",
+    "Multi-agent orchestration",
     "LangGraph",
     "LangChain",
-    "Amazon Bedrock",
-    "Amazon Bedrock AgentCore",
-    "Model Context Protocol servers",
-    "Human in the loop",
+    "Bedrock AgentCore",
+    "Offline evals",
+    "Regression testing for prompts and models",
+    "Provider fallbacks",
+    "Timeouts and retries",
+    "Circuit breakers",
+    "OpenTelemetry",
+    "Tracing",
+    "Token cost and latency",
+    "Prompt design",
     "Prompt caching",
+    "Agent memory",
+    "MCP servers",
+    "Function calling",
     "Structured output",
+    "Prompt injection defence",
+    "Human in the loop",
+    "Data privacy",
+    "Streaming chat",
+    "React",
+    "TypeScript",
+    "Python",
+    "Event-driven queues",
+    "Idempotent handlers",
+    "Serverless",
+    "Claude Code",
+    "Custom skills",
+    "Agent workflows",
+    "Vision language models",
+    "Object detection",
+    "Segmentation",
+    "Federated learning",
+    "Confidential computing",
     "Claude",
     "Gemini",
-    "OpenAI models",
-    "Object detection and segmentation models",
-    "Ollama",
+    "OpenAI",
+    "AWS Bedrock",
     "PyTorch",
-    "PEFT fine-tuning",
-    "LLM evaluation",
-    "AI cost and latency tracking",
-    "OpenTelemetry",
-    "Amazon CloudWatch",
-    "Python",
     "Node.js",
-    "TypeScript",
-    "NestJS",
-    "AWS Lambda",
-    "Amazon API Gateway",
-    "Amazon SQS",
-    "Amazon SNS",
     "C++",
-    "React",
+    "Solidity",
     "Next.js",
     "Vue.js",
-    "MUI",
-    "TanStack Query",
-    "Vite",
-    "Offline-first progressive web apps",
-    "Swift",
-    "MongoDB",
-    "Redis",
-    "Amazon S3",
-    "PostgreSQL",
-    "Firebase",
-    "AWS CDK",
+    "NestJS",
+    "AWS Lambda",
+    "SQS",
+    "CDK",
     "Docker",
-    "GitHub Actions",
-    "Jest",
+    "CloudWatch",
+    "MongoDB",
+    "PostgreSQL",
+    "Redis",
     "pytest",
-    "React Testing Library",
-    "Cypress",
-    "Solidity",
-    "Microsoft Confidential Consortium Framework",
-    "Federated learning",
-    "Paillier encryption"
+    "Jest",
+    "Cypress"
    ],
    "worksFor": {
     "@type": "OrganizationRole",
@@ -167,7 +183,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.5 var(--sans)}
-h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 a{color:inherit;text-decoration-thickness:.08em;text-underline-offset:.2em}
 a:hover{color:var(--b)}
 :focus-visible{outline:3px solid var(--b);outline-offset:3px}
@@ -175,27 +191,27 @@ a:hover{color:var(--b)}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:2}
 .bar{position:sticky;top:0;z-index:1;background:#fff;border-bottom:2px solid var(--ink)}
 .bar .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:.7rem}
-.bar .me{font-weight:800;font-stretch:112%;text-decoration:none}
-.bar ul{display:flex;gap:1.3rem;font-size:1rem}.bar li a{text-decoration:none}
-@media(max-width:560px){.bar li:nth-child(-n+3){display:none}}
-h1,h2,.big{font-stretch:68%;font-weight:800;line-height:1.08}
-h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.95}
+.bar ul{display:flex;gap:1.3rem;font-size:1rem}.bar li a{text-decoration:none;font-weight:600;display:block;padding-block:.15rem}
+h1,h2,h3{font-stretch:68%;font-weight:800;line-height:1.08}
+h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1}
 .hero{padding-block:clamp(2.2rem,5vw,4rem)}
 .hero{background:var(--b);color:#fff}.hero a:hover,.hero button:hover{color:#fff;text-decoration-thickness:.16em}.hero :focus-visible{outline-color:#fff}
-.hero p{margin-top:.5rem;font-size:1.125rem}.hero .say{margin-top:1.2rem;font-size:clamp(1.35rem,2.6vw,2rem);font-weight:600;line-height:1.25}
+.hero p{margin-top:.5rem;font-size:1.125rem}.hero .say{margin-top:.8rem;font-size:clamp(1.25rem,2.2vw,1.7rem);font-weight:600;line-height:1.25}
 .links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1rem;font-weight:700}
 section{padding-block:clamp(2.4rem,5vw,4rem);border-top:2px solid var(--ink)}
 h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1.4rem}
-.sk>li{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem 2rem;padding-block:1rem;border-top:1px solid var(--rule)}
-.sk .g{font-weight:700}
-.big{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;font-size:clamp(1.7rem,3vw,2.4rem)}
+.sk,.st{display:grid;gap:0 4rem}.sk>li{padding-block:1.1rem 1.2rem;border-top:1px solid var(--rule)}
+h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.s2{font-size:1.5rem;margin:2rem 0 .8rem}
+.st>li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;padding-block:.5rem;border-top:1px solid var(--rule)}.st .more{margin:0}
+.g{font-weight:700}
 .more{display:flex;flex-wrap:wrap;gap:.1rem 1.3rem;color:var(--soft);margin-top:.35rem}
 .two{display:grid;gap:2.6rem 4rem}
 .two>*{min-width:0}
 .rows li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;padding-block:.6rem;border-top:1px solid var(--rule)}
 .rows b{display:block}.y{color:var(--soft)}
 .nt li{padding-block:.6rem;border-top:1px solid var(--rule)}.nt a{font-weight:700}.nt{display:grid;gap:0 4rem}
-@media(min-width:820px){.sk>li{grid-template-columns:11rem minmax(0,1fr)}.sk .g{padding-top:.5rem}.two,.nt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:820px){.sk,.st,.two,.nt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 [hidden]{display:none!important}
 button{font:inherit;font-stretch:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.2em}
@@ -206,8 +222,8 @@ button:hover{color:var(--b)}
 body{font-size:9.5pt;line-height:1.35}.wrap{max-width:none;padding:0}.bar,.skip,#notes,#print,main .links{display:none!important}
 .hero{padding:0 0 8pt;background:none;color:inherit}h1{font-size:26pt;line-height:1.05}.hero p{font-size:9.5pt;margin-top:2pt}.hero .say{font-size:12pt;margin-top:3pt}
 section{padding:8pt 0;border-top:1px solid #101214;break-inside:avoid}h2{font-size:13pt;margin-bottom:3pt}
-.sk>li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 1em;padding:1.5pt 0;border:0}.sk .g{padding:0}
-.sk>li>div{display:flex;flex-wrap:wrap;gap:0 .9em}.big,.more{display:contents;color:inherit}.big li{font-size:9.5pt;font-weight:700;font-stretch:100%;line-height:1.35}
+.sk,.st{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2em}.sk>li,.st>li{padding:2.5pt 0;border:0}h3{font-size:11pt;font-stretch:100%;font-weight:700}
+.more{margin:0;color:inherit;gap:0 .9em}.s2{font-size:13pt;margin:6pt 0 2pt}.st>li{grid-template-columns:7em minmax(0,1fr);gap:.6em}
 button,a{text-decoration:none!important}
 .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2em}.rows li{padding:2.5pt 0;border:0}.rows li{grid-template-columns:6.6em minmax(0,1fr);gap:.6em}
 footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}footer a[href^=http]::after{content:" " attr(data-u);font-weight:400}
@@ -217,7 +233,7 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap"><a class="me" href="#main">Aamar Shahzad</a><nav aria-label="Sections"><ul><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#notes">Notes</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<header class="bar"><div class="wrap"><nav aria-label="Sections"><ul><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#notes">Notes</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
 <h1>Aamar Shahzad</h1>
@@ -226,15 +242,25 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a><button id="print" type="button" hidden>Print a one-page résumé</button></div>
 </div></div>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
-<li><span class="g">AI agents</span><div><ul class="big"><li>LangGraph</li><li>LangChain</li><li>AWS Bedrock</li><li>MCP</li></ul><ul class="more"><li>Bedrock AgentCore</li><li>Human in the loop</li><li>Prompt caching</li><li>Structured output</li></ul></div></li>
-<li><span class="g">Models</span><div><ul class="big"><li>Claude</li><li>Gemini</li><li>OpenAI</li><li>PyTorch</li></ul><ul class="more"><li>Ollama</li><li>PEFT fine-tuning</li><li>Object detection and segmentation</li></ul></div></li>
-<li><span class="g">Evaluation</span><div><ul class="big"><li>LLM evaluation</li><li>OpenTelemetry</li></ul><ul class="more"><li>Replay testing</li><li>Cost and latency tracking</li><li>CloudWatch</li></ul></div></li>
-<li><span class="g">Backend</span><div><ul class="big"><li>Python</li><li>TypeScript</li><li>Node.js</li></ul><ul class="more"><li>NestJS</li><li>C++</li></ul></div></li>
-<li><span class="g">Frontend</span><div><ul class="big"><li>React</li><li>Next.js</li><li>Vue.js</li></ul><ul class="more"><li>MUI</li><li>TanStack Query</li><li>Vite</li><li>Offline-first web apps</li><li>Swift</li></ul></div></li>
-<li><span class="g">Cloud</span><div><ul class="big"><li>AWS Lambda</li><li>CDK</li><li>Docker</li></ul><ul class="more"><li>API Gateway</li><li>SQS</li><li>SNS</li><li>S3</li><li>GitHub Actions</li></ul></div></li>
-<li><span class="g">Data</span><div><ul class="big"><li>MongoDB</li><li>PostgreSQL</li><li>Redis</li></ul><ul class="more"><li>Firebase</li></ul></div></li>
-<li><span class="g">Testing</span><div><ul class="big"><li>pytest</li><li>Jest</li><li>Cypress</li></ul><ul class="more"><li>React Testing Library</li></ul></div></li>
-<li><span class="g">Distributed trust</span><div><ul class="big"><li>Federated learning</li><li>Solidity</li></ul><ul class="more"><li>Microsoft CCF</li><li>Paillier encryption</li></ul></div></li>
+<li><h3>AI agents</h3><ul class="more"><li>Multi-agent orchestration</li><li>LangGraph</li><li>LangChain</li><li>Bedrock AgentCore</li></ul></li>
+<li><h3>LLM evals</h3><ul class="more"><li>Offline evals</li><li>Regression testing for prompts and models</li></ul></li>
+<li><h3>Agent reliability</h3><ul class="more"><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li></ul></li>
+<li><h3>LLM observability</h3><ul class="more"><li>OpenTelemetry</li><li>Tracing</li><li>Token cost and latency</li></ul></li>
+<li><h3>Context engineering</h3><ul class="more"><li>Prompt design</li><li>Prompt caching</li><li>Agent memory</li></ul></li>
+<li><h3>Tool use and MCP</h3><ul class="more"><li>MCP servers</li><li>Function calling</li><li>Structured output</li></ul></li>
+<li><h3>AI guardrails</h3><ul class="more"><li>Prompt injection defence</li><li>Human in the loop</li><li>Data privacy</li></ul></li>
+<li><h3>Full stack AI</h3><ul class="more"><li>Streaming chat</li><li>React</li><li>TypeScript</li><li>Python</li></ul></li>
+<li><h3>Distributed systems</h3><ul class="more"><li>Event-driven queues</li><li>Idempotent handlers</li><li>Serverless</li></ul></li>
+<li><h3>AI coding agents</h3><ul class="more"><li>Claude Code</li><li>Custom skills</li><li>Agent workflows</li></ul></li>
+<li><h3>Multimodal AI</h3><ul class="more"><li>Vision language models</li><li>Object detection</li><li>Segmentation</li></ul></li>
+<li><h3>Privacy-preserving ML</h3><ul class="more"><li>Federated learning</li><li>Confidential computing</li></ul></li>
+</ul><h2 class="s2">Tools</h2><ul class="st">
+<li><span class="g">Models</span><ul class="more"><li>Claude</li><li>Gemini</li><li>OpenAI</li><li>AWS Bedrock</li><li>PyTorch</li></ul></li>
+<li><span class="g">Languages</span><ul class="more"><li>Python</li><li>TypeScript</li><li>Node.js</li><li>C++</li><li>Solidity</li></ul></li>
+<li><span class="g">Web</span><ul class="more"><li>React</li><li>Next.js</li><li>Vue.js</li><li>NestJS</li></ul></li>
+<li><span class="g">Cloud</span><ul class="more"><li>AWS Lambda</li><li>SQS</li><li>CDK</li><li>Docker</li><li>CloudWatch</li></ul></li>
+<li><span class="g">Data</span><ul class="more"><li>MongoDB</li><li>PostgreSQL</li><li>Redis</li></ul></li>
+<li><span class="g">Testing</span><ul class="more"><li>pytest</li><li>Jest</li><li>Cypress</li></ul></li>
 </ul></div></section>
 <section id="experience"><div class="wrap two"><div><h2>Experience</h2><ul class="rows">
 <li><span class="y">2025 to now</span><span><b>Senior Software Developer</b> Edge Signal, Ottawa</span></li>

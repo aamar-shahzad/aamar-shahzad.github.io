@@ -10,15 +10,24 @@
 
 ## Skills
 
-- AI agents: LangGraph, LangChain, AWS Bedrock, MCP, Bedrock AgentCore, Human in the loop, Prompt caching, Structured output
-- Models: Claude, Gemini, OpenAI, PyTorch, Ollama, PEFT fine-tuning, Object detection and segmentation
-- Evaluation: LLM evaluation, OpenTelemetry, Replay testing, Cost and latency tracking, CloudWatch
-- Backend: Python, TypeScript, Node.js, NestJS, C++
-- Frontend: React, Next.js, Vue.js, MUI, TanStack Query, Vite, Offline-first web apps, Swift
-- Cloud: AWS Lambda, CDK, Docker, API Gateway, SQS, SNS, S3, GitHub Actions
-- Data: MongoDB, PostgreSQL, Redis, Firebase
-- Testing: pytest, Jest, Cypress, React Testing Library
-- Distributed trust: Federated learning, Solidity, Microsoft CCF, Paillier encryption
+- AI agents: Multi-agent orchestration, LangGraph, LangChain, Bedrock AgentCore
+- LLM evals: Offline evals, Regression testing for prompts and models
+- Agent reliability: Provider fallbacks, Timeouts and retries, Circuit breakers
+- LLM observability: OpenTelemetry, Tracing, Token cost and latency
+- Context engineering: Prompt design, Prompt caching, Agent memory
+- Tool use and MCP: MCP servers, Function calling, Structured output
+- AI guardrails: Prompt injection defence, Human in the loop, Data privacy
+- Full stack AI: Streaming chat, React, TypeScript, Python
+- Distributed systems: Event-driven queues, Idempotent handlers, Serverless
+- AI coding agents: Claude Code, Custom skills, Agent workflows
+- Multimodal AI: Vision language models, Object detection, Segmentation
+- Privacy-preserving ML: Federated learning, Confidential computing
+- Models: Claude, Gemini, OpenAI, AWS Bedrock, PyTorch
+- Languages: Python, TypeScript, Node.js, C++, Solidity
+- Web: React, Next.js, Vue.js, NestJS
+- Cloud: AWS Lambda, SQS, CDK, Docker, CloudWatch
+- Data: MongoDB, PostgreSQL, Redis
+- Testing: pytest, Jest, Cypress
 
 ## Experience
 
