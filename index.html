@@ -61,12 +61,14 @@
    "knowsAbout": [
     "AI agents",
     "LLM evals",
+    "Forward deployed engineering",
+    "Full stack AI delivery",
     "Agent reliability",
     "LLM observability",
+    "RAG and search",
     "Context engineering",
     "Tool use and MCP",
     "AI guardrails",
-    "Full stack AI",
     "Distributed systems",
     "AI coding agents",
     "Multimodal AI",
@@ -75,15 +77,28 @@
     "LangGraph",
     "LangChain",
     "Bedrock AgentCore",
-    "Offline evals",
-    "Regression testing for prompts and models",
+    "Golden datasets",
+    "Regression detection",
+    "Release gates",
+    "Working with customers",
+    "Problem scoping",
+    "Rapid prototyping",
+    "Clear communication",
+    "End to end ownership",
+    "Production launches",
+    "API integration",
+    "Streaming chat",
+    "Multi-model routing",
     "Provider fallbacks",
     "Timeouts and retries",
     "Circuit breakers",
     "OpenTelemetry",
     "Tracing",
     "Token cost and latency",
-    "Prompt design",
+    "Vector search",
+    "pgvector",
+    "Pinecone",
+    "Prompt engineering",
     "Prompt caching",
     "Agent memory",
     "MCP servers",
@@ -92,10 +107,6 @@
     "Prompt injection defence",
     "Human in the loop",
     "Data privacy",
-    "Streaming chat",
-    "React",
-    "TypeScript",
-    "Python",
     "Event-driven queues",
     "Idempotent handlers",
     "Serverless",
@@ -107,25 +118,39 @@
     "Segmentation",
     "Federated learning",
     "Confidential computing",
+    "Intel SGX",
     "Claude",
+    "GPT",
     "Gemini",
-    "OpenAI",
-    "AWS Bedrock",
     "PyTorch",
-    "Node.js",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "SQL",
     "C++",
     "Solidity",
-    "Next.js",
-    "Vue.js",
+    "FastAPI",
+    "Node.js",
     "NestJS",
+    "Express",
+    "GraphQL",
+    "REST",
     "AWS Lambda",
+    "Bedrock",
     "SQS",
+    "SNS",
+    "S3",
     "CDK",
-    "Docker",
     "CloudWatch",
+    "Docker",
+    "GitHub Actions",
     "MongoDB",
     "PostgreSQL",
+    "DynamoDB",
     "Redis",
+    "React",
+    "Next.js",
+    "Vue.js",
     "pytest",
     "Jest",
     "Cypress"
@@ -195,7 +220,7 @@ a:hover{color:var(--b)}
 h1,h2,h3{font-stretch:68%;font-weight:800;line-height:1.08}
 h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1}
 .hero{padding-block:clamp(2.2rem,5vw,4rem)}
-.hero{background:var(--b);color:#fff}.hero a:hover,.hero button:hover{color:#fff;text-decoration-thickness:.16em}.hero :focus-visible{outline-color:#fff}
+.hero{background:var(--b);color:#fff}.hero a:hover,.hero .cv:hover{color:#fff;text-decoration-thickness:.16em}.hero :focus-visible{outline-color:#fff}
 .hero p{margin-top:.5rem;font-size:1.125rem}.hero .say{margin-top:.8rem;font-size:clamp(1.25rem,2.2vw,1.7rem);font-weight:600;line-height:1.25}
 .links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1rem;font-weight:700}
 section{padding-block:clamp(2.4rem,5vw,4rem);border-top:2px solid var(--ink)}
@@ -214,8 +239,7 @@ h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}
 @media(min-width:820px){.sk,.st,.two,.nt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 [hidden]{display:none!important}
-button{font:inherit;font-stretch:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.2em}
-button:hover{color:var(--b)}
+.cv{display:inline-block;margin-top:1.3rem;background:#fff;color:var(--b);font-weight:700;text-decoration:none;padding:.65rem 1.1rem}.hero .cv:hover{color:var(--b);text-decoration:underline}
 @media(max-width:560px){.more{gap:.35rem 1.3rem}}
 @page{margin:12mm 14mm}
 @media print{
@@ -239,38 +263,44 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <h1>Aamar Shahzad</h1>
 <p class="say">I build AI agents and the software around them.</p>
 <p>Senior Software Developer in Ottawa, Canada. In software since 2018.</p>
-<div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a><button id="print" type="button" hidden>Print a one-page résumé</button></div>
+<div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div>
+<a class="cv" href="aamar-shahzad-resume.pdf" download>Download résumé (PDF, one page)</a>
 </div></div>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
 <li><h3>AI agents</h3><ul class="more"><li>Multi-agent orchestration</li><li>LangGraph</li><li>LangChain</li><li>Bedrock AgentCore</li></ul></li>
-<li><h3>LLM evals</h3><ul class="more"><li>Offline evals</li><li>Regression testing for prompts and models</li></ul></li>
-<li><h3>Agent reliability</h3><ul class="more"><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li></ul></li>
+<li><h3>LLM evals</h3><ul class="more"><li>Golden datasets</li><li>Regression detection</li><li>Release gates</li></ul></li>
+<li><h3>Forward deployed engineering</h3><ul class="more"><li>Working with customers</li><li>Problem scoping</li><li>Rapid prototyping</li><li>Clear communication</li></ul></li>
+<li><h3>Full stack AI delivery</h3><ul class="more"><li>End to end ownership</li><li>Production launches</li><li>API integration</li><li>Streaming chat</li></ul></li>
+<li><h3>Agent reliability</h3><ul class="more"><li>Multi-model routing</li><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li></ul></li>
 <li><h3>LLM observability</h3><ul class="more"><li>OpenTelemetry</li><li>Tracing</li><li>Token cost and latency</li></ul></li>
-<li><h3>Context engineering</h3><ul class="more"><li>Prompt design</li><li>Prompt caching</li><li>Agent memory</li></ul></li>
+<li><h3>RAG and search</h3><ul class="more"><li>Vector search</li><li>pgvector</li><li>Pinecone</li></ul></li>
+<li><h3>Context engineering</h3><ul class="more"><li>Prompt engineering</li><li>Prompt caching</li><li>Agent memory</li></ul></li>
 <li><h3>Tool use and MCP</h3><ul class="more"><li>MCP servers</li><li>Function calling</li><li>Structured output</li></ul></li>
 <li><h3>AI guardrails</h3><ul class="more"><li>Prompt injection defence</li><li>Human in the loop</li><li>Data privacy</li></ul></li>
-<li><h3>Full stack AI</h3><ul class="more"><li>Streaming chat</li><li>React</li><li>TypeScript</li><li>Python</li></ul></li>
 <li><h3>Distributed systems</h3><ul class="more"><li>Event-driven queues</li><li>Idempotent handlers</li><li>Serverless</li></ul></li>
 <li><h3>AI coding agents</h3><ul class="more"><li>Claude Code</li><li>Custom skills</li><li>Agent workflows</li></ul></li>
 <li><h3>Multimodal AI</h3><ul class="more"><li>Vision language models</li><li>Object detection</li><li>Segmentation</li></ul></li>
-<li><h3>Privacy-preserving ML</h3><ul class="more"><li>Federated learning</li><li>Confidential computing</li></ul></li>
+<li><h3>Privacy-preserving ML</h3><ul class="more"><li>Federated learning</li><li>Confidential computing</li><li>Intel SGX</li></ul></li>
 </ul><h2 class="s2">Tools</h2><ul class="st">
-<li><span class="g">Models</span><ul class="more"><li>Claude</li><li>Gemini</li><li>OpenAI</li><li>AWS Bedrock</li><li>PyTorch</li></ul></li>
-<li><span class="g">Languages</span><ul class="more"><li>Python</li><li>TypeScript</li><li>Node.js</li><li>C++</li><li>Solidity</li></ul></li>
-<li><span class="g">Web</span><ul class="more"><li>React</li><li>Next.js</li><li>Vue.js</li><li>NestJS</li></ul></li>
-<li><span class="g">Cloud</span><ul class="more"><li>AWS Lambda</li><li>SQS</li><li>CDK</li><li>Docker</li><li>CloudWatch</li></ul></li>
-<li><span class="g">Data</span><ul class="more"><li>MongoDB</li><li>PostgreSQL</li><li>Redis</li></ul></li>
-<li><span class="g">Testing</span><ul class="more"><li>pytest</li><li>Jest</li><li>Cypress</li></ul></li>
+<li><span class="g">Models</span><ul class="more"><li>Claude</li><li>GPT</li><li>Gemini</li><li>PyTorch</li></ul></li>
+<li><span class="g">Languages</span><ul class="more"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>Solidity</li></ul></li>
+<li><span class="g">Backend</span><ul class="more"><li>FastAPI</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>GraphQL</li><li>REST</li></ul></li>
+<li><span class="g">Cloud</span><ul class="more"><li>AWS Lambda</li><li>Bedrock</li><li>SQS</li><li>SNS</li><li>S3</li><li>CDK</li><li>CloudWatch</li><li>Docker</li><li>GitHub Actions</li></ul></li>
+<li><span class="g">Data</span><ul class="more"><li>MongoDB</li><li>PostgreSQL</li><li>DynamoDB</li><li>Redis</li></ul></li>
+<li><span class="g">Web and testing</span><ul class="more"><li>React</li><li>Next.js</li><li>Vue.js</li><li>pytest</li><li>Jest</li><li>Cypress</li></ul></li>
 </ul></div></section>
 <section id="experience"><div class="wrap two"><div><h2>Experience</h2><ul class="rows">
 <li><span class="y">2025 to now</span><span><b>Senior Software Developer</b> Edge Signal, Ottawa</span></li>
-<li><span class="y">2023 to 2025</span><span><b>Research Assistant and ML Developer</b> T-RIZE Lab, Montreal</span></li>
-<li><span class="y">2021 to 2022</span><span><b>Senior Full Stack Developer</b> BCDapps, Islamabad</span></li>
-<li><span class="y">2020 to 2021</span><span><b>Full Stack Developer</b> 01 Hire, Islamabad</span></li>
+<li><span class="y">2023 to 2024</span><span><b>Research Assistant</b> T-RIZE Lab, École de technologie supérieure, Montreal</span></li>
+<li><span class="y">2022 to 2023</span><span><b>Software Engineer</b> BCDapps, Islamabad</span></li>
+<li><span class="y">2021 to 2022</span><span><b>Software Engineer</b> 01 Hire, Islamabad</span></li>
 <li><span class="y">2018 to 2020</span><span><b>Junior Software Developer</b> Business Incubation Centre, Islamabad</span></li>
 </ul></div><div><h2>Education</h2><ul class="rows">
-<li><span class="y">2023 to 2025</span><span><b>M.Sc. in Information Technology Engineering</b> École de technologie supérieure, Montreal</span></li>
-<li><span class="y">2017 to 2021</span><span><b>B.Sc. in Information Technology</b> Quaid-e-Azam University, Islamabad</span></li>
+<li><span class="y">2023 to 2024</span><span><b>MASc in Information Technology</b> École de technologie supérieure, Montreal</span></li>
+<li><span class="y">2017 to 2021</span><span><b>BSc in Information Technology</b> Quaid-i-Azam University, Islamabad</span></li>
+</ul><h2 class="s2">Certificates</h2><ul class="rows">
+<li><span class="y">2025</span><span><b>Deep Agents with LangGraph</b> LangChain Academy</span></li>
+<li><span class="y">2025</span><span><b>Ambient Agents with LangGraph</b> LangChain Academy</span></li>
 </ul></div></div></section>
 <section id="notes"><div class="wrap"><h2>Notes</h2><ul class="nt">
 <li><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></li>
@@ -280,12 +310,5 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 </ul></div></section>
 </main>
 <footer id="contact"><div class="wrap links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div></footer>
-<script>
-(function () {
-  var b = document.getElementById('print');
-  b.hidden = false;
-  b.addEventListener('click', function () { window.print(); });
-})();
-</script>
 </body>
 </html>

@@ -11,36 +11,43 @@
 ## Skills
 
 - AI agents: Multi-agent orchestration, LangGraph, LangChain, Bedrock AgentCore
-- LLM evals: Offline evals, Regression testing for prompts and models
-- Agent reliability: Provider fallbacks, Timeouts and retries, Circuit breakers
+- LLM evals: Golden datasets, Regression detection, Release gates
+- Forward deployed engineering: Working with customers, Problem scoping, Rapid prototyping, Clear communication
+- Full stack AI delivery: End to end ownership, Production launches, API integration, Streaming chat
+- Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
 - LLM observability: OpenTelemetry, Tracing, Token cost and latency
-- Context engineering: Prompt design, Prompt caching, Agent memory
+- RAG and search: Vector search, pgvector, Pinecone
+- Context engineering: Prompt engineering, Prompt caching, Agent memory
 - Tool use and MCP: MCP servers, Function calling, Structured output
 - AI guardrails: Prompt injection defence, Human in the loop, Data privacy
-- Full stack AI: Streaming chat, React, TypeScript, Python
 - Distributed systems: Event-driven queues, Idempotent handlers, Serverless
 - AI coding agents: Claude Code, Custom skills, Agent workflows
 - Multimodal AI: Vision language models, Object detection, Segmentation
-- Privacy-preserving ML: Federated learning, Confidential computing
-- Models: Claude, Gemini, OpenAI, AWS Bedrock, PyTorch
-- Languages: Python, TypeScript, Node.js, C++, Solidity
-- Web: React, Next.js, Vue.js, NestJS
-- Cloud: AWS Lambda, SQS, CDK, Docker, CloudWatch
-- Data: MongoDB, PostgreSQL, Redis
-- Testing: pytest, Jest, Cypress
+- Privacy-preserving ML: Federated learning, Confidential computing, Intel SGX
+- Models: Claude, GPT, Gemini, PyTorch
+- Languages: Python, TypeScript, JavaScript, SQL, C++, Solidity
+- Backend: FastAPI, Node.js, NestJS, Express, GraphQL, REST
+- Cloud: AWS Lambda, Bedrock, SQS, SNS, S3, CDK, CloudWatch, Docker, GitHub Actions
+- Data: MongoDB, PostgreSQL, DynamoDB, Redis
+- Web and testing: React, Next.js, Vue.js, pytest, Jest, Cypress
 
 ## Experience
 
 - 2025 to now: Senior Software Developer, Edge Signal, Ottawa
-- 2023 to 2025: Research Assistant and ML Developer, T-RIZE Lab, Montreal
-- 2021 to 2022: Senior Full Stack Developer, BCDapps, Islamabad
-- 2020 to 2021: Full Stack Developer, 01 Hire, Islamabad
+- 2023 to 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
+- 2022 to 2023: Software Engineer, BCDapps, Islamabad
+- 2021 to 2022: Software Engineer, 01 Hire, Islamabad
 - 2018 to 2020: Junior Software Developer, Business Incubation Centre, Islamabad
 
 ## Education
 
-- 2023 to 2025: M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal
-- 2017 to 2021: B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad
+- 2023 to 2024: MASc in Information Technology, École de technologie supérieure, Montreal
+- 2017 to 2021: BSc in Information Technology, Quaid-i-Azam University, Islamabad
+
+## Certificates
+
+- 2025: Deep Agents with LangGraph, LangChain Academy
+- 2025: Ambient Agents with LangGraph, LangChain Academy
 
 ## Notes
 

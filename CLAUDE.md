@@ -14,8 +14,7 @@ A static personal site, served by GitHub Pages from the root of `main`. There is
 ## Rules
 
 - Plain HTML and CSS that can be edited by hand. No framework, no build, and no JavaScript unless a feature needs it.
-- `index.html` has one script: the button that prints the page.
-- The print styles turn the page into a one-page résumé. Check that it still fits after adding text.
+- `index.html` has no script. `aamar-shahzad-resume.pdf` is the résumé download and holds the same facts as the page: change both together. No phone number and no company details in it.
 - Each note has one script: it starts a diagram's build when the diagram scrolls into view. With scripting off or reduced motion on, the diagram shows complete and still.
 - Keep facts the same in three places: the visible page, the JSON-LD block in `index.html`, and `llms.txt`.
 - Never add a phone number, details from inside an employer (customers, product names, numbers), or invented metrics, quotes and logos.
