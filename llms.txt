@@ -10,27 +10,32 @@
 
 ## Skills
 
-- AI agents: Multi-agent orchestration, LangGraph, LangChain, Long-running agents
-- AI agents on AWS: Bedrock, AgentCore, Lambda, Agent authentication, Live data tools
-- LLM evals: Evaluation frameworks, Eval datasets, Regression testing, Model comparison
-- Rapid prototyping: Requirements gathering, Working with customers, Prototype to production
-- Full stack AI: Streaming chat, API integration, React, TypeScript, Python
+- AI agents: Agentic AI, Multi-agent orchestration, Planning and task handover, Long-running agents, Agent memory
+- AI agents on AWS: Bedrock, AgentCore, Lambda, Agent authentication
+- Customer problem solving: Problem discovery, Requirements gathering, Proof of concept, System integration, Production rollout
+- LLM evaluation: Evals, Eval datasets, Regression testing, Replay of real runs, Model comparison
+- Full stack AI: Generative AI, Real-time streaming, Chat interfaces, API integration
 - Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
-- LLM observability: OpenTelemetry, Tracing, Monitoring and alarms, Token cost and latency
-- RAG and search: Vector search, pgvector, Pinecone
-- Context engineering: Prompt engineering, Prompt caching, Agent memory
-- Tool use and MCP: MCP servers, Function calling, Structured output
-- AI guardrails: Prompt injection defence, Human in the loop, Data privacy
-- Distributed systems: System design, Scalable backends, Event-driven queues, Serverless
-- AI coding agents: Claude Code, Custom skills, Agent workflows
-- Multimodal AI: Vision language models, Object detection, Segmentation
-- Privacy-preserving ML: Federated learning, Confidential computing, Intel SGX
-- Models: Claude, GPT, Gemini, Vertex AI, PyTorch
+- LLM observability: Tracing, Monitoring and alarms, Token cost, Latency
+- RAG and search: Embeddings, Vector search, Document retrieval
+- Context engineering: Prompt engineering, Prompt caching, Token budgets
+- Tool calling and MCP: MCP servers, Function calling, Structured output, Live data tools
+- AI security: Guardrails, Prompt injection defence, Human in the loop, Authorization, Data privacy
+- Distributed systems: System design, Microservices, API design, Event-driven queues, Scalable backends, Serverless
+- AI coding agents: Claude Code, Custom skills, Workflow automation
+- Engineering practice: Code review, Automated testing, On-call support, Technical documentation
+- Multimodal AI: Computer vision, Vision language models, Object detection, Segmentation
+- Machine learning: Federated learning, Confidential computing, Intel SGX
+- AI frameworks: LangGraph, LangChain, Pydantic, PyTorch
+- Models: Claude, GPT, Gemini, Vertex AI
 - Languages: Python, TypeScript, JavaScript, SQL, C++, Solidity
-- Backend: FastAPI, Node.js, NestJS, Express, GraphQL, REST
-- Cloud: AWS Lambda, Bedrock, SQS, SNS, S3, CDK, CloudWatch, Docker, CI/CD, GitHub Actions
-- Data: MongoDB, PostgreSQL, DynamoDB, Redis
-- Web and testing: React, Next.js, Vue.js, pytest, Jest, Cypress
+- Backend: FastAPI, Node.js, NestJS, Express, REST, GraphQL, OpenAPI, Server-sent events
+- AWS: S3, SQS, SNS, CDK, CloudWatch, IAM
+- DevOps: Docker, Git, GitHub Actions, CI/CD, OpenTelemetry
+- Data: MongoDB, PostgreSQL, DynamoDB, Redis, pgvector, Pinecone, Pandas, NumPy
+- Web: React, Next.js, Vue.js, Vite, Material UI, React Query
+- Testing: pytest, Jest, Cypress, Testing Library
+- Sign-in: OAuth 2.0, OpenID Connect, JWT, Auth0
 
 ## Problems I solve
 
@@ -38,6 +43,8 @@
 - The demo works, but production does not: I test every change on saved cases, so one fix does not break old answers.
 - The model provider goes down: The agent retries when it is safe, switches to a second model and keeps the conversation intact.
 - The answers have wrong numbers: The agent asks the live system, and code does the maths.
+- The agent guesses what you meant: It stops, shows a short form with choices and carries on with the answer.
+- Nobody can say what the agent did: Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.
 - The AI cannot use the systems you already have: I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.
 - The agent must serve many users: I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.
 - The model bill is too high: I keep large data out of the model, cache what repeats and send easy work to cheaper models.
@@ -47,33 +54,34 @@
 
 ## Experience
 
-- 2025 to now: Senior Software Developer, Edge Signal, Ottawa
+- Mar 2025 to now: Senior Software Developer, Edge Signal, Ottawa
   - Built the company's first AI agents on AWS Lambda, then moved them to Bedrock AgentCore, with live data through tools
   - Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers
   - Built evaluation tools and a replayable record of each AI run, which the team uses to improve results
   - Cut model cost by about 40% with prompt caching and by picking the model for each task
   - Add human approval, access control and security scans to AI systems
-- 2023 to 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
+- Jan 2023 to Dec 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
   - Researched federated learning that keeps each party's data private, using Intel SGX
   - Built prototypes with PyTorch and Docker, and published and presented the work
-- 2022 to 2023: Software Engineer, BCDapps, Islamabad
+- Apr 2022 to Jan 2023: Software Engineer, BCDapps, Islamabad
   - Built and shipped web applications with Node.js, GraphQL and TypeScript
-- 2021 to 2022: Software Engineer, 01 Hire, Islamabad
+- Jun 2021 to Mar 2022: Software Engineer, 01 Hire, Islamabad
   - Developed Node.js backend services, connected outside APIs and deployed to AWS
 - 2018 to 2020: Junior Software Developer, Business Incubation Centre, Islamabad
 
 ## Education
 
-- 2023 to 2024: MASc in Information Technology, École de technologie supérieure, Montreal
-- 2017 to 2021: BSc in Information Technology, Quaid-i-Azam University, Islamabad
+- 2023 to 2024: MASc in Information Technology, École de technologie supérieure, Montreal. Grade A. Thesis: confidential consortium federated learning. Several companies train one model, and nobody shows their data to the others. It uses a shared ledger and trusted execution environments.
+- 2017 to 2021: BSc in Information Technology, Quaid-i-Azam University, Islamabad. Grade A. Final-year project: a medical record system on Ethereum, where the patient owns the data.
 
 ## Certificates
 
-- 2025: Deep Agents with LangGraph, LangChain Academy
-- 2025: Ambient Agents with LangGraph, LangChain Academy
+- Sep 2025: [Deep Agents with LangGraph](https://academy.langchain.com/certificates/02dmioemcf), LangChain Academy
+- Sep 2025: [Ambient Agents with LangGraph](https://academy.langchain.com/certificates/y7xl8vfsxj), LangChain Academy
 
 ## Notes
 
+- [Let the agent ask before it guesses](https://aamar-shahzad.github.io/notes/ask-question.html)
 - [Your existing Lambdas can be the agent's tools](https://aamar-shahzad.github.io/notes/lambdas-as-tools.html)
 - [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
 - [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)

@@ -1,0 +1,316 @@
+{
+  "name": "Aamar Shahzad",
+  "title": "Senior Software Developer",
+  "city": "Ottawa, Canada",
+  "since": 2018,
+  "email": "s_aamar@yahoo.com",
+  "linkedin": "linkedin.com/in/aamarshahzad",
+  "github": "github.com/aamar-shahzad",
+  "site": "aamar-shahzad.github.io",
+  "page_title": "Aamar Shahzad, Senior Software Developer, AI agents, Ottawa",
+  "description": "Aamar Shahzad is a Senior Software Developer and AI engineer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.",
+  "first_line": "I build AI agents and the software around them.",
+  "second_line": "I take ideas to a working prototype fast, then take the prototype to production.",
+  "skills": [
+    {
+      "name": "AI agents",
+      "items": ["Agentic AI", "Multi-agent orchestration", "Planning and task handover", "Long-running agents", "Agent memory"]
+    },
+    {
+      "name": "AI agents on AWS",
+      "items": ["Bedrock", "AgentCore", "Lambda", "Agent authentication"]
+    },
+    {
+      "name": "Customer problem solving",
+      "items": ["Problem discovery", "Requirements gathering", "Proof of concept", "System integration", "Production rollout"]
+    },
+    {
+      "name": "LLM evaluation",
+      "items": ["Evals", "Eval datasets", "Regression testing", "Replay of real runs", "Model comparison"]
+    },
+    {
+      "name": "Full stack AI",
+      "items": ["Generative AI", "Real-time streaming", "Chat interfaces", "API integration"]
+    },
+    {
+      "name": "Agent reliability",
+      "items": ["Multi-model routing", "Provider fallbacks", "Timeouts and retries", "Circuit breakers"]
+    },
+    {
+      "name": "LLM observability",
+      "items": ["Tracing", "Monitoring and alarms", "Token cost", "Latency"]
+    },
+    {
+      "name": "RAG and search",
+      "items": ["Embeddings", "Vector search", "Document retrieval"]
+    },
+    {
+      "name": "Context engineering",
+      "items": ["Prompt engineering", "Prompt caching", "Token budgets"]
+    },
+    {
+      "name": "Tool calling and MCP",
+      "items": ["MCP servers", "Function calling", "Structured output", "Live data tools"]
+    },
+    {
+      "name": "AI security",
+      "items": ["Guardrails", "Prompt injection defence", "Human in the loop", "Authorization", "Data privacy"]
+    },
+    {
+      "name": "Distributed systems",
+      "items": ["System design", "Microservices", "API design", "Event-driven queues", "Scalable backends", "Serverless"]
+    },
+    {
+      "name": "AI coding agents",
+      "items": ["Claude Code", "Custom skills", "Workflow automation"]
+    },
+    {
+      "name": "Engineering practice",
+      "items": ["Code review", "Automated testing", "On-call support", "Technical documentation"]
+    },
+    {
+      "name": "Multimodal AI",
+      "items": ["Computer vision", "Vision language models", "Object detection", "Segmentation"]
+    },
+    {
+      "name": "Machine learning",
+      "items": ["Federated learning", "Confidential computing", "Intel SGX"]
+    }
+  ],
+  "tools": [
+    {
+      "name": "AI frameworks",
+      "items": ["LangGraph", "LangChain", "Pydantic", "PyTorch"]
+    },
+    {
+      "name": "Models",
+      "items": ["Claude", "GPT", "Gemini", "Vertex AI"]
+    },
+    {
+      "name": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "SQL", "C++", "Solidity"]
+    },
+    {
+      "name": "Backend",
+      "items": ["FastAPI", "Node.js", "NestJS", "Express", "REST", "GraphQL", "OpenAPI", "Server-sent events"]
+    },
+    {
+      "name": "AWS",
+      "items": ["S3", "SQS", "SNS", "CDK", "CloudWatch", "IAM"]
+    },
+    {
+      "name": "DevOps",
+      "items": ["Docker", "Git", "GitHub Actions", "CI/CD", "OpenTelemetry"]
+    },
+    {
+      "name": "Data",
+      "items": ["MongoDB", "PostgreSQL", "DynamoDB", "Redis", "pgvector", "Pinecone", "Pandas", "NumPy"]
+    },
+    {
+      "name": "Web",
+      "items": ["React", "Next.js", "Vue.js", "Vite", "Material UI", "React Query"]
+    },
+    {
+      "name": "Testing",
+      "items": ["pytest", "Jest", "Cypress", "Testing Library"]
+    },
+    {
+      "name": "Sign-in",
+      "items": ["OAuth 2.0", "OpenID Connect", "JWT", "Auth0"]
+    }
+  ],
+  "problems": [
+    {
+      "problem": "Nobody knows yet what the AI should do",
+      "solution": "I work with the people who will use it, write down what they need and build a prototype they can try.",
+      "steps": ["Talk to users", "Write it down", "Prototype", "Feedback", "Production"],
+      "post": ""
+    },
+    {
+      "problem": "The demo works, but production does not",
+      "solution": "I test every change on saved cases, so one fix does not break old answers.",
+      "steps": ["Real question", "Saved case", "Old and new prompt", "Compare", "Release"],
+      "post": "prompt-tests"
+    },
+    {
+      "problem": "The model provider goes down",
+      "solution": "The agent retries when it is safe, switches to a second model and keeps the conversation intact.",
+      "steps": ["First model fails", "Retry if safe", "Second model", "Same conversation"],
+      "post": "fails-halfway"
+    },
+    {
+      "problem": "The answers have wrong numbers",
+      "solution": "The agent asks the live system, and code does the maths.",
+      "steps": ["Question", "Tool call", "Code does the maths", "Checked answer"],
+      "post": "heavy-lifting"
+    },
+    {
+      "problem": "The agent guesses what you meant",
+      "solution": "It stops, shows a short form with choices and carries on with the answer.",
+      "steps": ["Unclear request", "Short form", "Saved state", "Answer", "Continue"],
+      "post": "ask-question"
+    },
+    {
+      "problem": "Nobody can say what the agent did",
+      "solution": "Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.",
+      "steps": ["Run", "Record", "Replay", "Find the step", "Fix"],
+      "post": ""
+    },
+    {
+      "problem": "The AI cannot use the systems you already have",
+      "solution": "I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.",
+      "steps": ["Existing function", "Thin wrapper", "Agent tool", "Live answer"],
+      "post": "lambdas-as-tools"
+    },
+    {
+      "problem": "The agent must serve many users",
+      "solution": "I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.",
+      "steps": ["App", "Sign-in check", "Own session", "Streamed answer"],
+      "post": "agents-on-aws"
+    },
+    {
+      "problem": "The model bill is too high",
+      "solution": "I keep large data out of the model, cache what repeats and send easy work to cheaper models.",
+      "steps": ["Large result", "Saved to a file", "One line in context", "Smaller bill"],
+      "post": "smart-context"
+    },
+    {
+      "problem": "The agent could show private data",
+      "solution": "Code checks permission with the signed-in user. The model never decides who is asking.",
+      "steps": ["Signed-in user", "Permission check", "Only their data", "Answer"],
+      "post": "tools-not-retrieval"
+    },
+    {
+      "problem": "The agent gets stuck on long tasks",
+      "solution": "Clear errors, a retry that learns something new, and a rule for when to stop.",
+      "steps": ["Try", "Read the error", "Change the plan", "Try again or ask"],
+      "post": "runtime-loss"
+    },
+    {
+      "problem": "The same job runs twice",
+      "solution": "A worker claims each job before it starts, so nobody pays or gets an email twice.",
+      "steps": ["Message", "Claim", "Do the work", "Mark as done"],
+      "post": "same-message-twice"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Senior Software Developer",
+      "company": "Edge Signal",
+      "city": "Ottawa",
+      "from": "Mar 2025",
+      "to": "now",
+      "lines": [
+        "Built the company's first AI agents on AWS Lambda, then moved them to Bedrock AgentCore, with live data through tools",
+        "Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers",
+        "Built evaluation tools and a replayable record of each AI run, which the team uses to improve results",
+        "Cut model cost by about 40% with prompt caching and by picking the model for each task",
+        "Add human approval, access control and security scans to AI systems"
+      ]
+    },
+    {
+      "title": "Research Assistant",
+      "company": "T-RIZE Lab, École de technologie supérieure",
+      "city": "Montreal",
+      "from": "Jan 2023",
+      "to": "Dec 2024",
+      "lines": ["Researched federated learning that keeps each party's data private, using Intel SGX", "Built prototypes with PyTorch and Docker, and published and presented the work"]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "BCDapps",
+      "city": "Islamabad",
+      "from": "Apr 2022",
+      "to": "Jan 2023",
+      "lines": ["Built and shipped web applications with Node.js, GraphQL and TypeScript"]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "01 Hire",
+      "city": "Islamabad",
+      "from": "Jun 2021",
+      "to": "Mar 2022",
+      "lines": ["Developed Node.js backend services, connected outside APIs and deployed to AWS"]
+    },
+    {
+      "title": "Junior Software Developer",
+      "company": "Business Incubation Centre",
+      "city": "Islamabad",
+      "from": "2018",
+      "to": "2020",
+      "lines": []
+    }
+  ],
+  "education": [
+    {
+      "degree": "MASc in Information Technology",
+      "school": "École de technologie supérieure",
+      "city": "Montreal",
+      "years": "2023 to 2024",
+      "grade": "Grade A",
+      "about": "Thesis: confidential consortium federated learning. Several companies train one model, and nobody shows their data to the others. It uses a shared ledger and trusted execution environments.",
+      "cv": "Thesis: federated learning"
+    },
+    {
+      "degree": "BSc in Information Technology",
+      "school": "Quaid-i-Azam University",
+      "city": "Islamabad",
+      "years": "2017 to 2021",
+      "grade": "Grade A",
+      "about": "Final-year project: a medical record system on Ethereum, where the patient owns the data.",
+      "cv": "Project: medical records on Ethereum"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Deep Agents with LangGraph",
+      "issuer": "LangChain Academy",
+      "date": "Sep 2025",
+      "about": "Agents that plan, use files and pass work to other agents.",
+      "link": "https://academy.langchain.com/certificates/02dmioemcf"
+    },
+    {
+      "name": "Ambient Agents with LangGraph",
+      "issuer": "LangChain Academy",
+      "date": "Sep 2025",
+      "about": "Agents that react to events and ask a person before they act.",
+      "link": "https://academy.langchain.com/certificates/y7xl8vfsxj"
+    }
+  ],
+  "posts": ["ask-question", "lambdas-as-tools", "fails-halfway", "prompt-tests", "same-message-twice", "agents-on-aws", "heavy-lifting", "tools-not-retrieval", "smart-context", "runtime-loss"],
+  "cv": {
+    "headline": "Senior Software Developer, AI agents and full stack",
+    "summary": "I build AI agents and the software around them. I take ideas to a working prototype fast, then take the prototype to production.",
+    "problems": [
+      "Unclear need: gather requirements, build a prototype people can try, take it to production",
+      "Wrong or changing answers: live data through tools, maths in code, tests on saved cases before each release",
+      "Existing systems the AI cannot use: APIs and libraries turned into agent tools, with the same access rules"
+    ],
+    "skill_rows": {
+      "AI agents": ["AI agents"],
+      "AI agents on AWS": ["AI agents on AWS"],
+      "Customer problem solving": ["Customer problem solving"],
+      "LLM evaluation": ["LLM evaluation"],
+      "Tool calling and MCP": ["Tool calling and MCP"],
+      "Context engineering and RAG": ["Context engineering", "RAG and search"],
+      "Agent reliability": ["Agent reliability"],
+      "LLM observability": ["LLM observability"],
+      "AI security": ["AI security"],
+      "Full stack AI": ["Full stack AI"],
+      "AI coding agents": ["AI coding agents"],
+      "Distributed systems": ["Distributed systems"],
+      "Multimodal AI": ["Multimodal AI"],
+      "Machine learning": ["Machine learning"],
+      "Engineering practice": ["Engineering practice"]
+    },
+    "tool_rows": {
+      "AI and models": ["AI frameworks", "Models"],
+      "Languages": ["Languages"],
+      "Backend": ["Backend"],
+      "Data": ["Data"],
+      "AWS and DevOps": ["AWS", "DevOps"],
+      "Web": ["Web"],
+      "Testing and sign-in": ["Testing", "Sign-in"]
+    }
+  }
+}
