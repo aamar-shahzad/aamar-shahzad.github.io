@@ -11,7 +11,7 @@
 ## Skills
 
 - AI agents: Multi-agent orchestration, LangGraph, LangChain, Bedrock AgentCore
-- LLM evals: Golden datasets, Regression detection, Release gates
+- LLM evals: Evaluation frameworks, Golden datasets, Regression detection, Release gates
 - Forward deployed engineering: Working with customers, Requirements gathering, Rapid prototyping, Prototype to production, Clear communication
 - Full stack AI delivery: End to end ownership, API integration, Streaming chat, React and TypeScript
 - Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
@@ -20,7 +20,7 @@
 - Context engineering: Prompt engineering, Prompt caching, Agent memory
 - Tool use and MCP: MCP servers, Function calling, Structured output
 - AI guardrails: Prompt injection defence, Human in the loop, Data privacy
-- Distributed systems: Event-driven queues, Idempotent handlers, Serverless
+- Distributed systems: System design, Event-driven queues, Idempotent handlers, Serverless
 - AI coding agents: Claude Code, Custom skills, Agent workflows
 - Multimodal AI: Vision language models, Object detection, Segmentation
 - Privacy-preserving ML: Federated learning, Confidential computing, Intel SGX
