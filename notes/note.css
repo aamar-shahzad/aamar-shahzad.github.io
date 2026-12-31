@@ -115,6 +115,9 @@ th { font-weight: 700; border-bottom-color: var(--color-ink); }
 .dg .gry { fill: #7b828c; stroke: none; }
 .dg .red { fill: var(--color-error); stroke: none; }
 .dg .x { stroke: #fff; stroke-width: 1.6; fill: none; }
+.dg .keyfill { fill: #dfe4fc; stroke: var(--color-accent); }
+ol { margin: var(--space-md) 0 0; padding-left: 1.4em; }
+ol li + li { margin-top: var(--space-xs); }
 .dg .grid { stroke: var(--color-rule); }
 .dg .one { stroke: #7b828c; stroke-width: 2; }
 .dg .two { stroke: var(--color-accent); stroke-width: 2; }

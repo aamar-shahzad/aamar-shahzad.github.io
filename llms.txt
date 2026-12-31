@@ -38,7 +38,8 @@
 - The demo works, but production does not: I test every change on saved cases, so one fix does not break old answers.
 - The model provider goes down: The agent retries when it is safe, switches to a second model and keeps the conversation intact.
 - The answers have wrong numbers: The agent asks the live system, and code does the maths.
-- The AI cannot use the systems you already have: I turn existing APIs and libraries into tools the agent can call, so it answers with live data and there is no second copy to maintain.
+- The AI cannot use the systems you already have: I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.
+- The agent must serve many users: I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.
 - The model bill is too high: I keep large data out of the model, cache what repeats and send easy work to cheaper models.
 - The agent could show private data: Code checks permission with the signed-in user. The model never decides who is asking.
 - The agent gets stuck on long tasks: Clear errors, a retry that learns something new, and a rule for when to stop.
@@ -73,6 +74,7 @@
 
 ## Notes
 
+- [Your existing Lambdas can be the agent's tools](https://aamar-shahzad.github.io/notes/lambdas-as-tools.html)
 - [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
 - [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)
 - [The same message will arrive twice](https://aamar-shahzad.github.io/notes/same-message-twice.html)

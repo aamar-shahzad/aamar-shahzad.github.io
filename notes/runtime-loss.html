@@ -35,6 +35,13 @@
 <h2>A retry needs new information</h2>
 <p>The second line in the chart is only true if the agent sees that a step failed and can do something different. Repeating the same call gives the same error. So the quality of the error message matters as much as the model.</p>
 <div class="tw"><table><thead><tr><th>The tool returns</th><th>What the agent does next</th></tr></thead><tbody><tr><td>500 Internal Server Error</td><td>Tries the same call again</td></tr><tr><td>Month must look like 2026-03, got &quot;March&quot;</td><td>Fixes the month</td></tr><tr><td>Found 0 orders for store 12. Stores with orders: 1 to 50</td><td>Checks the other filters</td></tr></tbody></table></div>
+<h2>One task, turn by turn</h2>
+<p>A made-up run. The agent has to find the refunds of store 12 in March:</p>
+<figure class="dg"><svg viewBox="0 0 340 420" role="img" aria-label="In turn 1 the agent uses the wrong month format and gets an error that shows the right format. In turn 2 it uses the right format, gets the result and passes the goal check." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Turn 1</text><text class="s" x="20" y="48" >asks for month &quot;March&quot;</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" ></text><rect x="8" y="96" width="316" height="52" rx="4" class="bad"/><text class="t" x="20" y="118" >Error</text><text class="s" x="20" y="136" >must look like 2026-03, got &quot;March&quot;</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" >the message says what to fix</text><rect x="8" y="184" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="206" >Turn 2</text><text class="s" x="20" y="224" >asks for month &quot;2026-03&quot;</text><line x1="166.0" y1="236" x2="166.0" y2="263"/><polygon points="161.0,262 171.0,262 166.0,270"/><text class="e" x="178.0" y="256" ></text><rect x="8" y="272" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="294" >Result</text><text class="s" x="20" y="312" >5 refunds, 564.79</text><line x1="166.0" y1="324" x2="166.0" y2="351"/><polygon points="161.0,350 171.0,350 166.0,358"/><text class="e" x="178.0" y="344" ></text><rect x="8" y="360" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="382" >Goal check</text><text class="s" x="20" y="400" >store, month and total are there</text></svg><figcaption>The distance to the goal got smaller because the error carried information.</figcaption></figure>
+<p>Now take the same run with the message "500 Internal Server Error". Turn 2 has nothing to work with. The agent repeats the call, or worse, it makes up a number so that it can finish.</p>
+<h2>Not every step can be tried again</h2>
+<p>A failed search costs nothing. A failed payment may have gone through. So sort the tools before you let the loop retry them:</p>
+<div class="tw"><table><thead><tr><th>Kind of step</th><th>Example</th><th>Rule</th></tr></thead><tbody><tr><td>Reads only</td><td>Search, look up</td><td>Retry freely, up to the limit</td></tr><tr><td>Writes, can be repeated safely</td><td>Set status to closed</td><td>Retry with the same key</td></tr><tr><td>Writes, cannot be undone</td><td>Send an email, pay</td><td>Ask a person first, never retry blindly</td></tr></tbody></table></div>
 <h2>Close the loop</h2>
 <pre><code>last_error = None
 for turn in range(max_turns):
@@ -51,7 +58,7 @@ return ask_for_help(state)</code></pre>
 <h2>What this changes</h2>
 <p>I do not treat agents as fixed pipelines. I treat them as closed-loop control systems. For a higher success rate, upgrading the model is not enough: build a tighter loop for correcting state.</p>
 
-<p>Next: <a href="fails-halfway.html">What to do when the model fails halfway through an answer</a></p>
+<p>Next: <a href="lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a></p>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>

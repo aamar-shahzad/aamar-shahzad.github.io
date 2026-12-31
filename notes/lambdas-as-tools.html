@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your existing Lambdas can be the agent&#x27;s tools</title>
+<meta name="description" content="Give an agent live data without a new way into your systems, and without a rebuild.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/lambdas-as-tools.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your existing Lambdas can be the agent&#x27;s tools">
+<meta property="og:description" content="Give an agent live data without a new way into your systems, and without a rebuild.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/lambdas-as-tools.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main>
+<article>
+<a href="../index.html">Aamar Shahzad</a>
+<h1>Your existing Lambdas can be the agent&#x27;s tools</h1>
+<p class="meta">December 2026</p>
+
+<p>Many companies want an AI agent that answers from their own live data. Two things stop them. They do not want to open a new way into their systems, and they do not want to rebuild what already works. Copying everything into a search index does not help much either, because the data changes all day.</p>
+<p>When I built the first agents at my company, I took another way. The business logic was already packed in AWS Lambda functions, with the rules and the permission checks inside. So I turned those functions into the agent's tools.</p>
+<h2>One door instead of two</h2>
+<figure class="dg"><div class="pair"><div><p class="dg-t">A new way in</p><svg viewBox="0 0 340 244" role="img" aria-label="With a new way in, the agent has its own database login, all tables are in reach, and the business rules must be written again." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Agent</text><text class="s" x="20" y="48" >has its own database login</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" >any query</text><rect x="8" y="96" width="316" height="52" rx="4" class="bad"/><text class="t" x="20" y="118" >Database</text><text class="s" x="20" y="136" >all tables are in reach</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" ></text><rect x="8" y="184" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="206" >Answer</text><text class="s" x="20" y="224" >the rules must be written again</text></svg></div><div><p class="dg-t">The way that exists</p><svg viewBox="0 0 340 244" role="img" aria-label="With the way that exists, the agent calls an existing Lambda function that already has the rules and permission checks, and reaches only what that function reads." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Agent</text><text class="s" x="20" y="48" >can call a short list of functions</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" >order id, user</text><rect x="8" y="96" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="118" >Existing Lambda</text><text class="s" x="20" y="136" >rules and permission checks inside</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" ></text><rect x="8" y="184" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="206" >Database</text><text class="s" x="20" y="224" >only what the function reads</text></svg></div></div><figcaption>The agent on the right can do only what the functions already allow.</figcaption></figure>
+<p>This is the main security point. An agent can be tricked by text that it reads. If it holds a database login, the trick reaches the whole database. If it can call five functions that only read, the trick reaches five functions.</p>
+<h2>Turn one function into a tool</h2>
+<p>The function stays as it is. What you add is a thin wrapper and a description that the model can understand:</p>
+<pre><code>def late_orders(session, store):
+    &quot;&quot;&quot;Orders of one store that are late right now.
+    store: number, such as 12. For one single order, use order_status.&quot;&quot;&quot;
+    reply = call_lambda(&quot;late-orders&quot;, {
+        &quot;store&quot;: store,             # from the model
+        &quot;user&quot;: session[&quot;user&quot;],    # from the sign-in, never from the model
+    }, timeout=10)
+    return {&quot;count&quot;: len(reply[&quot;orders&quot;]), &quot;first&quot;: reply[&quot;orders&quot;][:20]}</code></pre>
+<ol><li><strong>Pick the functions that only read.</strong> Leave out everything that changes data until the rest works.</li><li><strong>Rewrite the description, not the code.</strong> The function name made sense to its developer. The model needs to know when to use it and when not to.</li><li><strong>Cut the reply.</strong> A function written for a web page returns far more than a model needs. Send the count and the first rows.</li><li><strong>Set a timeout and a clear error.</strong> "No access to store 15" helps the model. "Error 500" does not.</li><li><strong>Test the choice.</strong> Ask real questions and count how often the model picks the right tool.</li></ol>
+<h2>Keep the sign-in you have</h2>
+<p>The users already sign in somewhere, for example with Auth0, Okta or Amazon Cognito. The agent does not need a second user list. AgentCore Runtime can check the token from the existing provider before any agent code runs.</p>
+<figure class="dg"><svg viewBox="0 0 340 420" role="img" aria-label="The user signs in as always and the provider gives a token. AgentCore Runtime checks the token. The agent reads the user from it and sends the user with every call. The existing Lambda checks what this user may see." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >User</text><text class="s" x="20" y="48" >signs in as always</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" ></text><rect x="8" y="96" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="118" >Sign-in provider</text><text class="s" x="20" y="136" >Auth0, Okta, Cognito</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" >gives a token</text><rect x="8" y="184" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="206" >AgentCore Runtime</text><text class="s" x="20" y="224" >checks who issued it, for whom, until when</text><line x1="166.0" y1="236" x2="166.0" y2="263"/><polygon points="161.0,262 171.0,262 166.0,270"/><text class="e" x="178.0" y="256" >token is valid</text><rect x="8" y="272" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="294" >Agent</text><text class="s" x="20" y="312" >reads the user from the checked token</text><line x1="166.0" y1="324" x2="166.0" y2="351"/><polygon points="161.0,350 171.0,350 166.0,358"/><text class="e" x="178.0" y="344" >user goes with every call</text><rect x="8" y="360" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="382" >Existing Lambda</text><text class="s" x="20" y="400" >checks what this user may see</text></svg><figcaption>Two checks with different jobs. The first proves who it is. The second decides what they may see.</figcaption></figure>
+<p>In the settings you give AgentCore the discovery address of your provider and the audiences you accept. Three details cost time:</p>
+<ul><li><strong>Names of your own claims.</strong> Auth0 puts custom claims under a namespace that looks like a web address. Read exactly that name, or the user looks like someone without rights.</li><li><strong>Size of the token.</strong> It travels in a header, and headers have limits. If the token carries a long list of permissions, send a short one and look up the rest.</li><li><strong>Long conversations.</strong> A token can run out in the middle of one. Decide early how the app gets a new token.</li></ul>
+<h2>Call the function directly, or through a gateway</h2>
+<div class="tw"><table><thead><tr><th></th><th>Direct call</th><th>AgentCore Gateway</th></tr></thead><tbody><tr><td>Change to the function</td><td>None</td><td>It gets a different event, so add a small adapter</td></tr><tr><td>Who can use the tool</td><td>This agent</td><td>Any agent that speaks MCP</td></tr><tr><td>Where the description lives</td><td>In the agent&#x27;s code</td><td>In the gateway, once for all</td></tr><tr><td>Good for</td><td>The first agent</td><td>The third agent</td></tr></tbody></table></div>
+<p>Start with direct calls. Move a tool to the gateway when a second agent needs it.</p>
+<h2>When this does not work</h2>
+<ul><li><strong>The rules are in the web page.</strong> If the function trusts the page to hide things, the agent will show them. Move the check into the function first.</li><li><strong>The function is too slow.</strong> Ten seconds behind a spinner is fine. Three of those in one answer is not.</li><li><strong>The question needs many small calls.</strong> "Compare all stores for the year" should not become 600 calls. Write one function that does it.</li><li><strong>The answer is in documents.</strong> Then <a href="tools-not-retrieval.html">use retrieval</a>.</li></ul>
+<h2>Questions people ask</h2>
+<ul><li><strong>Is it safe to give an agent our production functions?</strong> It is as safe as the functions are. Give the agent its own role that can call only the ones on the list, log each call with the user, and ask a person before anything is changed.</li><li><strong>Why not let the model write database queries?</strong> It is more flexible, and it goes around the rules in your code. It can be right for a read-only copy that holds nothing private.</li><li><strong>What does it cost?</strong> No index to build and no copy to keep up to date. You pay for the model and for the calls that users really make.</li></ul>
+
+<p>Next: <a href="fails-halfway.html">What to do when the model fails halfway through an answer</a></p>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>
