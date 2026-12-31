@@ -53,92 +53,124 @@
   --tracking-display: -0.028em; --display-weight: 600;
 }
 :root { --color-error-on-graphite: oklch(74% 0.15 25); --text-head: 2.5rem; --container: 1200px; }
+:root { --container: 1240px; --rail-w: 18rem; --date-w: 10.5rem; --radius-tag: 3px; --text-name: 2.25rem; --color-selection: color-mix(in oklab, var(--color-accent) 22%, transparent); }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-lg); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
-::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+::selection { background: var(--color-selection); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--color-rule-2); }
+a:hover { text-decoration-color: var(--color-accent); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 600); font-synthesis: none; letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw + 0.75rem, var(--text-name)); line-height: 1.05; }
+h2 { font-size: var(--text-2xl); line-height: 1.2; }
+h3 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.012em; }
 p { margin: 0; text-wrap: pretty; }
 p:not([class]) { max-width: 65ch; }
-img, video { max-width: 100%; height: auto; display: block; }
-svg { display: block; }
-.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
-@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-
-/* page */
-a { text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
-a:hover { text-decoration-color: var(--color-accent); }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 dl, dd, figure { margin: 0; }
-h2 { font-size: var(--text-head); }
-h3 { font-size: var(--text-lg); line-height: 1.3; }
+video { max-width: 100%; height: auto; display: block; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
-.hero { padding-block: var(--space-xl); }
-.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; }
-.hero h1 { font-size: var(--text-display-s); }
-.role { margin-top: var(--space-xs); font: 500 var(--text-lg)/1.4 var(--font-display); }
-.now { margin-top: var(--space-2xs); color: var(--color-ink-2); font-weight: 400; }
-.intro { margin-top: var(--space-md); max-width: 36em; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
-.keys { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
-.key { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-key-face); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-key); transition: transform var(--dur-micro) var(--ease-out); }
-.key:hover { transform: translateY(-1px); }
-.key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
-.key:not(.key--primary) { border-color: var(--color-key-edge); }
-.key--primary { background: var(--color-accent); border-color: var(--color-accent-edge); color: var(--color-accent-ink); box-shadow: var(--shadow-key-accent); }
+/* rail: page header under 1000px, sticky left column from 1000px */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); }
+.rail { padding-block: var(--space-xl) var(--space-lg); }
+.role { margin-top: var(--space-xs); font: 500 var(--text-lg)/1.35 var(--font-display); }
+.place { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.intro { margin-top: var(--space-md); max-width: 34em; color: var(--color-ink); font-size: 1.0625rem; }
+.role br { display: none; }
+.toc { margin-top: var(--space-md); }
+.toc ul, .reach { display: flex; flex-wrap: wrap; column-gap: var(--space-md); font-size: var(--text-sm); }
+.toc a, .reach a { display: inline-block; padding-block: var(--space-sm); }
+.toc a { color: var(--color-ink-2); text-decoration: none; }
+@media (max-width: 62.49rem) { .toc ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 30rem; column-gap: var(--space-xs); row-gap: var(--space-3xs); } }
+.toc a:hover, .toc a[aria-current] { color: var(--color-ink); }
+.reach a { overflow-wrap: anywhere; }
 
-.skills { padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
-.skills h2 { font-size: var(--text-lg); }
-.stack { margin-top: var(--space-xs); }
-.stack div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.stack dt { font: 500 var(--text-md)/1.55 var(--font-display); }
-.stack dd { color: var(--color-ink-2); }
+/* sections */
+main { min-width: 0; max-width: 50rem; padding-bottom: var(--space-2xl); container-type: inline-size; }
+.sec { padding-block: var(--space-xl) var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.sec > h2 + * { margin-top: var(--space-md); }
+.sec > p { color: var(--color-ink-2); }
+.sec > p + p { margin-top: var(--space-sm); }
+.sec > p:not([class]), .ways p, .entries .what, .built { font-size: 1.0625rem; }
+.sec > p + ol, .sec > p + .groups { margin-top: var(--space-lg); }
 
-.side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); align-items: start; }
-.work { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.work .side > h2 { padding-top: var(--space-sm); }
-.work .side > div > p:first-child { padding-top: var(--space-sm); }
-.jobs li { display: grid; grid-template-columns: minmax(0, calc(100% / 3 - var(--gap-columns))) minmax(0, 1fr); gap: var(--space-2xs) var(--gap-columns); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
-.jobs li:first-child { border-top: 0; }
-.jobs li > span { font-weight: 500; font-variant-numeric: tabular-nums; }
-.jobs h3 { font-weight: 600; }
-.jobs p { color: var(--color-muted); }
-.jobs .scope { margin-top: var(--space-2xs); max-width: 36em; color: var(--color-ink-2); }
+/* how I work */
+.ways { counter-reset: way; }
+.ways > li { counter-increment: way; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.ways > li:first-child { padding-top: 0; border-top: 0; }
+.ways > li::before { content: counter(way); font: 400 var(--text-sm)/1.65rem var(--font-outlier); color: var(--color-muted); }
+.ways p { max-width: 65ch; color: var(--color-ink-2); }
+.ways b, .built b { font-weight: 500; color: var(--color-ink); }
+.ways .more { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
 
-.block { padding-top: var(--section-gap-s); }
-.posts li { padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
-.posts li:first-child { border-top: 0; }
-.posts h3 { font-weight: 600; }
-.posts h3 a { display: inline-block; padding-block: var(--space-2xs); }
-.posts p { color: var(--color-ink-2); }
-.clip { margin: var(--space-xl) 0 0; max-width: none; }
-.clip:first-child { margin-top: var(--space-sm); }
-.clip video { display: block; width: 100%; height: auto; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
+/* dated entries: experience, projects, writing, education */
+.entries > li { padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-lg); }
+.entries > li:first-child { padding-top: 0; border-top: 0; }
+.entries > li:last-child { padding-bottom: 0; }
+.when { font: 400 var(--text-xs)/1.625rem var(--font-outlier); color: var(--color-muted); }
+.org { margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
+.what { margin-top: var(--space-xs); max-width: 65ch; color: var(--color-ink-2); }
+.entries > li:target h3, .entries > li:target .when { color: var(--color-accent-deep); }
+.built { margin-top: var(--space-md); max-width: 65ch; }
+.built-title { font-weight: 500; }
+.built li { position: relative; margin-top: var(--space-xs); padding-left: var(--space-md); color: var(--color-ink-2); }
+.built li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: var(--space-xs); border-top: var(--rule-hair) solid var(--color-muted); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-sm); }
+.tags li { padding: var(--space-3xs) 6px; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-tag); background: var(--color-paper-2); font: 400 var(--text-xs)/1.4 var(--font-outlier); color: var(--color-ink-2); }
+
+/* stack: technology on the left, where it was used on the right */
+.group + .group { margin-top: var(--space-lg); }
+.group h3 { font-size: var(--text-md); line-height: 1.55; letter-spacing: 0; }
+.group dl { border-top: var(--rule-hair) solid var(--color-rule-2); }
+.group dl > div { padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.group dt { font: 500 var(--text-sm)/1.55 var(--font-body); }
+.group dd { font-size: var(--text-sm); color: var(--color-muted); }
+.group dd a { color: var(--color-ink-2); }
+
+@container (min-width: 40rem) {
+  .entries > li, .group { display: grid; grid-template-columns: var(--date-w) minmax(0, 1fr); column-gap: var(--space-lg); }
+  .group dl > div { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: var(--space-md); align-items: baseline; }
+  .group h3 { padding-top: var(--space-xs); }
+}
+
+/* videos and contact */
+.clip { margin-top: var(--space-lg); max-width: 40rem; }
+.clip video { width: 100%; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
 .clip figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
-.transcript { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.transcript { margin-top: var(--space-2xs); max-width: 40rem; font-size: var(--text-sm); color: var(--color-muted); }
 .transcript summary { padding-block: var(--space-2xs); cursor: pointer; }
-.close { margin-top: var(--section-gap-s); padding-block: var(--space-lg) var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
-.close .say { margin-top: var(--space-md); max-width: 26em; font: 400 var(--text-lg)/1.5 var(--font-body); overflow-wrap: break-word; }
-
-@media (min-width: 60.01rem) { .work .side > h2 { font-size: min(var(--text-head), 3.5vw); } }
-@media (max-width: 60rem) {
-  .hero .container, .side { grid-template-columns: minmax(0, 1fr); }
-  .work .side > h2 { padding-top: 0; }
-}
-@media (max-width: 40rem) {
-  .jobs li { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-block: var(--space-lg); }
-  .keys li:first-child { flex-basis: 100%; }
-  .skills { padding-inline: var(--space-md); }
-  .stack div { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-xs); }
-  .say a { padding-block: var(--space-sm); }
-}
+.say { max-width: 28em; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink); overflow-wrap: break-word; }
 .say a { text-decoration-color: var(--color-muted); }
+
+@media (min-width: 62.5rem) {
+  .page { grid-template-columns: minmax(0, var(--rail-w)) minmax(0, 1fr); column-gap: var(--space-2xl); align-items: start; }
+  .rail { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin-inline: calc(-1 * var(--space-2xs)); padding: var(--space-2xl) var(--space-2xs) var(--space-xl); overflow-y: auto; }
+  h1 { font-size: var(--text-name); }
+  .toc { margin-top: var(--space-xl); }
+  .toc ul { display: block; }
+  .toc a { display: block; padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md); border-left: var(--rule-hair) solid var(--color-rule-2); }
+  .toc a[aria-current] { border-left-color: var(--color-accent); box-shadow: inset 1px 0 0 var(--color-accent); font-weight: 500; }
+  .reach { display: block; margin-top: auto; padding-top: var(--space-lg); }
+  .reach a { display: block; padding-block: var(--space-2xs); }
+  main { padding-block: var(--space-2xl) var(--space-3xl); }
+  .sec:first-child { padding-top: 0; border-top: 0; }
+  .role br { display: inline; }
+  .role .sep { display: none; }
+}
+@media (min-width: 62.5rem) and (max-height: 56rem) {
+  .rail { padding-block: var(--space-md); scrollbar-width: none; }
+  .intro { margin-top: var(--space-xs); }
+  .toc { margin-top: var(--space-sm); }
+  .toc a { padding-block: 1px; }
+  .reach { display: flex; flex-wrap: wrap; column-gap: var(--space-sm); padding-top: var(--space-sm); }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -179,40 +211,61 @@ h3 { font-size: var(--text-lg); line-height: 1.3; }
     }
    },
    "knowsAbout": [
-    "LLM agents",
-    "Serverless",
-    "Multi-agent systems",
-    "Amazon SQS",
-    "AWS Lambda",
-    "Amazon Bedrock AgentCore",
-    "Amazon Bedrock",
     "AI agents",
-    "LLM evaluation",
-    "Multimodal AI",
-    "Computer vision",
-    "Human in the loop",
-    "Prompt engineering",
-    "AI cost and latency",
-    "AI privacy and security",
-    "Event-driven architecture",
+    "Multi-agent systems",
     "LangGraph",
     "LangChain",
+    "Amazon Bedrock",
+    "Amazon Bedrock AgentCore",
+    "Model Context Protocol servers",
+    "Human in the loop",
+    "Prompt caching",
+    "Structured output",
+    "Claude",
+    "Gemini",
+    "OpenAI models",
+    "Object detection and segmentation models",
+    "Ollama",
     "PyTorch",
-    "Federated learning",
-    "TypeScript",
+    "PEFT fine-tuning",
+    "LLM evaluation",
+    "AI cost and latency tracking",
+    "OpenTelemetry",
+    "Amazon CloudWatch",
     "Python",
+    "Node.js",
+    "TypeScript",
+    "NestJS",
+    "AWS Lambda",
+    "Amazon API Gateway",
+    "Amazon SQS",
+    "Amazon SNS",
     "C++",
-    "Solidity",
     "React",
     "Next.js",
-    "Node.js",
-    "NestJS",
-    "AWS",
-    "Docker",
-    "Kubernetes",
-    "Terraform",
+    "Vue.js",
+    "MUI",
+    "TanStack Query",
+    "Vite",
+    "Offline-first progressive web apps",
+    "Swift",
+    "MongoDB",
+    "Redis",
+    "Amazon S3",
     "PostgreSQL",
-    "MongoDB"
+    "Firebase",
+    "AWS CDK",
+    "Docker",
+    "GitHub Actions",
+    "Jest",
+    "pytest",
+    "React Testing Library",
+    "Cypress",
+    "Playwright",
+    "Solidity",
+    "Microsoft Confidential Consortium Framework",
+    "Federated learning",
+    "Paillier encryption"
    ],
    "worksFor": {
     "@type": "OrganizationRole",
@@ -236,42 +289,6 @@ h3 { font-size: var(--text-lg); line-height: 1.3; }
     {
      "@type": "CollegeOrUniversity",
      "name": "Quaid-e-Azam University"
-    },
-    {
-     "@type": "Organization",
-     "name": "T-RIZE Lab, ÉTS",
-     "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Montreal",
-      "addressCountry": "CA"
-     }
-    },
-    {
-     "@type": "Organization",
-     "name": "BCDapps",
-     "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Islamabad",
-      "addressCountry": "PK"
-     }
-    },
-    {
-     "@type": "Organization",
-     "name": "01 Hire",
-     "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Islamabad",
-      "addressCountry": "PK"
-     }
-    },
-    {
-     "@type": "Organization",
-     "name": "Business Incubation Centre, Quaid-e-Azam University",
-     "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Islamabad",
-      "addressCountry": "PK"
-     }
     }
    ],
    "hasCredential": [
@@ -300,30 +317,191 @@ h3 { font-size: var(--text-lg); line-height: 1.3; }
 </script>
 </head>
 <body>
-<main id="main">
-<header class="hero">
-<div class="container">
-<div>
+<div class="container page">
+<header class="rail">
 <h1>Aamar Shahzad</h1>
-<p class="role">Senior Software Developer, AI agents. Ottawa, Canada</p>
-<p class="now">In software since 2018, building AI agents at Edge Signal.</p>
-<p class="intro">I build AI agents where the model plans and code does the work: facts and figures come from tool calls and executed code, not from the model's guess. I build the whole product around them, from interface to cloud.</p>
-<ul class="keys"><li><a class="key key--primary" href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a></li><li><a class="key" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a></li><li><a class="key" href="https://github.com/aamar-shahzad">GitHub</a></li></ul>
-</div>
-<div class="skills"><h2>Skills</h2>
-<dl class="stack"><div><dt>Agents</dt><dd>LLM agents, multi-agent systems, LangGraph, LangChain</dd></div><div><dt>Multimodal</dt><dd>Image and video analysis, computer vision, PyTorch</dd></div><div><dt>Platform</dt><dd>AWS Bedrock, Bedrock AgentCore, Lambda, SQS, CDK</dd></div><div><dt>Evaluation</dt><dd>Test sets from real cases, run replay, cost and latency tracking</dd></div><div><dt>Languages and web</dt><dd>Python, TypeScript, React, Next.js, Node.js</dd></div><div><dt>Data and infrastructure</dt><dd>PostgreSQL, MongoDB, Docker, Kubernetes</dd></div></dl></div>
-</div>
+<p class="role">Senior Software Developer<span class="sep">, </span><br>AI agents</p>
+<p class="place">Ottawa, Canada</p>
+<p class="intro">I build AI agents where the model plans and code does the work, and the product around them. At Edge Signal I started the company’s agent service and am still its main contributor.</p>
+<nav class="toc" aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#how">How I work</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#stack">Stack</a></li><li><a href="#writing">Writing</a></li><li><a href="#research">Research</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<ul class="reach"><li><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a></li><li><a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a></li><li><a href="https://github.com/aamar-shahzad">GitHub</a></li></ul>
 </header>
-<!-- Current job: it is named in the header and in the first row of Experience -->
-<section id="experience"><div class="container"><div class="work"><div class="side"><h2>Experience</h2><ol class="jobs"><li><span>Mar 2025 to now</span><div><h3>Senior Software Developer, Edge Signal</h3><p>Ottawa</p><p class="scope">Started the company’s AI agent service and remain its main contributor. Recent work: evaluation, prompt tooling, and image and video analysis. I also work on the backend and frontend.</p></div></li><li><span>Jan 2023 to Jan 2025</span><div><h3>Research Assistant and ML Developer, T-RIZE Lab, ÉTS</h3><p>Montreal</p><p class="scope">Federated learning research with Python and PyTorch.</p></div></li><li><span>Jan 2021 to Dec 2022</span><div><h3>Senior Full Stack Developer, BCDapps</h3><p>Islamabad</p><p class="scope">E-commerce and smart contracts with Next.js, NestJS, AWS and Solidity.</p></div></li><li><span>Nov 2020 to Dec 2021</span><div><h3>Full Stack Developer, 01 Hire</h3><p>Islamabad</p><p class="scope">Recruitment software with Vue.js, NestJS, PostgreSQL and TensorFlow.</p></div></li><li><span>Sep 2018 to Oct 2020</span><div><h3>Junior Software Developer, Business Incubation Centre</h3><p>Islamabad</p><p class="scope">Financial analytics with C++, React and Firebase.</p></div></li></ol></div></div></div></section>
-<section class="block" id="writing"><div class="container"><div class="work"><div class="side"><h2>Writing</h2><div><ol class="posts"><li><h3><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></h3><p>The model plans, and code in a sandbox does the work</p></li><li><h3><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></h3><p>Why agents should call APIs, not search embeddings, for live data</p></li><li><h3><a href="notes/smart-context.html">Smart context beats large context</a></h3><p>Managing context matters more than a bigger window</p></li><li><h3><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></h3><p>An agent loop corrects itself the way training does, without changing weights</p></li></ol>
+<main id="main">
+
+<section class="sec" id="about"><h2>About</h2>
+<p>I have worked in software since 2018. I started with full stack web work in Islamabad, moved into blockchain and smart contracts, and then did <a href="#trize">a master’s in Montreal on federated learning</a>, which means training one shared model without pooling data. Since March 2025 I have built AI agents in production at <a href="#edge-signal">Edge Signal</a> in Ottawa.</p>
+<p>Much of it is about parts that should not simply trust each other: members of a federation, contracts on a chain, and now a language model, which I check with tools and tests.</p>
+</section>
+
+<section class="sec" id="how"><h2>How I work</h2>
+<ol class="ways">
+<li><div><p><b>The model plans, code does the work.</b> Facts and figures come from tool calls and executed code, not from the model’s guess.</p><p class="more">Note: <a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></p></div></li>
+<li><div><p><b>Ask the live system.</b> For data that changes, my agents call the API instead of searching a copy.</p><p class="more">Note: <a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></p></div></li>
+<li><div><p><b>Small contexts beat one large one.</b> Each agent gets only what its step needs.</p><p class="more">Note: <a href="notes/smart-context.html">Smart context beats large context</a></p></div></li>
+<li><div><p><b>Build the feedback first.</b> An agent loop can only correct what it can see, so I start with stored cases to replay, run artifacts to read, and cost and latency per run.</p><p class="more">Note: <a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></p></div></li>
+<li><div><p><b>Tests travel with the change.</b> Most of my commits carry a test, and I keep them to a few files.</p></div></li>
+<li><div><p><b>Private data stays out of logs and traces.</b> I prove it by reading what was stored, not by trusting the setting.</p></div></li>
+</ol>
+</section>
+
+<section class="sec" id="experience"><h2>Experience</h2>
+<ol class="entries">
+<li id="edge-signal"><p class="when">Mar 2025 to now</p><div><h3>Senior Software Developer</h3><p class="org">Edge Signal, Ottawa</p>
+<p class="what">I started the company’s AI agent service and am still its main contributor. I work across the agent service, the backend and the web app.</p>
+<div class="built"><p class="built-title">What I built there</p>
+<ul>
+<li><b>Agents.</b> Multi-agent systems with a supervisor and specialist agents, tool calling, human-in-the-loop steps, durable conversation memory, prompt caching and structured output. Built with LangGraph, LangChain and AWS Bedrock AgentCore.</li>
+<li><b>Vision with language models.</b> A pipeline that combines object detection and segmentation models with language models to analyse images and video.</li>
+<li><b>Evaluation.</b> Tooling that replays stored cases against a prompt or model change before release, keeps each run’s artifacts for debugging, and tracks tokens, cost and latency.</li>
+<li><b>Reliability.</b> Provider fallbacks, timeouts, retries and circuit breakers around model calls. Queue-driven pipelines with dead-letter queues and idempotent handlers.</li>
+<li><b>Product.</b> The web app around the agents: streaming chat, a prompt-management interface, dashboards, image annotation, role-based access and translations.</li>
+<li><b>Privacy and security.</b> Logging and tracing that keep prompts and private data out by design, defences against prompt injection, and security scanning in CI.</li>
+</ul></div>
+<ul class="tags" aria-label="Technologies"><li>Python</li><li>TypeScript</li><li>Node.js</li><li>LangGraph</li><li>LangChain</li><li>AWS Bedrock</li><li>Bedrock AgentCore</li><li>MCP</li><li>Lambda</li><li>SQS</li><li>CDK</li><li>MongoDB</li><li>Redis</li><li>React</li><li>OpenTelemetry</li><li>pytest</li><li>Jest</li><li>Cypress</li></ul></div></li>
+<li id="trize"><p class="when">Jan 2023 to Jan 2025</p><div><h3>Research Assistant and ML Developer</h3><p class="org">T-RIZE Lab, École de technologie supérieure, Montreal</p>
+<p class="what">Federated learning research for my master’s thesis: aggregation of model updates inside secure hardware, with a shared ledger recording each update.</p>
+<ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>C++</li><li>Microsoft CCF</li><li>federated learning</li></ul></div></li>
+<li id="bcdapps"><p class="when">Jan 2021 to Dec 2022</p><div><h3>Senior Full Stack Developer</h3><p class="org">BCDapps, Islamabad</p>
+<p class="what">E-commerce and smart contracts.</p>
+<ul class="tags" aria-label="Technologies"><li>Next.js</li><li>NestJS</li><li>AWS</li><li>Solidity</li></ul></div></li>
+<li id="hire"><p class="when">Nov 2020 to Dec 2021</p><div><h3>Full Stack Developer</h3><p class="org">01 Hire, Islamabad</p>
+<p class="what">Recruitment software.</p>
+<ul class="tags" aria-label="Technologies"><li>Vue.js</li><li>NestJS</li><li>PostgreSQL</li><li>TensorFlow</li></ul></div></li>
+<li id="bic"><p class="when">Sep 2018 to Oct 2020</p><div><h3>Junior Software Developer</h3><p class="org">Business Incubation Centre, Quaid-e-Azam University, Islamabad</p>
+<p class="what">Financial analytics.</p>
+<ul class="tags" aria-label="Technologies"><li>C++</li><li>React</li><li>Firebase</li></ul></div></li>
+</ol>
+</section>
+
+<section class="sec" id="projects"><h2>Open source and side projects</h2>
+<ol class="entries">
+<li id="p-screenshot"><p class="when">2026</p><div><h3><a href="https://github.com/aamar-shahzad/mcp-screenshot-server">mcp-screenshot-server</a></h3>
+<p class="what">An MCP server that lets an AI assistant capture and annotate screenshots. Published on PyPI.</p>
+<ul class="tags" aria-label="Technologies"><li>Python</li><li>MCP</li><li>Pillow</li><li>Docker</li></ul></div></li>
+<li id="p-citriage"><p class="when">2026</p><div><h3><a href="https://github.com/aamar-shahzad/ci-triage-mcp">ci-triage-mcp</a></h3>
+<p class="what">A dependency-free MCP server with five tools that use the gh CLI to find why a GitHub Actions run failed.</p>
+<ul class="tags" aria-label="Technologies"><li>Node.js</li><li>MCP</li><li>GitHub Actions</li></ul></div></li>
+<li id="p-ccf"><p class="when">2024 to 2026</p><div><h3><a href="https://github.com/aamar-shahzad/CCF_FL_Block">CCF_FL_Block</a></h3>
+<p class="what">Federated learning aggregation (FedAvg, Krum, Paillier encryption) running inside Microsoft’s Confidential Consortium Framework. My thesis code, built on Microsoft’s CCF app template and extended in 2026.</p>
+<ul class="tags" aria-label="Technologies"><li>C++</li><li>Python</li><li>Microsoft CCF</li></ul></div></li>
+<li id="p-sysagent"><p class="when">2025</p><div><h3><a href="https://github.com/aamar-shahzad/sysAgent">sysAgent</a></h3>
+<p class="what">A LangGraph agent with human approval steps and operating-system tools, with a command line and a desktop interface.</p>
+<ul class="tags" aria-label="Technologies"><li>Python</li><li>LangGraph</li><li>LangChain</li><li>Ollama</li></ul></div></li>
+<li id="p-autoresearch"><p class="when">2026</p><div><h3><a href="https://github.com/aamar-shahzad/autoresearch-oss">autoresearch-oss</a></h3>
+<p class="what">An experiment: a fine-tuning workbench that picks a model for the available hardware, searches training recipes and blocks deployment until evaluation passes.</p>
+<ul class="tags" aria-label="Technologies"><li>Python</li><li>PEFT</li><li>Docker</li></ul></div></li>
+<li id="p-expense"><p class="when">2026</p><div><h3><a href="https://github.com/aamar-shahzad/expensTrack">expensTrack</a></h3>
+<p class="what">An offline-first expense tracker that reads receipts with the camera and syncs between devices peer to peer.</p>
+<ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Dexie</li><li>Yjs</li><li>PeerJS</li></ul></div></li>
+<li id="p-quran"><p class="when">2026</p><div><h3><a href="https://github.com/aamar-shahzad/quran-mobile">quran-mobile</a></h3>
+<p class="what">An offline Quran reader for the web, with pages that turn like a book, live at <a href="https://aamar-shahzad.github.io/quran-mobile/">aamar-shahzad.github.io/quran-mobile</a>.</p>
+<ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>service worker</li><li>Playwright</li></ul></div></li>
+<li id="p-blink"><p class="when">2026</p><div><h3><a href="https://github.com/aamar-shahzad/blinkEye">blinkEye</a></h3>
+<p class="what">A macOS menu-bar app that uses the camera to track blinking and remind you to rest your eyes.</p>
+<ul class="tags" aria-label="Technologies"><li>Swift</li><li>Vision</li></ul></div></li>
+</ol>
+</section>
+
+<section class="sec" id="stack"><h2>Stack, and where I used it</h2>
+<div class="groups">
+<div class="group"><h3>Agents and LLM tooling</h3><dl>
+<div><dt>LangGraph, LangChain</dt><dd><a href="#edge-signal">Edge Signal</a>, <a href="#p-sysagent">sysAgent</a></dd></div>
+<div><dt>AWS Bedrock, Bedrock AgentCore</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>MCP servers</dt><dd><a href="#edge-signal">Edge Signal</a>, <a href="#p-screenshot">mcp-screenshot-server</a>, <a href="#p-citriage">ci-triage-mcp</a></dd></div>
+<div><dt>Human-in-the-loop, checkpoint memory</dt><dd><a href="#edge-signal">Edge Signal</a>, <a href="#p-sysagent">sysAgent</a></dd></div>
+<div><dt>Prompt caching, structured output</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+</dl></div>
+<div class="group"><h3>Models</h3><dl>
+<div><dt>Claude, Gemini, OpenAI models, open detection and segmentation models</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>Local models with Ollama</dt><dd><a href="#p-sysagent">sysAgent</a></dd></div>
+<div><dt>PyTorch</dt><dd><a href="#trize">T-RIZE Lab</a></dd></div>
+<div><dt>PEFT fine-tuning</dt><dd><a href="#p-autoresearch">autoresearch-oss</a></dd></div>
+</dl></div>
+<div class="group"><h3>Evaluation and observability</h3><dl>
+<div><dt>Replay and evaluation tooling, cost and latency tracking, OpenTelemetry, CloudWatch</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+</dl></div>
+<div class="group"><h3>Backend</h3><dl>
+<div><dt>Python, Node.js, TypeScript</dt><dd><a href="#edge-signal">Edge Signal</a> and <a href="#projects">most projects</a></dd></div>
+<div><dt>NestJS</dt><dd><a href="#bcdapps">BCDapps</a>, <a href="#hire">01 Hire</a></dd></div>
+<div><dt>AWS Lambda, API Gateway, SQS, SNS</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>C++</dt><dd><a href="#trize">T-RIZE Lab</a>, <a href="#p-ccf">CCF_FL_Block</a>, <a href="#bic">Business Incubation Centre</a></dd></div>
+</dl></div>
+<div class="group"><h3>Frontend</h3><dl>
+<div><dt>React</dt><dd><a href="#edge-signal">Edge Signal</a>, <a href="#p-expense">expensTrack</a>, <a href="#bic">Business Incubation Centre</a></dd></div>
+<div><dt>Next.js</dt><dd><a href="#bcdapps">BCDapps</a></dd></div>
+<div><dt>Vue.js</dt><dd><a href="#hire">01 Hire</a></dd></div>
+<div><dt>MUI, TanStack Query, Vite</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>Offline-first PWAs</dt><dd><a href="#p-expense">expensTrack</a>, <a href="#p-quran">quran-mobile</a></dd></div>
+<div><dt>Swift</dt><dd><a href="#p-blink">blinkEye</a></dd></div>
+</dl></div>
+<div class="group"><h3>Data</h3><dl>
+<div><dt>MongoDB, Redis, S3</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>PostgreSQL</dt><dd><a href="#hire">01 Hire</a></dd></div>
+<div><dt>Firebase</dt><dd><a href="#bic">Business Incubation Centre</a></dd></div>
+</dl></div>
+<div class="group"><h3>Cloud and delivery</h3><dl>
+<div><dt>AWS CDK</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>Docker, GitHub Actions</dt><dd><a href="#edge-signal">Edge Signal</a> and <a href="#projects">projects</a></dd></div>
+</dl></div>
+<div class="group"><h3>Testing</h3><dl>
+<div><dt>Jest, pytest, React Testing Library, Cypress</dt><dd><a href="#edge-signal">Edge Signal</a></dd></div>
+<div><dt>Playwright</dt><dd><a href="#p-quran">quran-mobile</a></dd></div>
+</dl></div>
+<div class="group"><h3>Distributed trust</h3><dl>
+<div><dt>Solidity smart contracts</dt><dd><a href="#bcdapps">BCDapps</a></dd></div>
+<div><dt>Microsoft CCF, federated learning</dt><dd><a href="#trize">T-RIZE Lab</a>, <a href="#p-ccf">CCF_FL_Block</a></dd></div>
+<div><dt>Paillier encryption</dt><dd><a href="#p-ccf">CCF_FL_Block</a></dd></div>
+</dl></div>
+</div>
+</section>
+
+<section class="sec" id="writing"><h2>Writing</h2>
+<ol class="entries">
+<li><p class="when">2026</p><div><h3><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></h3><p class="what">The model plans, and code in a sandbox does the work</p></div></li>
+<li><p class="when">2026</p><div><h3><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></h3><p class="what">Why agents should call APIs, not search embeddings, for live data</p></div></li>
+<li><p class="when">2025</p><div><h3><a href="notes/smart-context.html">Smart context beats large context</a></h3><p class="what">Managing context matters more than a bigger window</p></div></li>
+<li><p class="when">2026</p><div><h3><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></h3><p class="what">An agent loop corrects itself the way training does, without changing weights</p></div></li>
+</ol>
 <figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/notes.jpg" aria-label="Video: four notes on AI agents"><source src="media/notes.mp4" type="video/mp4"></video><figcaption>All four notes in 32 seconds</figcaption></figure>
-<details class="transcript"><summary>Text of this video</summary><p>Four notes on AI agents. The model plans, code does the work. Ask the live system, not a copy. Small contexts beat one large one. An agent is a loop that corrects itself: plan, act, reflect. Read the notes at aamar-shahzad.github.io.</p></details></div></div></div></div></section>
-<section class="block" id="research"><div class="container"><div class="work"><div class="side"><h2>Research</h2><div><p>My master’s thesis at École de technologie supérieure: how groups can train one shared model without pooling their data. Members train on their own data, secure hardware combines only the updates, and a shared ledger records each one.</p></div></div></div></div></section>
-<section class="block" id="education"><div class="container"><div class="work"><div class="side"><h2>Education</h2><ol class="jobs"><li><span>2023 to 2025</span><div><h3>M.Sc. in Information Technology Engineering</h3><p>École de technologie supérieure, Montreal</p></div></li><li><span>2017 to 2021</span><div><h3>B.Sc. in Information Technology</h3><p>Quaid-e-Azam University, Islamabad</p></div></li></ol></div></div></div></section>
-<section class="block" id="intro"><div class="container"><div class="work"><div class="side"><h2>Video introduction</h2><div><figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/intro.jpg" aria-label="Video: introduction to Aamar Shahzad"><source src="media/intro.mp4" type="video/mp4"></video><figcaption>A 22-second introduction</figcaption></figure>
-<details class="transcript"><summary>Text of this video</summary><p>Aamar Shahzad, AI engineer and full stack developer. The model plans. Code does the work. I build the whole product, from interface to cloud: Interface, API, Agent, Cloud. See my work at aamar-shahzad.github.io.</p></details></div></div></div></div></section>
+<details class="transcript"><summary>Text of this video</summary><p>Four notes on AI agents. The model plans, code does the work. Ask the live system, not a copy. Small contexts beat one large one. An agent is a loop that corrects itself: plan, act, reflect. Read the notes at aamar-shahzad.github.io.</p></details>
+</section>
+
+<section class="sec" id="research"><h2>Research and education</h2>
+<p>My master’s thesis at École de technologie supérieure was on federated learning: members train on their own data, secure hardware combines only the updates, and a shared ledger records each one. The code is in <a href="#p-ccf">CCF_FL_Block</a>.</p>
+<ol class="entries">
+<li><p class="when">2023 to 2025</p><div><h3>M.Sc. in Information Technology Engineering</h3><p class="org">École de technologie supérieure, Montreal</p></div></li>
+<li><p class="when">2017 to 2021</p><div><h3>B.Sc. in Information Technology</h3><p class="org">Quaid-e-Azam University, Islamabad</p></div></li>
+</ol>
+</section>
+
+<section class="sec" id="intro"><h2>Video introduction</h2>
+<figure class="clip"><video controls preload="none" playsinline width="1280" height="720" poster="media/intro.jpg" aria-label="Video: introduction to Aamar Shahzad"><source src="media/intro.mp4" type="video/mp4"></video><figcaption>A 22-second introduction</figcaption></figure>
+<details class="transcript"><summary>Text of this video</summary><p>Aamar Shahzad, AI engineer and full stack developer. The model plans. Code does the work. I build the whole product, from interface to cloud: Interface, API, Agent, Cloud. See my work at aamar-shahzad.github.io.</p></details>
+</section>
+
+<section class="sec" id="contact"><h2>Contact</h2>
+<p class="say">Hiring for agent or full stack work? Write to <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>, or find me on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> and <a href="https://github.com/aamar-shahzad">GitHub</a>.</p>
+</section>
+<div id="end"></div>
 </main>
-<footer class="close"><section id="contact"><div class="container"><h2>Contact</h2><p class="say">Hiring for agent or full stack work? Write to <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>, or find me on <a href="https://linkedin.com/in/aamarshahzad">LinkedIn</a> and <a href="https://github.com/aamar-shahzad">GitHub</a>.</p></div></section></footer>
+</div>
+<script>
+/* Marks the current section in the rail. Without it the links still work. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var cur = 0, line = window.innerHeight * 0.3;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) cur = i; });
+    if (document.getElementById('end').getBoundingClientRect().bottom <= window.innerHeight + 2) cur = secs.length - 1;
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  var band = new IntersectionObserver(mark, { rootMargin: '-30% 0px -70% 0px' });
+  secs.forEach(function (s) { band.observe(s); });
+  new IntersectionObserver(mark).observe(document.getElementById('end'));
+  mark();
+})();
+</script>
 </body>
 </html>

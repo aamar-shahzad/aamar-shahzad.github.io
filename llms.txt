@@ -19,28 +19,51 @@
 - Privacy and security: Keeping private data out of logs, and limiting what an agent can reach.
 - Product engineering: Full stack delivery: interface, API, data and cloud.
 
+## How Aamar works
+
+1. The model plans, code does the work: facts and figures come from tool calls and executed code, not from the model's guess.
+2. Ask the live system: for data that changes, his agents call the API instead of searching a copy.
+3. Small contexts beat one large one: each agent gets only what its step needs.
+4. Build the feedback first: an agent loop can only correct what it can see, so he starts with stored cases to replay, run artifacts to read, and cost and latency per run.
+5. Tests travel with the change: most of his commits carry a test, and he keeps them to a few files.
+6. Private data stays out of logs and traces, and he proves it by reading what was stored, not by trusting the setting.
+
 ## Skills
 
-- Agents: LLM agents, multi-agent systems, LangGraph, LangChain, prompt design
-- Platform: AWS Bedrock, Bedrock AgentCore, Lambda, SQS
-- Evaluation: test sets from real cases, run replay, cost and latency tracking
-- Machine learning: PyTorch, computer vision, federated learning
-- Languages: Python, TypeScript, C++, Solidity
-- Web: React, Next.js, Node.js, NestJS
-- Cloud: AWS Lambda, SQS and CDK (serverless), Docker, Kubernetes, Terraform
-- Data: PostgreSQL, MongoDB
+Each line names where the technology was used.
+
+- Agents and LLM tooling: LangGraph and LangChain (Edge Signal, sysAgent); AWS Bedrock and Bedrock AgentCore (Edge Signal); MCP servers (Edge Signal, mcp-screenshot-server, ci-triage-mcp); Human-in-the-loop and checkpoint memory (Edge Signal, sysAgent); Prompt caching and structured output (Edge Signal)
+- Models: Claude, Gemini, OpenAI models, open detection and segmentation models (Edge Signal); Local models with Ollama (sysAgent); PyTorch (T-RIZE Lab); PEFT fine-tuning (autoresearch-oss)
+- Evaluation and observability: Replay and evaluation tooling, cost and latency tracking, OpenTelemetry, CloudWatch (Edge Signal)
+- Backend: Python, Node.js and TypeScript (Edge Signal and most projects); NestJS (BCDapps, 01 Hire); AWS Lambda, API Gateway, SQS and SNS (Edge Signal); C++ (T-RIZE Lab, CCF_FL_Block, Business Incubation Centre)
+- Frontend: React (Edge Signal, expensTrack, Business Incubation Centre); Next.js (BCDapps); Vue.js (01 Hire); MUI, TanStack Query and Vite (Edge Signal); Offline-first PWAs (expensTrack, quran-mobile); Swift (blinkEye)
+- Data: MongoDB, Redis and S3 (Edge Signal); PostgreSQL (01 Hire); Firebase (Business Incubation Centre)
+- Cloud and delivery: AWS CDK (Edge Signal); Docker and GitHub Actions (Edge Signal and projects)
+- Testing: Jest, pytest, React Testing Library and Cypress (Edge Signal); Playwright (quran-mobile)
+- Distributed trust: Solidity smart contracts (BCDapps); Microsoft CCF and federated learning (T-RIZE Lab, CCF_FL_Block); Paillier encryption (CCF_FL_Block)
 
 ## Experience
 
-- Senior Software Developer, Edge Signal. Mar 2025 to now. Ottawa. Started the company's AI agent service and works across the stack. AI agents, image and video analysis, and evaluation, across interface, API and cloud. Python, TypeScript, React, Node.js, AWS.
-- Research Assistant and ML Developer, T-RIZE Lab, ÉTS. Jan 2023 to Jan 2025. Montreal. Federated learning research, with Python and PyTorch.
-- Senior Full Stack Developer, BCDapps. Jan 2021 to Dec 2022. Islamabad. E-commerce and smart contracts, with Next.js, NestJS, AWS and Solidity.
-- Full Stack Developer, 01 Hire. Nov 2020 to Dec 2021. Islamabad. Recruitment software, with Vue.js, NestJS, PostgreSQL and TensorFlow.
-- Junior Software Developer, Business Incubation Centre, Quaid-e-Azam University. Sep 2018 to Oct 2020. Islamabad. Financial analytics, with C++, React and Firebase.
+- Senior Software Developer, Edge Signal. Mar 2025 to now. Ottawa. He started the company's AI agent service and is still its main contributor; he works across the agent service, the backend and the web app. What he built there: multi-agent systems with a supervisor and specialist agents, tool calling, human-in-the-loop steps, durable conversation memory, prompt caching and structured output, built with LangGraph, LangChain and AWS Bedrock AgentCore; a pipeline that combines object detection and segmentation models with language models to analyse images and video; evaluation tooling that replays stored cases against a prompt or model change before release, keeps run artifacts and tracks tokens, cost and latency; provider fallbacks, timeouts, retries and circuit breakers around model calls, and queue-driven pipelines with dead-letter queues and idempotent handlers; the web app around the agents (streaming chat, a prompt-management interface, dashboards, image annotation, role-based access, translations); logging and tracing that keep prompts and private data out by design, defences against prompt injection, and security scanning in CI. Technologies: Python, TypeScript, Node.js, LangGraph, LangChain, AWS Bedrock, Bedrock AgentCore, MCP, Lambda, SQS, CDK, MongoDB, Redis, React, OpenTelemetry, pytest, Jest, Cypress.
+- Research Assistant and ML Developer, T-RIZE Lab, École de technologie supérieure. Jan 2023 to Jan 2025. Montreal. Federated learning research for his master's thesis: aggregation of model updates inside secure hardware, with a shared ledger recording each update. Technologies: Python, PyTorch, C++, Microsoft CCF, federated learning.
+- Senior Full Stack Developer, BCDapps. Jan 2021 to Dec 2022. Islamabad. E-commerce and smart contracts. Technologies: Next.js, NestJS, AWS, Solidity.
+- Full Stack Developer, 01 Hire. Nov 2020 to Dec 2021. Islamabad. Recruitment software. Technologies: Vue.js, NestJS, PostgreSQL, TensorFlow.
+- Junior Software Developer, Business Incubation Centre, Quaid-e-Azam University. Sep 2018 to Oct 2020. Islamabad. Financial analytics. Technologies: C++, React, Firebase.
+
+## Projects
+
+- [mcp-screenshot-server](https://github.com/aamar-shahzad/mcp-screenshot-server) (2026): An MCP server that lets an AI assistant capture and annotate screenshots. Published on PyPI. Python, MCP, Pillow, Docker.
+- [ci-triage-mcp](https://github.com/aamar-shahzad/ci-triage-mcp) (2026): A dependency-free MCP server with five tools that use the gh CLI to find why a GitHub Actions run failed. Node.js, MCP, GitHub Actions.
+- [CCF_FL_Block](https://github.com/aamar-shahzad/CCF_FL_Block) (2024 to 2026): Federated learning aggregation (FedAvg, Krum, Paillier encryption) running inside Microsoft's Confidential Consortium Framework. His thesis code, built on Microsoft's CCF app template and extended in 2026. C++, Python, Microsoft CCF.
+- [sysAgent](https://github.com/aamar-shahzad/sysAgent) (2025): A LangGraph agent with human approval steps and operating-system tools, with a command line and a desktop interface. Python, LangGraph, LangChain, Ollama.
+- [autoresearch-oss](https://github.com/aamar-shahzad/autoresearch-oss) (2026): An experiment: a fine-tuning workbench that picks a model for the available hardware, searches training recipes and blocks deployment until evaluation passes. Python, PEFT, Docker.
+- [expensTrack](https://github.com/aamar-shahzad/expensTrack) (2026): An offline-first expense tracker that reads receipts with the camera and syncs between devices peer to peer. React, TypeScript, Dexie, Yjs, PeerJS.
+- [quran-mobile](https://github.com/aamar-shahzad/quran-mobile) (2026): An offline Quran reader for the web, with pages that turn like a book, live at https://aamar-shahzad.github.io/quran-mobile/ . JavaScript, service worker, Playwright.
+- [blinkEye](https://github.com/aamar-shahzad/blinkEye) (2026): A macOS menu-bar app that uses the camera to track blinking and remind you to rest your eyes. Swift, Vision.
 
 ## Education
 
-- M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal, 2023 to 2025. Thesis on federated learning: training one shared model without pooling data.
+- M.Sc. in Information Technology Engineering, École de technologie supérieure, Montreal, 2023 to 2025. Thesis on federated learning: members train on their own data, secure hardware combines only the updates, and a shared ledger records each one.
 - B.Sc. in Information Technology, Quaid-e-Azam University, Islamabad, 2017 to 2021
 
 ## Notes
