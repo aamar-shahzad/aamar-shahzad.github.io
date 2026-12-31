@@ -493,7 +493,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-bottom:.8rem;color
         <p><span class="m">The model says where</span>, in words or percentages: “top-left”, “50%,76%”. <span class="c">Code works out the pixels</span>: it converts the position, lines up the chosen corner of the annotation, applies an offset and keeps the result inside the image. There are 17 named positions. Each orange line is what was asked; the blue line under it is what the server answered.</p>
         <h3 class="gap">What it gives up</h3>
         <p>Named positions are coarse. For exact placement there is a second tool, <code>precise_annotate</code>, that takes pixel coordinates.</p>
-        <p class="links"><a href="https://github.com/aamar-shahzad/mcp-screenshot-server">Repository</a></p>
+        <p class="links"><a href="https://github.com/aamar-shahzad/mcp-screenshot-server">Repository</a> <a href="https://pypi.org/project/mcp-screenshot-server/">Package on PyPI</a></p>
       </div>
       <div>
         <ol class="calls" aria-label="The six calls that made the picture, each with the message the server returned">
@@ -510,7 +510,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-bottom:.8rem;color
     else:
         x = int(px * image_width)
         y = int(py * image_height)</code></pre>
-        <p class="src-cap"><a href="https://github.com/aamar-shahzad/mcp-screenshot-server/blob/main/src/mcp_screenshot_server/server.py#L539-L557">src/mcp_screenshot_server/server.py, from line 539</a>. The anchor, offset and clamp follow to line 557.</p>
+        <p class="src-cap"><a href="https://github.com/aamar-shahzad/mcp-screenshot-server/blob/v0.1.1/src/mcp_screenshot_server/server.py#L545-L563">src/mcp_screenshot_server/server.py, from line 545</a>. The anchor, offset and clamp follow to line 563.</p>
       </div>
     </div>
   </div>

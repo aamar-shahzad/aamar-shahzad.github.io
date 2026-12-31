@@ -52,7 +52,7 @@ Each line names where the technology was used.
 
 ## Projects
 
-- [mcp-screenshot-server](https://github.com/aamar-shahzad/mcp-screenshot-server) (2026): An MCP server that lets an AI assistant capture and annotate screenshots. Python, MCP, Pillow, Docker.
+- [mcp-screenshot-server](https://github.com/aamar-shahzad/mcp-screenshot-server) (2026): An MCP server that lets an AI assistant capture and annotate screenshots. Published on [PyPI](https://pypi.org/project/mcp-screenshot-server/). Python, MCP, Pillow, Docker.
 - [ci-triage-mcp](https://github.com/aamar-shahzad/ci-triage-mcp) (2026): A dependency-free MCP server with five tools that use the gh CLI to find why a GitHub Actions run failed. Node.js, MCP, GitHub Actions.
 - [CCF_FL_Block](https://github.com/aamar-shahzad/CCF_FL_Block) (2024 to 2026): Federated learning aggregation (FedAvg, Krum, Paillier encryption) running inside Microsoft's Confidential Consortium Framework. Master's thesis code, built on Microsoft's CCF app template and extended in 2026. C++, Python, Microsoft CCF.
 - [sysAgent](https://github.com/aamar-shahzad/sysAgent) (2025): A LangGraph agent with human approval steps and operating-system tools, with a command line and a desktop interface. Python, LangGraph, LangChain, Ollama.
