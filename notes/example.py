@@ -66,3 +66,17 @@ print("   input over 10 calls, result kept:", resend(tokens(page)), " pointer ke
 # 4. Runtime loss: chance that every step works, if each try works 95% of the time
 for steps in (1, 5, 10, 15, 20):
     print(f"4. {steps:2d} steps: one try {0.95**steps:.1%}, one retry {(1 - 0.05**2)**steps:.1%}")
+
+# 5. A tool's reply: everything, a cut list, or a cut list with few fields
+random.seed(7)
+late = [
+    {"id": 200000 + n, "store": 12, "status": "late", "created": f"2026-03-{random.randint(1, 28):02d}",
+     "due": f"2026-04-{random.randint(1, 28):02d}", "carrier": random.choice(["North Post", "City Bikes", "Road Freight"]),
+     "customer_id": random.randint(10000, 99999), "items": random.randint(1, 9), "amount": round(random.uniform(5, 300), 2),
+     "currency": "EUR", "updated_by": "system", "notes": ""}
+    for n in range(312)
+]
+late.sort(key=lambda r: r["due"])
+cut = {"count": len(late), "rows": late[:20]}
+few = {"count": len(late), "rows": [{k: r[k] for k in ("id", "due", "carrier")} for r in late[:20]]}
+print("5. all rows:", tokens(json.dumps(late)), " first 20:", tokens(json.dumps(cut)), " 3 fields:", tokens(json.dumps(few)))

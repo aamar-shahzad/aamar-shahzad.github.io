@@ -8,7 +8,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 - `tools/build.py`: builds `index.html`, `notes/index.html`, `llms.txt`, `sitemap.xml`, `feed.xml` and the résumé from `profile.json`. `tools/page.css` holds the page styles.
 - `.claude/skills/edit-site/`: the steps and checks for changing the site, for Claude Code.
 - `index.html`: the profile page. Built, so do not edit it by hand.
-- `notes/*.html` and `notes/note.css`: notes linked from the Problems section. `notes/example.py` produces the measured numbers in them, on made-up data.
+- `notes/*.html` and `notes/note.css`: notes linked from the Problems section. `notes/example.py` and `notes/tests.py` produce the measured numbers in them, on made-up data. Change the code first, then the number.
 - `media/`: the picture shown when a link to the site is shared.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.

@@ -25,8 +25,8 @@
 <main id="main">
 <article>
 <h1>Let the agent ask before it guesses</h1>
-<p class="meta">9 min read</p>
-<details class="toc"><summary>On this page</summary><ul><li><a href="#what-the-user-sees">What the user sees</a></li><li><a href="#one-vague-sentence-27-reports">One vague sentence, 27 reports</a></li><li><a href="#what-happens-without-it">What happens without it</a></li><li><a href="#what-a-study-measured">What a study measured</a></li><li><a href="#how-the-pause-works">How the pause works</a></li><li><a href="#what-travels-to-the-app">What travels to the app</a></li><li><a href="#the-four-parts-of-the-middleware">The four parts of the middleware</a></li><li><a href="#use-it-in-your-own-agent">Use it in your own agent</a></li><li><a href="#asking-is-not-the-same-as-approving">Asking is not the same as approving</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-not-to-ask">When not to ask</a></li></ul></details>
+<p class="meta">10 min read</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#what-the-user-sees">What the user sees</a></li><li><a href="#one-vague-sentence-27-reports">One vague sentence, 27 reports</a></li><li><a href="#what-happens-without-it">What happens without it</a></li><li><a href="#what-a-study-measured">What a study measured</a></li><li><a href="#how-the-pause-works">How the pause works</a></li><li><a href="#what-travels-to-the-app">What travels to the app</a></li><li><a href="#the-four-parts-of-the-middleware">The four parts of the middleware</a></li><li><a href="#use-it-in-your-own-agent">Use it in your own agent</a></li><li><a href="#the-bug-i-would-check-first">The bug I would check first</a></li><li><a href="#asking-is-not-the-same-as-approving">Asking is not the same as approving</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-not-to-ask">When not to ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>A vague request can mean many things. A model that cannot ask will guess, often without saying so.</li><li>A small form with two or three choices settles it in seconds.</li><li>The agent saves its state and stops while it waits, so the user can answer tomorrow.</li></ul></div>
 
@@ -133,6 +133,21 @@ answer = &#x27;{&quot;range&quot;: {&quot;selected&quot;: [&quot;7d&quot;]}}&#x2
 result = agent.invoke(Command(resume=answer), thread)</code></pre>
 <p>Without LangChain the idea is the same, and it takes five steps:</p>
 <ol><li><strong>Give the model a tool</strong> with the questions and options as its input.</li><li><strong>Check the input.</strong> If it is wrong, return the reason to the model.</li><li><strong>Save the conversation</strong> with the open tool call, under a thread id, and end the request.</li><li><strong>Draw the form</strong> from the data.</li><li><strong>Continue later.</strong> Load the conversation, add the answer as the result of that tool call, and call the model again.</li></ol>
+<h2 id="the-bug-i-would-check-first">The bug I would check first</h2>
+<p>After the pause, LangGraph runs the whole step again from its first line. I tested this with a step that sends an email and then asks, and counted the emails:</p>
+<div class="tw"><table><thead><tr><th>Where the email is sent</th><th>One question</th><th>Three questions, one after another</th></tr></thead><tbody><tr><td>Before the question, in the same step</td><td>2 emails</td><td>4 emails</td></tr><tr><td>In the next step</td><td>1 email</td><td>1 email</td></tr></tbody></table></div>
+<pre><code># wrong: the email is in the same step as the question
+def ask(state):
+    send_email()                       # runs again after every answer
+    return {&quot;answer&quot;: interrupt(form)}
+
+# right: the email has a step of its own
+def ask(state):
+    return {&quot;answer&quot;: interrupt(form)}
+
+def send(state):                       # runs once
+    send_email()</code></pre>
+<p>I ran it with LangGraph 1.3.6. Nothing reports an error, so you would hear about it from the person with four emails. This is one more reason to put all questions into one form.</p>
 <h2 id="asking-is-not-the-same-as-approving">Asking is not the same as approving</h2>
 <p>Many frameworks already have a step where a person approves a tool call. That is a different job, and an agent can use both:</p>
 <div class="tw"><table><thead><tr><th></th><th>Approval</th><th>Question</th></tr></thead><tbody><tr><td>Who starts it</td><td>A rule in the code</td><td>The model</td></tr><tr><td>When</td><td>Before a risky action</td><td>When something is unclear</td></tr><tr><td>The person</td><td>Allows, changes or refuses</td><td>Chooses or explains</td></tr><tr><td>If it is missing</td><td>Damage</td><td>A wrong guess</td></tr></tbody></table></div>

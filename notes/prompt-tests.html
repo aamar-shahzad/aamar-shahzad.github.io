@@ -25,10 +25,10 @@
 <main id="main">
 <article>
 <h1>Test a prompt change like a code change</h1>
-<p class="meta">4 min read</p>
-<details class="toc"><summary>On this page</summary><ul><li><a href="#the-average-can-hide-the-damage">The average can hide the damage</a></li><li><a href="#the-path-of-one-change">The path of one change</a></li><li><a href="#what-one-case-looks-like">What one case looks like</a></li><li><a href="#who-checks-the-answer">Who checks the answer</a></li><li><a href="#change-only-the-prompt">Change only the prompt</a></li><li><a href="#where-the-cases-come-from">Where the cases come from</a></li><li><a href="#record-every-run">Record every run</a></li><li><a href="#keep-test-runs-away-from-production">Keep test runs away from production</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
+<p class="meta">5 min read</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#the-average-can-hide-the-damage">The average can hide the damage</a></li><li><a href="#the-path-of-one-change">The path of one change</a></li><li><a href="#what-one-case-looks-like">What one case looks like</a></li><li><a href="#i-tested-a-prompt-against-itself">I tested a prompt against itself</a></li><li><a href="#who-checks-the-answer">Who checks the answer</a></li><li><a href="#change-only-the-prompt">Change only the prompt</a></li><li><a href="#where-the-cases-come-from">Where the cases come from</a></li><li><a href="#record-every-run">Record every run</a></li><li><a href="#keep-test-runs-away-from-production">Keep test runs away from production</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
-<div class="short"><p>In short</p><ul><li>Run each prompt change on the same test cases as the version in production.</li><li>Look at which cases were fixed and which broke, not only at the score.</li><li>Turn each real failure into a new test case.</li></ul></div>
+<div class="short"><p>In short</p><ul><li>Run each prompt change on the same test cases as the version in production.</li><li>Look at which cases broke, not only at the score. Then repeat those cases, because a single try often shows a break that is not there.</li><li>Turn each real failure into a new test case.</li></ul></div>
 
 <p>A prompt change that fixes one answer can break another. Trying it on three examples will not show that. I treat a prompt like code: a change runs on a dataset of test cases before it ships.</p>
 <h2 id="the-average-can-hide-the-damage">The average can hide the damage</h2>
@@ -50,6 +50,12 @@
    {&quot;by&quot;: &quot;model&quot;, &quot;rule&quot;: &quot;says clearly that these are late&quot;}],
  &quot;why&quot;: &quot;The agent once counted orders due today as late.&quot;}</code></pre>
 <p>Always write the last line. In six months nobody remembers why the case exists, and someone will want to delete it.</p>
+<h2 id="i-tested-a-prompt-against-itself">I tested a prompt against itself</h2>
+<p>How much does a result move when nothing has changed? I simulated 20 cases: 15 pass 98% of the time and 5 pass 70%. Then I compared the prompt with an exact copy of itself, 20,000 times:</p>
+<div class="tw"><table><thead><tr><th>Tries for each case</th><th>Score moved by 2 or more</th><th>At least one case &quot;broke&quot;</th></tr></thead><tbody><tr><td>1</td><td>36%</td><td>77%</td></tr><tr><td>3</td><td>24%</td><td>61%</td></tr><tr><td>5</td><td>19%</td><td>53%</td></tr><tr><td>9</td><td>10%</td><td>37%</td></tr></tbody></table></div>
+<p>So with one try, the list of broken cases is wrong most of the time. More tries for every case help slowly and cost a lot. It works better to repeat only the cases that seem to have broken, 10 times with each prompt, and to believe a break only if the new prompt passes at least 4 fewer:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>False alarm</th><th>Runs in total</th></tr></thead><tbody><tr><td>One try</td><td>77%</td><td>40</td></tr><tr><td>Nine tries for every case</td><td>37%</td><td>360</td></tr><tr><td>One try, then repeat the broken ones</td><td>4%</td><td>about 67</td></tr></tbody></table></div>
+<p><strong>The price:</strong> it can miss a real break. When I made one steady case fall from 98% to 20%, this method found it 78% of the time, because a case that passes by luck is never repeated. For cases that must never fail, run all the tries every time. The simulation is in <a href="tests.py">tests.py</a>.</p>
 <h2 id="who-checks-the-answer">Who checks the answer</h2>
 <div class="tw"><table><thead><tr><th>Check</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Numbers, dates, ids</td><td>Code</td><td>There is one right answer</td></tr><tr><td>Valid format</td><td>Code</td><td>Cheap, and the same every time</td></tr><tr><td>Something that must never appear</td><td>Code</td><td>Too important to leave to a model</td></tr><tr><td>Tone, clarity</td><td>An LLM judge</td><td>No rule can describe it fully</td></tr><tr><td>Is it useful?</td><td>A person, on a few cases</td><td>Only a person knows what they needed</td></tr></tbody></table></div>
 <h2 id="change-only-the-prompt">Change only the prompt</h2>
