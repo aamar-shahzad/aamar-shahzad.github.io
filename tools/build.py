@@ -217,7 +217,7 @@ def entry(title, place, dates, lines=()):
 
 def table(part, groups):
     by = {g["name"]: g["items"] for g in p[groups]}
-    return "\n".join(r"\row{%s}{%s}" % (t(name), t(", ".join(x for n in names for x in by[n]))) for name, names in p["cv"][part].items())
+    return "\n".join(r"\row{%s}{%s}" % (t(name), ", ".join(t(x).replace(" ", "~") for n in names for x in by[n])) for name, names in p["cv"][part].items())
 
 
 span = lambda s: s.replace(" to ", " - ").replace("now", "Present")
@@ -239,7 +239,8 @@ tex = r"""\documentclass[10pt,letterpaper]{article}
 \titleformat{\section}{\fontsize{12.5}{14}\selectfont\bfseries\color{b}}{}{0pt}{}[{\vspace{-7pt}\color{b}\rule{\textwidth}{0.6pt}}]
 \titlespacing*{\section}{0pt}{1.15\gap}{0.1\gap}
 \newcommand{\entry}[3]{\par\vspace{0.5\gap}\textbf{#1}, #2\hfill{\color{soft}#3}\par}
-\newcommand{\row}[2]{\par\vspace{0.2\gap}\hangindent=12pt\textbf{#1:} #2\par}
+\newlength{\lab}\setlength{\lab}{29mm}
+\newcommand{\row}[2]{\par\vspace{0.2\gap}\hangindent=\lab\makebox[\lab][l]{\textbf{#1:}}#2\par}
 \newcommand{\lk}[2]{\href{#1}{\color{b}#2}}
 \begin{document}
 {\namefont\fontsize{26}{28}\selectfont NAME}\par\vspace{4pt}
@@ -252,7 +253,7 @@ SUMMARY
 JOBS
 \section{Skills}
 SKILLROWS
-\section{Tools}
+\vspace{0.7\gap}
 TOOLROWS
 \section{Education and certifications}
 SCHOOLS
@@ -263,7 +264,7 @@ fields = {
     "JOBS": "\n".join(entry(j["title"], f'{j["company"]}, {j["city"]}', span(f'{j["from"]} to {j["to"]}'), j["lines"]) for j in p["experience"]),
     "SCHOOLS": "\n".join([entry(x["degree"], f'{x["school"]}, {x["city"]}. {x["grade"]}. {x["cv"]}', span(x["years"])) for x in p["education"]]
                          + [entry(" and ".join(x["name"] for x in same), who, when) for (who, when), same in by_issuer.items()]),
-    "PROBLEMS": "".join(r"\item " + t(x) for x in cv["problems"]), "SUMMARY": t(cv["summary"]), "HEADLINE": t(cv["headline"]),
+    "PROBLEMS": "".join(r"\item \textbf{%s:}%s" % tuple(t(y) for y in x.split(":", 1)) for x in cv["problems"]), "SUMMARY": t(cv["summary"]), "HEADLINE": t(cv["headline"]),
     "NAME": t(p["name"]), "TITLE": t(p["title"]), "CITY": t(p["city"]), "EMAIL": t("@".join(p["email"])), "LINKEDIN": p["linkedin"], "GITHUB": p["github"], "SITE": p["site"]}
 for k, v in fields.items():
     tex = re.sub(rf"\b{k}\b", lambda m: v, tex)

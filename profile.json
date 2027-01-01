@@ -3,7 +3,10 @@
   "title": "Senior Software Developer",
   "city": "Ottawa, Canada",
   "since": 2018,
-  "email": ["s_aamar", "yahoo.com"],
+  "email": [
+    "s_aamar",
+    "yahoo.com"
+  ],
   "linkedin": "linkedin.com/in/aamarshahzad",
   "github": "github.com/aamar-shahzad",
   "site": "aamar-shahzad.github.io",
@@ -99,8 +102,7 @@
         "Event-driven queues",
         "Serverless",
         "Real-time streaming",
-        "Chat interfaces",
-        "Automated testing"
+        "Chat interfaces"
       ],
       "notes": [
         "same-message-twice",
@@ -513,25 +515,25 @@
       "AI agents": [
         "AI agents"
       ],
-      "LLM evaluation": [
+      "Evaluation": [
         "LLM evaluation"
       ],
-      "Agents in production": [
+      "In production": [
         "Agents in production"
       ],
-      "Tools, context and RAG": [
+      "Tools and RAG": [
         "Tools, context and RAG"
       ],
       "AI security": [
         "AI security"
       ],
-      "Full stack and distributed systems": [
+      "Full stack": [
         "Full stack and distributed systems"
       ],
-      "Customer problem solving": [
+      "Customer work": [
         "Customer problem solving"
       ],
-      "Machine learning and vision": [
+      "ML and vision": [
         "Machine learning and vision"
       ]
     },

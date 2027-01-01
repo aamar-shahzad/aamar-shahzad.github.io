@@ -15,7 +15,7 @@
 - Agents in production: Bedrock, AgentCore, Lambda, Provider fallbacks, Timeouts and retries, Circuit breakers, Multi-model routing
 - Tools, context and RAG: MCP servers, Function calling, Structured output, Prompt engineering, Context engineering, Prompt caching, Embeddings, Vector search
 - AI security: Human in the loop, Guardrails, Prompt injection defence, Authentication and authorization, Data privacy
-- Full stack and distributed systems: System design, API design, Microservices, Event-driven queues, Serverless, Real-time streaming, Chat interfaces, Automated testing
+- Full stack and distributed systems: System design, API design, Microservices, Event-driven queues, Serverless, Real-time streaming, Chat interfaces
 - Customer problem solving: Problem discovery, Requirements gathering, Proof of concept, System integration, Production rollout
 - Machine learning and vision: Computer vision, Vision language models, Object detection, Segmentation, Federated learning, Confidential computing
 - AI frameworks: LangGraph, LangChain, Pydantic, PyTorch, Claude Code
