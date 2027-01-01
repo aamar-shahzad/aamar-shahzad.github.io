@@ -82,7 +82,7 @@
 ## Notes
 
 - [Let the agent ask before it guesses](https://aamar-shahzad.github.io/notes/ask-question.html)
-- [Agent design is loss minimization at runtime](https://aamar-shahzad.github.io/notes/runtime-loss.html)
+- [Why agents fail on long tasks](https://aamar-shahzad.github.io/notes/runtime-loss.html)
 - [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
 - [Keep your LangGraph state small](https://aamar-shahzad.github.io/notes/langgraph-state.html)
 - [Smart context beats large context](https://aamar-shahzad.github.io/notes/smart-context.html)

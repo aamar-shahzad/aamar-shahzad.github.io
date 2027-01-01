@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="stylesheet" href="note.css?v=927012b6">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Smart context beats large context", "description": "Every model call sends the whole conversation again. What you keep in it decides the cost.", "url": "https://aamar-shahzad.github.io/notes/smart-context.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -28,8 +28,9 @@
 <p class="meta">5 min read</p>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#you-pay-for-the-same-text-on-every-call">You pay for the same text on every call</a></li><li><a href="#manage-context-the-way-an-operating-system-manages-memory">Manage context the way an operating system manages memory</a></li><li><a href="#when-the-conversation-itself-gets-long">When the conversation itself gets long</a></li><li><a href="#put-the-stable-part-first">Put the stable part first</a></li><li><a href="#give-each-part-a-budget">Give each part a budget</a></li><li><a href="#split-context-across-agents">Split context across agents</a></li><li><a href="#when-one-agent-is-better">When one agent is better</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<div class="short"><p>In short</p><ul><li>An agent sends the whole conversation with each call, so you pay for old text every time.</li><li>Save large results to a file and keep one line about them.</li><li>Put the parts that never change first, so the provider can cache them.</li></ul></div>
 
-<p>Every new model release advertises a larger context window. A bigger window does not mean a better answer, because models can lose track long before they reach the limit. It also costs more than it seems.</p>
+<p>Every new model release advertises a larger context window. A bigger window does not mean a better answer, because models can lose track long before they reach the limit. It also costs more than you may expect, because the same text is sent again with every call.</p>
 <h2 id="you-pay-for-the-same-text-on-every-call">You pay for the same text on every call</h2>
 <p>An agent sends the whole conversation with each model call. So one large tool result is not read once. It is read on every call that follows. I measured it with 500 made-up orders and 10 calls in <a href="example.py">example.py</a>.</p>
 <figure class="dg"><svg viewBox="0 0 340 142" role="img" aria-label="Over 10 calls, keeping the full tool result sends 223,680 tokens. Keeping a pointer sends 33,700." style="max-width:459px"><text class="t" x="8" y="18" >Keep the full tool result</text><rect x="8" y="26" width="324.0" height="16" rx="2" class="gry"/><text class="s" x="8" y="59" >223,680 tokens</text><text class="t" x="8" y="92" >Keep a pointer to a file</text><rect x="8" y="100" width="48.8" height="16" rx="2" class="acc"/><text class="s" x="8" y="133" >33,700 tokens</text></svg><figcaption>Input tokens over 10 calls. The tool result is 19,018 tokens and the pointer is 20. Instructions (2,000) and new text per call (300) are assumed.</figcaption></figure>

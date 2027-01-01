@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="stylesheet" href="note.css?v=927012b6">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What to do when the model fails halfway through an answer", "description": "When to retry a model call, when to switch models, and when to do neither.", "url": "https://aamar-shahzad.github.io/notes/fails-halfway.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -28,6 +28,7 @@
 <p class="meta">4 min read</p>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#decide-before-you-retry">Decide before you retry</a></li><li><a href="#roll-the-conversation-back">Roll the conversation back</a></li><li><a href="#one-bad-turn-start-to-finish">One bad turn, start to finish</a></li><li><a href="#which-error-gets-which-answer">Which error gets which answer</a></li><li><a href="#stop-asking-a-provider-that-is-down">Stop asking a provider that is down</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<div class="short"><p>In short</p><ul><li>A model can fail after the answer has started. Code that only retries failed requests does not see it.</li><li>Retry only while the user has seen no text, and go back to the saved chat first.</li><li>Have a second model ready, and test it before you need it.</li></ul></div>
 
 <p>A chat agent streams its answer. The connection opens, the status says 200, and then the provider sends an error inside the stream. Code that only retries failed requests never sees it. I fixed this problem in a production agent. The hard part was not the retry. It was knowing when a retry makes things worse.</p>
 <h2 id="decide-before-you-retry">Decide before you retry</h2>
@@ -68,7 +69,7 @@ raise AllModelsFailed()</code></pre>
 <ul><li><strong>Why not retry five times?</strong> Each try adds waiting time and load on a provider that is already struggling. One retry covers a short problem. The second model covers a long one.</li><li><strong>What about actions the agent already took?</strong> A restored conversation does not undo a sent email. Tools that change something need their own protection: <a href="same-message-twice.html">the same message will arrive twice</a>.</li><li><strong>How do you know it works?</strong> Write one log line at the end of each turn: the model that answered, the number of tries and the reason for each failure. Then test it by making the first model fail on purpose.</li></ul>
 <script src="play.js?v=67af834a"></script>
 
-<nav class="more" aria-label="More notes"><a class="previous" href="runtime-loss.html"><span>Previous</span>Agent design is loss minimization at runtime</a><a class="next" href="langgraph-state.html"><span>Next</span>Keep your LangGraph state small</a><a class="every" href="./">All notes</a></nav>
+<nav class="more" aria-label="More notes"><a class="previous" href="runtime-loss.html"><span>Previous</span>Why agents fail on long tasks</a><a class="next" href="langgraph-state.html"><span>Next</span>Keep your LangGraph state small</a><a class="every" href="./">All notes</a></nav>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>

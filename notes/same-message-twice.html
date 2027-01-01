@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="stylesheet" href="note.css?v=927012b6">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The same message will arrive twice", "description": "How to stop a queue from doing the same expensive work two times.", "url": "https://aamar-shahzad.github.io/notes/same-message-twice.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -28,6 +28,7 @@
 <p class="meta">4 min read</p>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#claim-the-job-then-do-the-work">Claim the job, then do the work</a></li><li><a href="#how-the-second-copy-gets-out">How the second copy gets out</a></li><li><a href="#the-life-of-one-job">The life of one job</a></li><li><a href="#what-the-claim-does-not-solve">What the claim does not solve</a></li><li><a href="#what-if-the-worker-crashes">What if the worker crashes</a></li><li><a href="#settings-that-cause-duplicates">Settings that cause duplicates</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<div class="short"><p>In short</p><ul><li>Most queues can deliver the same message twice, even when nothing has crashed.</li><li>Let each worker claim the job in the database before it starts.</li><li>Give the last step, such as an email, a key of its own.</li></ul></div>
 
 <p>Most message queues promise to deliver a message at least once. That means sometimes twice. For a log line it does not matter. For a paid model call or an email to a customer it does. I have fixed this kind of bug in event-driven systems, and the cause is usually the order of two steps.</p>
 <h2 id="claim-the-job-then-do-the-work">Claim the job, then do the work</h2>

@@ -55,7 +55,7 @@ def bar(up, here, notes=False):
             + "".join(f'<li><a href="{to}"{' aria-current="page"' if notes and name == "Notes" else ""}>{name}</a></li>' for name, to in links) + "</ul></nav></div></header>")
 
 
-NOTES_LINE = "What I have learned about building AI agents. Most notes have a diagram you can change."
+NOTES_LINE = "What I have learned about building AI agents. Each note starts with a short summary and has a diagram you can change."
 # Page -------------------------------------------------------------------
 items = lambda g: "".join(f"<li>{e(x)}</li>" for x in g["items"])
 rows = lambda xs: "\n".join(xs)

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="stylesheet" href="note.css?v=927012b6">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tools instead of retrieval for live data", "description": "Vector search finds what is similar. For live data, call the system that knows.", "url": "https://aamar-shahzad.github.io/notes/tools-not-retrieval.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -28,13 +28,14 @@
 <p class="meta">4 min read</p>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#call-the-live-system">Call the live system</a></li><li><a href="#which-one-to-use">Which one to use</a></li><li><a href="#from-question-to-answer">From question to answer</a></li><li><a href="#never-let-the-model-say-who-the-user-is">Never let the model say who the user is</a></li><li><a href="#what-makes-a-tool-easy-to-use">What makes a tool easy to use</a></li><li><a href="#what-it-costs-you">What it costs you</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<div class="short"><p>In short</p><ul><li>Search by similarity works for documents. It is the wrong tool for numbers that change.</li><li>For live data, let the agent call the system that holds the answer.</li><li>Take the user from the sign-in, never from the model.</li></ul></div>
 
-<p>The standard way to ground an agent is to split the data into chunks, embed them, store them in a vector database and run a similarity search. For documents this works. For data that lives in production databases and APIs, it is the wrong tool.</p>
+<p>To give an agent your data, most guides suggest retrieval. You cut the text into pieces and store them in a vector database. For each question, a search finds the pieces that look most similar. For documents this works. For numbers that change every hour, it is the wrong tool.</p>
 <p>Vector search finds what is similar, not what is correct. "Refunds for store 12 in March" and "refunds for store 21 in May" look almost the same to it. For the person asking, one is right and one is wrong.</p>
 <h2 id="call-the-live-system">Call the live system</h2>
-<p>I call the alternative tool-augmented generation, or just-in-time data fetching. The agent maps the question to one API endpoint, and the API returns exact, current data.</p>
+<p>The other way is a tool call. The agent picks one API that can answer the question, and the API returns exact, current data.</p>
 <figure class="dg wide"><div class="zones z3" role="group" aria-label="Retrieval works before the question: split, embed, store, then search. A tool works after the question: choose, call, answer."><div class="zone"><p class="zt">Before anyone asks</p><ul><li class=""><strong>Split and embed</strong><span>all documents or rows</span></li><li class="bad"><strong>Vector database</strong><span>a second copy of the data</span></li><li class="bad"><strong>Keep it up to date</strong><span>after every change</span></li></ul></div><div class="zone"><span class="zl">later</span><p class="zt">Question arrives</p><ul><li class=""><b class="n">1</b><strong>Find similar text</strong><span>good for documents</span></li><li class="key"><b class="n">2</b><strong>Or choose a tool</strong><span>good for live data</span></li></ul></div><div class="zone"><span class="zl">tool call</span><p class="zt">Live system</p><ul><li class="key"><b class="n">3</b><strong>Permission check</strong><span>for the signed-in user</span></li><li class=""><b class="n">4</b><strong>Query</strong><span>store 12, March</span></li><li class="key"><b class="n">5</b><strong>Exact answer</strong><span>total and row count</span></li></ul></div></div><figcaption>The first column is the cost of retrieval. With a tool, that column is empty.</figcaption></figure>
-<p>There is also a cost that is easy to miss. With a vector database you pay to embed the data before anyone has asked a question, and you pay again each time it changes. A tool costs nothing until someone asks.</p>
+<p>There is also a cost that is easy to miss. With a vector database you pay to prepare the data before anyone has asked a question, and you pay again each time it changes. A tool costs nothing until someone asks.</p>
 <p>Ask how many are in stock at different times of the day:</p>
 <figure class="wide play" id="lab-stale" hidden></figure>
 <h2 id="which-one-to-use">Which one to use</h2>

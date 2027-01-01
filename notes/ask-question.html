@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="stylesheet" href="note.css?v=927012b6">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Let the agent ask before it guesses", "description": "A tool that pauses the agent, shows a short form and carries on with the answer.", "url": "https://aamar-shahzad.github.io/notes/ask-question.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -28,6 +28,7 @@
 <p class="meta">9 min read</p>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#what-the-user-sees">What the user sees</a></li><li><a href="#one-vague-sentence-27-reports">One vague sentence, 27 reports</a></li><li><a href="#what-happens-without-it">What happens without it</a></li><li><a href="#what-a-study-measured">What a study measured</a></li><li><a href="#how-the-pause-works">How the pause works</a></li><li><a href="#what-travels-to-the-app">What travels to the app</a></li><li><a href="#the-four-parts-of-the-middleware">The four parts of the middleware</a></li><li><a href="#use-it-in-your-own-agent">Use it in your own agent</a></li><li><a href="#asking-is-not-the-same-as-approving">Asking is not the same as approving</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-not-to-ask">When not to ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<div class="short"><p>In short</p><ul><li>A vague request can mean many things. A model that cannot ask will guess, often without saying so.</li><li>A small form with two or three choices settles it in seconds.</li><li>The agent saves its state and stops while it waits, so the user can answer tomorrow.</li></ul></div>
 
 <p>"Make me a report." For which dates? Which stores? A model that cannot ask will pick something, and it will not always say so. The user waits, gets the wrong report and starts again.</p>
 <p>Asking in the chat helps, but free text brings its own trouble. So I built a tool that lets the agent ask with a small form, as middleware for LangChain agents. I <a href="https://github.com/langchain-ai/langchain/issues/38768">proposed it to LangChain</a>. The proposal is still open, and <a href="https://github.com/aamar-shahzad/langchain/blob/feat/ask-question-middleware/libs/langchain_v1/langchain/agents/middleware/ask_question.py">the code</a> is public on my copy of the project.</p>
@@ -140,7 +141,7 @@ result = agent.invoke(Command(resume=answer), thread)</code></pre>
 <h2 id="when-not-to-ask">When not to ask</h2>
 <ul><li><strong>The answer is in the conversation,</strong> or a tool can look it up.</li><li><strong>A wrong guess is cheap.</strong> Pick a default, say which one, and let the user change it.</li><li><strong>Nobody is there.</strong> A job that runs at night needs a rule, not a question.</li></ul>
 
-<nav class="more" aria-label="More notes"><a class="next" href="runtime-loss.html"><span>Next</span>Agent design is loss minimization at runtime</a><a class="every" href="./">All notes</a></nav>
+<nav class="more" aria-label="More notes"><a class="next" href="runtime-loss.html"><span>Next</span>Why agents fail on long tasks</a><a class="every" href="./">All notes</a></nav>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>
