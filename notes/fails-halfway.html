@@ -28,7 +28,7 @@
 <article>
 <h1>What to do when the model fails halfway through an answer</h1>
 <p class="meta">5 min read</p>
-<img class="cover" src="../media/fails-halfway.svg" width="1080" height="320" alt="">
+<img class="cover" src="../media/fails-halfway.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#decide-before-you-retry">Decide before you retry</a></li><li><a href="#roll-the-conversation-back">Roll the conversation back</a></li><li><a href="#one-bad-turn-start-to-finish">One bad turn, start to finish</a></li><li><a href="#which-error-gets-which-answer">Which error gets which answer</a></li><li><a href="#stop-asking-a-provider-that-is-down">Stop asking a provider that is down</a></li><li><a href="#what-ten-minutes-of-trouble-cost">What ten minutes of trouble cost</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>A model can fail after the answer has started. Code that only retries failed requests does not see it.</li><li>Retry only while the user has seen no text, and go back to the saved chat first.</li><li>Skip a model that is down. In my simulation, that cut the usual wait from 9 to 5 seconds.</li></ul></div>

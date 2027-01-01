@@ -28,7 +28,7 @@
 <article>
 <h1>Test a prompt change like a code change</h1>
 <p class="meta">5 min read</p>
-<img class="cover" src="../media/prompt-tests.svg" width="1080" height="320" alt="">
+<img class="cover" src="../media/prompt-tests.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#the-average-can-hide-the-damage">The average can hide the damage</a></li><li><a href="#the-path-of-one-change">The path of one change</a></li><li><a href="#what-one-case-looks-like">What one case looks like</a></li><li><a href="#i-tested-a-prompt-against-itself">I tested a prompt against itself</a></li><li><a href="#who-checks-the-answer">Who checks the answer</a></li><li><a href="#change-only-the-prompt">Change only the prompt</a></li><li><a href="#where-the-cases-come-from">Where the cases come from</a></li><li><a href="#record-every-run">Record every run</a></li><li><a href="#keep-test-runs-away-from-production">Keep test runs away from production</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>Run each prompt change on the same test cases as the version in production.</li><li>Look at which cases broke, not only at the score. Then repeat those cases, because a single try often shows a break that is not there.</li><li>Turn each real failure into a new test case.</li></ul></div>

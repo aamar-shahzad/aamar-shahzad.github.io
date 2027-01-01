@@ -11,7 +11,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 - `notes/*.html` and `notes/note.css`: notes linked from the Problems section. `notes/example.py` and `notes/tests.py` produce the measured numbers in them, on made-up data. Change the code first, then the number.
 - The email is stored in two parts and joined by a small script in the page, so that simple address collectors do not find it. Do not write the full address in a page or a text file. The résumé shows it.
 - `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: the same white A on blue.
-- `media/`: `og.png` is the picture shown when a link to the site is shared. Each note has its own cover with the same name as the note: the `.svg` is on the pages, the `.png` with the title is for shared links.
+- `media/`: `og.png` is the picture shown when a link to the site is shared. Each note has its own cover, a few large cut-paper shapes in blue, yellow, black and white, with the same name as the note: the `.svg` is on the pages, the `.png` with the title is for shared links.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.
 - `profile.html`: a redirect kept for old links.

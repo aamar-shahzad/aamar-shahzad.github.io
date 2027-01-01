@@ -161,7 +161,7 @@ top = re.sub(r'(?s)<script type="application/ld\+json">.*?</script>\n', "", firs
 for old_text, new_text in ((e(titles[p["posts"][0]]), f'Notes by {e(p["name"])}'), (about(p["posts"][0]), NOTES_LINE), (f'notes/{p["posts"][0]}.html', "notes/"), (f'media/{p["posts"][0]}.png', "media/og.png")):
     top = top.replace(old_text, new_text)
 lists = "\n".join(f'<section><h2>{e(topic)}</h2><ul class="all">' + "".join(
-    f'<li><img src="../media/{s}.svg" width="1080" height="320" alt="" loading="lazy"><div><a href="{s}.html">{e(titles[s])}</a><p>{about(s)}</p><span class="meta">{minutes[s]}</span></div></li>' for s in slugs) + "</ul></section>"
+    f'<li><img src="../media/{s}.svg" width="1200" height="480" alt="" loading="lazy"><div><a href="{s}.html">{e(titles[s])}</a><p>{about(s)}</p><span class="meta">{minutes[s]}</span></div></li>' for s in slugs) + "</ul></section>"
     for topic, slugs in p["topics"].items())
 (NOTES / "index.html").write_text(f'''{top.replace('content="article"', 'content="website"')}<body>
 <a class="skip" href="#main">Skip to content</a>
@@ -238,7 +238,7 @@ tex = r"""\documentclass[10pt,letterpaper]{article}
 \setlist[itemize]{leftmargin=12pt,labelsep=5pt,label={\color{b}\textbullet},itemsep=0.12\gap,topsep=0.25\gap,parsep=0pt,partopsep=0pt}
 \titleformat{\section}{\fontsize{12.5}{14}\selectfont\bfseries\color{b}}{}{0pt}{}[{\vspace{-7pt}\color{b}\rule{\textwidth}{0.6pt}}]
 \titlespacing*{\section}{0pt}{1.15\gap}{0.1\gap}
-\newcommand{\entry}[3]{\par\vspace{0.5\gap}\textbf{#1}, #2 {\color{soft}| #3}\par}
+\newcommand{\entry}[3]{\par\vspace{0.5\gap}\textbf{#1}, #2\hfill{\color{soft}#3}\par}
 \newcommand{\row}[2]{\par\vspace{0.2\gap}\hangindent=12pt\textbf{#1:} #2\par}
 \newcommand{\lk}[2]{\href{#1}{\color{b}#2}}
 \begin{document}
@@ -248,10 +248,10 @@ CITY | \lk{mailto:EMAIL}{EMAIL} | \lk{https://LINKEDIN}{LINKEDIN} | \lk{https://
 \section{Summary}
 SUMMARY
 \begin{itemize}PROBLEMS\end{itemize}
-\section{Skills}
-SKILLROWS
 \section{Experience}
 JOBS
+\section{Skills}
+SKILLROWS
 \section{Tools}
 TOOLROWS
 \section{Education and certifications}
@@ -261,7 +261,7 @@ SCHOOLS
 fields = {
     "SKILLROWS": table("skill_rows", "skills"), "TOOLROWS": table("tool_rows", "tools"),
     "JOBS": "\n".join(entry(j["title"], f'{j["company"]}, {j["city"]}', span(f'{j["from"]} to {j["to"]}'), j["lines"]) for j in p["experience"]),
-    "SCHOOLS": "\n".join([entry(x["degree"], f'{x["school"]}, {x["city"]}', f'{span(x["years"])} | {x["grade"]}. {x["cv"]}') for x in p["education"]]
+    "SCHOOLS": "\n".join([entry(x["degree"], f'{x["school"]}, {x["city"]}. {x["grade"]}. {x["cv"]}', span(x["years"])) for x in p["education"]]
                          + [entry(" and ".join(x["name"] for x in same), who, when) for (who, when), same in by_issuer.items()]),
     "PROBLEMS": "".join(r"\item " + t(x) for x in cv["problems"]), "SUMMARY": t(cv["summary"]), "HEADLINE": t(cv["headline"]),
     "NAME": t(p["name"]), "TITLE": t(p["title"]), "CITY": t(p["city"]), "EMAIL": t("@".join(p["email"])), "LINKEDIN": p["linkedin"], "GITHUB": p["github"], "SITE": p["site"]}
