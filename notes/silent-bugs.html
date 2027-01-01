@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Eight agent bugs your error log will not show", "description": "The run looks finished and the result is wrong. What each bug looks like, why it happens and how to fix it.", "url": "https://aamar-shahzad.github.io/notes/silent-bugs.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/silent-bugs.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">3 min read</p>
 <img class="cover" src="../media/silent-bugs.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#one-email-sent-four-times">One email, sent four times</a></li><li><a href="#one-job-paid-twice">One job, paid twice</a></li><li><a href="#an-answer-that-appears-twice">An answer that appears twice</a></li><li><a href="#a-cache-that-raises-the-bill">A cache that raises the bill</a></li><li><a href="#a-database-that-fills-itself">A database that fills itself</a></li><li><a href="#one-wish-remembered-again-and-again">One wish, remembered again and again</a></li><li><a href="#private-data-in-the-log">Private data in the log</a></li><li><a href="#a-test-that-fails-for-no-reason">A test that fails for no reason</a></li><li><a href="#how-to-find-the-next-one">How to find the next one</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>An agent can do the wrong thing while the error log stays empty.</li><li>Most come from work that runs again when nobody expects it.</li><li>Count emails, payments, cached tokens and saved data, not only errors.</li></ul></div>
 
 <p>An error message is the easy case, because you know where to look. These eight bugs finish as if all went well. Six come from small tests I ran with made-up data, one from a calculation and one from a simulation. Pick one:</p>
@@ -71,7 +83,7 @@
 <p>An alarm for errors does not help here. Four simple counts would show most of them:</p>
 <div class="tw"><table><thead><tr><th>Count this</th><th>It shows</th></tr></thead><tbody><tr><td>Emails and payments for each job</td><td>Work that is done twice</td></tr><tr><td>Cached tokens written and read</td><td>A cache that nobody reads</td></tr><tr><td>Size of the saved state after each turn</td><td>Large results in the state</td></tr><tr><td>Memories for each question</td><td>Saving too often</td></tr></tbody></table></div>
 <p>No count finds the other three. Open the chat yourself, read a sample of your logs as a stranger would, and run your test once against an unchanged prompt.</p>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="same-message-twice.html"><span>Previous</span>The same message will arrive twice</a><a class="every" href="./">All notes</a></nav>
 

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Questions to ask before you build an agent", "description": "Two made-up requests, the questions I would ask first, and how each answer changes the design.", "url": "https://aamar-shahzad.github.io/notes/first-questions.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/first-questions.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">3 min read</p>
 <img class="cover" src="../media/first-questions.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#the-four-questions">The four questions</a></li><li><a href="#case-1-a-chain-of-bicycle-workshops">Case 1: a chain of bicycle workshops</a></li><li><a href="#case-2-an-office-that-types-in-invoices">Case 2: an office that types in invoices</a></li><li><a href="#when-i-would-not-build-an-agent">When I would not build an agent</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Ask four things first: how fresh the data must be, whether the agent acts, what a mistake costs, and how much the requests differ.</li><li>Each answer adds a part to the system or removes one.</li><li>Sometimes the right answer is a text message or a form, not an agent.</li></ul></div>
 
 <p>"We want an AI assistant" is a wish, not a plan. Before I choose a model or a framework, I want to know four things. Change the answers and see what the system needs:</p>
@@ -51,7 +63,7 @@
 <h2 id="when-i-would-not-build-an-agent">When I would not build an agent</h2>
 <ul><li><strong>The steps never change.</strong> A plain program is faster, cheaper and easier to test.</li><li><strong>Nobody can say what a good answer is.</strong> Then you cannot test it. Collect examples first.</li><li><strong>A mistake cannot be undone and nobody has time to check.</strong> Solve that problem first.</li></ul>
 <p>What to do after the questions: <a href="build-evals.html">turn the examples into tests</a>, and <a href="lambdas-as-tools.html">give the agent the functions you already have</a>.</p>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="next" href="ask-question.html"><span>Next</span>Let the agent ask before it guesses</a><a class="every" href="./">All notes</a></nav>
 

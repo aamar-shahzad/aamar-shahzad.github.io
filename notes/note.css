@@ -151,7 +151,10 @@ article > .wide, article > pre, article > .more, article > footer { max-width: 5
   article:not(.list) > * { grid-column: 1; width: 100%; }
   article:not(.list) > pre { width: fit-content; min-width: min(41rem, 100%); }
   article > .toc { grid-column: 2; grid-row: 1 / span 120; position: sticky; top: 4.5rem; align-self: start; font-size: var(--text-sm); line-height: 1.4; max-height: calc(100vh - 6rem); overflow-y: auto; }
-  .toc ul { padding: 0; list-style: none; }
+  .toc ul { padding: 0; list-style: none; border-left: 2px solid var(--color-rule); }
+  .toc li a { display: block; margin-left: -2px; padding: .3rem 0 .3rem .85rem; border-left: 2px solid transparent; color: var(--color-muted); text-decoration: none; }
+  .toc li a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+  .toc [aria-current] { border-left-color: var(--color-accent); color: var(--color-ink); font-weight: 700; }
   .list section > ul { margin-top: 0; }
   .list section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 2.5rem; } .all li:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 }
@@ -315,3 +318,6 @@ figure.chat { margin-inline: 0; } .chat [hidden] { display: none; } .chat figcap
 .all li { display: grid; gap: var(--space-sm) var(--space-lg); } .all img { display: block; width: 100%; height: auto; border-radius: 3px; } @media (min-width: 40rem) { .all li { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; } .list section > .all { max-width: none; } .all img { margin-top: .3rem; } }
 .cover { display: block; width: 100%; height: auto; margin-top: var(--space-lg); border-radius: 4px; } article > .cover { max-width: 54rem; }
 .play svg .big { font-size: 20px; font-weight: 800; }
+/* captions name a colour with a sample of it */
+.sw::before { content: ""; display: inline-block; width: .7em; height: .7em; margin: 0 .3em 0 .1em; border: 1px solid transparent; border-radius: 2px; background: var(--color-accent); }
+.sw.red::before { background: #b3261e; } .sw.grey::before { background: #7b828c; } .sw.light::before { background: #b9c6f7; } .sw.white::before { border-color: #7b828c; background: var(--color-paper); } .sw.pale::before { border-color: #cfd3d9; background: #f3f4f6; }

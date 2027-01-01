@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your existing Lambdas can be the agent's tools", "description": "Give an agent live data without a new way into your systems, and without a rebuild.", "url": "https://aamar-shahzad.github.io/notes/lambdas-as-tools.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/lambdas-as-tools.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">6 min read</p>
 <img class="cover" src="../media/lambdas-as-tools.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#one-door-instead-of-two">One door instead of two</a></li><li><a href="#turn-one-function-into-a-tool">Turn one function into a tool</a></li><li><a href="#what-cutting-the-reply-saves">What cutting the reply saves</a></li><li><a href="#what-is-new-and-what-stays">What is new and what stays</a></li><li><a href="#keep-the-sign-in-you-have">Keep the sign-in you have</a></li><li><a href="#call-the-function-directly-or-through-a-gateway">Call the function directly, or through a gateway</a></li><li><a href="#when-this-does-not-work">When this does not work</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Functions you already have can become the agent&#x27;s tools. Nothing behind them changes.</li><li>The agent can do only what those functions allow, with the same permission checks.</li><li>Add a clear description, a timeout and a short reply.</li></ul></div>
 
 <p>Many companies want an AI agent that answers from their own live data. Two things stop them. They do not want to open a new way into their systems, and they do not want to rebuild what already works. Copying everything into a search index does not help much either, because the data changes all day.</p>
@@ -73,7 +85,7 @@
 <ul><li><strong>The rules are in the web page.</strong> If the function trusts the page to hide things, the agent will show them. Move the check into the function first.</li><li><strong>The function is too slow.</strong> Ten seconds behind a spinner is fine. Three of those in one answer is not.</li><li><strong>The question needs many small calls.</strong> "Compare all stores for the year" should not become 600 calls. Write one function that does it.</li><li><strong>The answer is in documents.</strong> Then <a href="tools-not-retrieval.html">use retrieval</a>.</li></ul>
 <h2 id="questions-people-ask">Questions people ask</h2>
 <ul><li><strong>Is it safe to give an agent our production functions?</strong> It is as safe as the functions are. Give the agent its own role that can call only the ones on the list, log each call with the user, and ask a person before anything is changed.</li><li><strong>Why not let the model write database queries?</strong> It is more flexible, and it goes around the rules in your code. It can be right for a read-only copy that holds nothing private.</li><li><strong>What does it cost?</strong> No index to build and no copy to keep up to date. You pay for the model and for the calls that users really make.</li></ul>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="heavy-lifting.html"><span>Previous</span>Stop letting the model do the heavy lifting</a><a class="next" href="tools-not-retrieval.html"><span>Next</span>Tools instead of retrieval for live data</a><a class="every" href="./">All notes</a></nav>
 

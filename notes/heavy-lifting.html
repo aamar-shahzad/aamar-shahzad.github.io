@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Stop letting the model do the heavy lifting", "description": "Let the model plan and let code process the data. Measured on 40,000 made-up orders.", "url": "https://aamar-shahzad.github.io/notes/heavy-lifting.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/heavy-lifting.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">5 min read</p>
 <img class="cover" src="../media/heavy-lifting.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#one-question-two-ways">One question, two ways</a></li><li><a href="#keep-the-data-out-of-the-model">Keep the data out of the model</a></li><li><a href="#one-question-step-by-step">One question, step by step</a></li><li><a href="#what-the-sandbox-must-not-allow">What the sandbox must not allow</a></li><li><a href="#error-messages-can-carry-private-data">Error messages can carry private data</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li><li><a href="#four-ways-to-get-a-number">Four ways to get a number</a></li><li><a href="#when-to-let-the-model-read">When to let the model read</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Do not send large data to a model. Let it write a short script that reads the data.</li><li>In my test, 40,000 orders did not fit into one million tokens. The script and its result are a few lines.</li><li>Run the script in a sandbox with no network, no keys and a time limit.</li></ul></div>
 
 <p>Many companies hold back on AI agents for three reasons: cost, wrong answers and security. All three can get worse when the model does work that code can do better, such as reading and adding up thousands of rows.</p>
@@ -69,7 +81,7 @@ print(json.dumps({&quot;refunds&quot;: len(hit), &quot;total&quot;: round(sum(hi
 <p>I start with ready tools for the common questions and add the sandbox for the rest. When the same script appears again and again, it becomes a ready tool.</p>
 <h2 id="when-to-let-the-model-read">When to let the model read</h2>
 <p>When meaning matters more than counting: a contract, a complaint, a short list. Code cannot tell you if a customer is angry.</p>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="smart-context.html"><span>Previous</span>Smart context beats large context</a><a class="next" href="lambdas-as-tools.html"><span>Next</span>Your existing Lambdas can be the agent&#x27;s tools</a><a class="every" href="./">All notes</a></nav>
 

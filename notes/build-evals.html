@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build LLM evaluations you can trust", "description": "How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.", "url": "https://aamar-shahzad.github.io/notes/build-evals.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/build-evals.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">6 min read</p>
 <img class="cover" src="../media/build-evals.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#read-before-you-measure">Read before you measure</a></li><li><a href="#one-check-for-each-failure">One check for each failure</a></li><li><a href="#test-the-judge-before-you-trust-it">Test the judge before you trust it</a></li><li><a href="#how-many-cases-you-need">How many cases you need</a></li><li><a href="#the-platform-is-four-parts">The platform is four parts</a></li><li><a href="#the-first-version-fits-in-one-file">The first version fits in one file</a></li><li><a href="#what-to-build-next-in-order">What to build next, in order</a></li><li><a href="#the-words-other-tools-use">The words other tools use</a></li><li><a href="#before-and-after-the-release">Before and after the release</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-you-do-not-need-this">When you do not need this</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Read 100 real runs first. They tell you what to measure.</li><li>Use code for checks with one right answer, and a tested LLM judge for the rest.</li><li>Compare versions case by case. The average hides what broke.</li></ul></div>
 
 <p>Many teams start with a score. They pick "helpfulness from 1 to 5", ask a model to grade, and get 4.2. Next week it is 4.3. Nobody can say what got better.</p>
@@ -99,7 +111,7 @@ def compare(old, new):
 <div class="tw"><table><thead><tr><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Everything passes</td><td>The cases are too easy. Add runs that failed</td></tr><tr><td>The score rises, users still complain</td><td>You measure the wrong thing. Read 50 new runs</td></tr><tr><td>The judge changed, so all scores moved</td><td>Fix the judge&#x27;s model and prompt, and test it again after a change</td></tr><tr><td>You wrote the prompt to fit the cases</td><td>Keep some cases aside and look at them only before a release</td></tr><tr><td>The full run is slow and expensive</td><td>Run cases side by side, and reuse answers that did not change</td></tr></tbody></table></div>
 <h2 id="when-you-do-not-need-this">When you do not need this</h2>
 <p>If the output has one right answer and code can check it, normal tests are enough. If ten people use the agent, read all their runs. Build the platform when you change prompts often and can no longer read everything.</p>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="tools-not-retrieval.html"><span>Previous</span>Tools instead of retrieval for live data</a><a class="next" href="prompt-tests.html"><span>Next</span>Test a prompt change like a code change</a><a class="every" href="./">All notes</a></nav>
 

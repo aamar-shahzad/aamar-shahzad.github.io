@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The same message will arrive twice", "description": "How to stop a queue from doing the same expensive work two times.", "url": "https://aamar-shahzad.github.io/notes/same-message-twice.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/same-message-twice.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">4 min read</p>
 <img class="cover" src="../media/same-message-twice.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#claim-the-job-then-do-the-work">Claim the job, then do the work</a></li><li><a href="#how-the-second-copy-gets-out">How the second copy gets out</a></li><li><a href="#the-life-of-one-job">The life of one job</a></li><li><a href="#what-the-claim-does-not-solve">What the claim does not solve</a></li><li><a href="#what-if-the-worker-crashes">What if the worker crashes</a></li><li><a href="#i-tested-it-with-1-000-jobs">I tested it with 1,000 jobs</a></li><li><a href="#settings-that-cause-duplicates">Settings that cause duplicates</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Most queues can deliver the same message twice, even when nothing has crashed.</li><li>Let each worker claim the job in the database first. In my test, that took jobs paid twice from about 650 in 1,000 to none.</li><li>Give the last step, such as an email, a key of its own.</li></ul></div>
 
 <p>Most message queues promise to deliver a message at least once. That means sometimes twice. For a log line it does not matter. For a paid model call or an email to a customer it does. I have fixed this kind of bug in event-driven systems, and the cause is usually the order of two steps.</p>
@@ -78,7 +90,7 @@ send_email(to, result, idempotency_key=job_id)</code></pre>
 <ul><li><strong>The queue hides a message for less time than the work takes.</strong> The message comes back while the first worker is still busy. For Lambda with SQS, AWS recommends a visibility timeout of at least six times the function timeout.</li><li><strong>One bad message fails the whole batch.</strong> Nine finished messages come back with it. Report the failed ones on their own.</li><li><strong>Nowhere for broken messages to go.</strong> A message that always fails returns until it expires. After a few tries, move it to a dead-letter queue and raise an alarm.</li></ul>
 <h2 id="questions-people-ask">Questions people ask</h2>
 <ul><li><strong>Why not use a queue that delivers exactly once?</strong> That covers the queue, not your worker. The worker can still crash after the email and before it confirms the message.</li><li><strong>Why not keep the claims in a cache?</strong> A cache can lose them. If a duplicate costs money, keep the claim in the database that holds the job.</li></ul>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="agents-on-aws.html"><span>Previous</span>Running an AI agent on AWS with live data</a><a class="next" href="silent-bugs.html"><span>Next</span>Eight agent bugs your error log will not show</a><a class="every" href="./">All notes</a></nav>
 

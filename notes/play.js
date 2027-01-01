@@ -8,6 +8,9 @@
   var pick = function (key, label, options, value) { return { key: key, label: label, options: options, value: value }; };
   var range = function (key, label, min, max, step, value, unit) { return { key: key, label: label, min: min, max: max, step: step, value: value, unit: unit || '' }; };
 
+  // a small square in the colour of the drawing, then the words it stands for
+  var key = function (c, t) { return '<span class="sw ' + c + '">' + t + '</span>'; };
+
   // change only what differs, so that colours and sizes move instead of jumping
   function morph(a, b) {
     if (a.nodeName !== b.nodeName || a.childNodes.length !== b.childNodes.length) { a.replaceWith(b); return; }
@@ -47,7 +50,7 @@
     var ok = Math.pow(1 - Math.pow(1 - s.p / 100, s.r + 1), s.n) * 100, b = '';
     for (var i = 0; i < 100; i++) { var a = i * 2.39996, d = 56 + Math.sqrt(i) * 12.6; b += dot(200 + d * Math.cos(a), 200 + d * Math.sin(a), 6.5, i < Math.round(ok) ? 'hit' : 'off'); }
     return [svg(400, 400, b + mid(Math.round(ok), 'of 100')), 'About ' + Math.round(ok) + ' of 100 runs finish the whole task.' + (s.r === 0 && ok < 70 ? ' Try one retry per step.' : '')];
-  }, 'Each dot is one run of the task and blue runs reach the end. This assumes that steps fail independently and that the agent notices each failure.');
+  }, 'Each dot is one run of the task and ' + key('blue', 'blue runs') + ' reach the end. This assumes that steps fail independently and that the agent notices each failure.');
 
   // What to do when the model fails: break it and follow the path
   lab('fail', [pick('e', 'What goes wrong', ['Overloaded, no text yet', 'Cut off after 20 words', 'No answer in time', 'Request not valid'], 0), pick('a', 'Second try on the same model', ['Works', 'Fails'], 0), pick('b', 'The other model', ['Works', 'Fails'], 0)], function (s) {
@@ -59,7 +62,7 @@
       ['The other model', other ? (second ? 'answers' : 'fails, restore the chat') : 'not needed', other ? (second ? 'hit' : 'miss') : 'off']];
     if (!clean) path[4][1] = 'not reached';
     return [trail(path), first || second ? 'The user gets a full answer and never sees the error.' : !pass ? 'Show the error. Another try would fail in the same way.' : !clean ? 'Stop, keep the 20 words and offer a retry button.' : 'Show the error. The chat is clean, so the next message can work.'];
-  }, 'Red steps end or change the path. Grey steps are not used.');
+  }, key('red', 'Red steps') + ' end or change the path. ' + key('pale', 'Grey steps') + ' are not used.');
 
   // The same message twice: one job, a queue and more than one worker
   lab('twice', [range('j', 'The job takes', 10, 100, 5, 90, ' s'), range('h', 'The queue hides the message for', 20, 100, 5, 60, ' s'), pick('c', 'Claim the job first', ['No', 'Yes'], 0)], function (s) {
@@ -90,7 +93,7 @@
       s.w ? ['A person approves', 'Until the tests show where that is not needed.', 'hit'] : ['A way to report a mistake', 'Each report becomes a test case.', 'soft'],
       ['20 real examples', 'The first test, before anything is built.', 'soft']];
     return [trail(list), plain ? 'Start without an agent. A model may still help to read free text.' : s.a && s.w ? 'This is the hard case. Start with one action and have a person approve each one.' : s.a ? 'Start with one action that is easy to undo.' : s.w ? 'Start with answers that a person checks before they are used.' : 'This is the easy case. A small first version can go to real users early.'];
-  }, 'Blue parts are needed for these answers, white parts are for every project, and grey parts can wait. This is my rule of thumb, not a standard.');
+  }, key('blue', 'Blue parts') + ' are needed for these answers, ' + key('white', 'white parts') + ' are for every project, and ' + key('pale', 'grey parts') + ' can wait. This is my rule of thumb, not a standard.');
 
   // Prompt tests: 20 test cases in a ring
   lab('tests', [pick('v', 'Which prompt', ['Baseline', 'New A', 'New B'], 1)], function (s) {
@@ -100,18 +103,22 @@
       b += dot(200 + 150 * Math.cos(a), 200 + 150 * Math.sin(a), 19, bad ? 'miss' : fixed ? 'hit' : 'fit', bad ? i + ' ×' : String(i));
     }
     return [svg(400, 400, b + mid(20 - fails.length, 'of 20 pass')), ['The baseline fails cases 1 and 2.', 'New A has the same score. It fixes 1 and 2 and breaks 6 and 13.', 'New B has the best score, but case 17 now shows a phone number. Do not release it.'][s.v]];
-  }, 'Made-up results. Red cases fail and dark blue cases are fixed. Case 17 is the rule "never show a phone number".');
+  }, 'Made-up results. ' + key('red', 'Red cases') + ' fail and ' + key('blue', 'dark blue cases') + ' are fixed. Case 17 is the rule "never show a phone number".');
 
   // Smart context: what the model reads over a whole task
   lab('context', [range('n', 'Model calls in the task', 1, 10, 1, 5), pick('k', 'The order list', ['Stays in the chat', 'Saved to a file'], 0)], function (s) {
     var big = s.k ? 20 : 19018, sum = 0, b = '';
     for (var i = 0; i < 10; i++) {
-      var on = i < s.n, t = 2000 + 300 * i, k = 0.0118, x = 22 + i * 37, h1 = on ? t * k : 0, h2 = on ? big * k : 0;
+      var on = i < s.n, t = 2000 + 300 * i, x = 22 + i * 37, y = 300;
       if (on) sum += t + big;
-      b += '<rect class="bar hit" x="' + x + '" y="' + (300 - h1).toFixed(1) + '" width="27" height="' + h1.toFixed(1) + '"/><rect class="bar ' + (s.k ? 'soft' : 'miss') + '" x="' + x + '" y="' + (298 - h1 - h2).toFixed(1) + '" width="27" height="' + h2.toFixed(1) + '"/><text class="small ' + (on ? '' : 'gone') + '" x="' + (x + 13.5) + '" y="318" text-anchor="middle">' + (i + 1) + '</text>';
+[['soft2', 2000], ['soft', big], ['hit', 300 * i]].forEach(function (p) {
+        var h = on ? p[1] * 0.0118 : 0; y -= h;
+        b += '<rect class="bar ' + p[0] + '" x="' + x + '" y="' + y.toFixed(1) + '" width="27" height="' + h.toFixed(1) + '"/>';
+      });
+      b += '<text class="small ' + (on ? '' : 'gone') + '" x="' + (x + 13.5) + '" y="318" text-anchor="middle">' + (i + 1) + '</text>';
     }
     return [svg(400, 330, b + '<line class="axis" x1="14" y1="301" x2="390" y2="301"/>'), 'In ' + s.n + (s.n === 1 ? ' call' : ' calls') + ' the model reads ' + S(sum) + ' tokens.' + (s.k ? ' With the list in the chat it would read ' + S(sum + s.n * 18998) + '.' : ' The list is ' + S(s.n * 19018) + ' of them.')];
-  }, 'One bar per call. Blue is instructions and new text, red is the list of 500 orders. Same numbers as above.');
+  }, 'One bar per call, with the numbers from above: ' + key('light', 'instructions') + ', ' + key('grey', 'the order list') + ' and ' + key('blue', 'new text') + '.');
 
   // Heavy lifting: the data against the context window, both drawn by area
   lab('window', [range('n', 'Orders in the file', 1000, 40000, 1000, 10000), pick('w', 'Context window', ['200,000 tokens', '1,000,000 tokens'], 0)], function (s) {
@@ -128,7 +135,7 @@
     var a = copy(s.h), l = live[s.h], x = X(s.h) + 7.5;
     return [svg(400, 285, '<line class="axis" x1="20" y1="250" x2="380" y2="250"/><path class="ln old" d="' + line(copy) + '"/><path class="ln new" d="' + line(function (h) { return live[h]; }) + '"/><line class="now" x1="' + x + '" y1="30" x2="' + x + '" y2="250"/><circle class="tiny ' + (a === l ? '' : 'miss') + '" cx="' + x + '" cy="' + Y(a) + '" r="6"/><circle class="tiny" cx="' + x + '" cy="' + Y(l) + '" r="6"/>' + [0, 6, 12, 18, 24].map(function (h) { return '<text class="small" x="' + X(h) + '" y="270" text-anchor="middle">' + h + ':00</text>'; }).join('')),
       'At ' + s.h + ':00 the copy says ' + a + ' in stock. The shelf has ' + l + '.' + (a === l ? ' Right, this time.' : ' A tool call returns ' + l + '.')];
-  }, 'Made-up stock of one item. Blue is the live system and grey is the copy in a search index. A delivery arrives at 15:00.');
+  }, 'Made-up stock of one item: ' + key('blue', 'the live system') + ' and ' + key('grey', 'the copy') + ' in a search index. A delivery arrives at 15:00.');
 
   // Lambdas as tools: who asks, for what, and through which door
   lab('door', [pick('d', 'The agent has', ['A database login', 'Existing functions'], 0), pick('u', 'Signed in', ['Store 12 clerk', 'Area manager'], 0), pick('q', 'The message asks for', ['Late orders, store 12', 'Late orders, store 15', 'Delete all orders'], 1)], function (s) {
@@ -167,7 +174,7 @@
       b += dot(200 + d * Math.cos(a), 200 + d * Math.sin(a), bad ? 9 : 6, bad ? (k < caught ? 'hit' : 'miss') : (k < wrong ? 'soft' : 'fit'));
     }
     return [svg(400, 400, b + mid(agree, '% agree')), 'It agrees with people on ' + agree + ' of 100 answers. It ' + (caught ? 'catches ' + caught : 'misses all') + ' of the 10 bad ones' + (wrong ? ' and rejects ' + wrong + ' good ones.' : '.')];
-  }, 'Large dots are bad answers: red are missed, dark blue are caught. Small dots are good answers: grey ones are rejected by mistake.');
+  }, 'Large dots are bad answers: ' + key('red', 'missed') + ' or ' + key('blue', 'caught') + '. Small dots are good answers: ' + key('grey', 'grey ones') + ' are rejected by mistake.');
 
   // Evaluations: how far a pass rate can be off (95% Wilson interval)
   lab('size', [range('n', 'Number of cases', 10, 500, 10, 20), range('p', 'Pass rate you measured', 50, 100, 5, 90, '%')], function (s) {
@@ -183,5 +190,5 @@
     var R = function (kb) { return Math.max(2, 165 * Math.sqrt(kb / 123388)); }, T = function (kb) { return kb >= 1000 ? (kb / 1000).toFixed(kb >= 10000 ? 0 : 1) + ' MB' : Math.round(kb) + ' KB'; };
     return [svg(400, 400, '<circle class="blob soft" cx="200" cy="215" r="' + R(all).toFixed(1) + '"/><circle class="blob hit" cx="200" cy="215" r="' + R(now).toFixed(1) + '"/><text x="200" y="28" text-anchor="middle" class="on">' + T(all) + ' stored</text>'),
       'The state holds ' + T(now) + '. The storage holds ' + T(all) + ', about ' + S(Math.round(all / now)) + ' times as much.'];
-  }, 'The areas are to scale: light is everything stored, dark is the state after the last turn. Each tool result is 50 KB.');
+  }, 'The areas are to scale: ' + key('light', 'everything stored') + ' and ' + key('blue', 'the state after the last turn') + '. Each tool result is 50 KB.');
 })();

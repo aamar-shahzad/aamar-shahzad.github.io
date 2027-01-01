@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Let the agent ask before it guesses", "description": "A tool that pauses the agent, shows a short form and carries on with the answer.", "url": "https://aamar-shahzad.github.io/notes/ask-question.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/ask-question.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">9 min read</p>
 <img class="cover" src="../media/ask-question.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#what-the-user-sees">What the user sees</a></li><li><a href="#one-vague-sentence-27-reports">One vague sentence, 27 reports</a></li><li><a href="#what-happens-without-it">What happens without it</a></li><li><a href="#what-a-study-measured">What a study measured</a></li><li><a href="#how-the-pause-works">How the pause works</a></li><li><a href="#what-travels-to-the-app">What travels to the app</a></li><li><a href="#the-four-parts-of-the-middleware">The four parts of the middleware</a></li><li><a href="#use-it-in-your-own-agent">Use it in your own agent</a></li><li><a href="#the-bug-i-would-check-first">The bug I would check first</a></li><li><a href="#asking-is-not-the-same-as-approving">Asking is not the same as approving</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-not-to-ask">When not to ask</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>A vague request can mean many things. A model that cannot ask will guess, often without saying so.</li><li>A small form with two or three choices settles it in seconds.</li><li>The agent saves its state and stops while it waits, so the user can answer tomorrow.</li></ul></div>
 
 <p>"Make me a report." For which dates? Which stores? A model that cannot ask will pick something, and it will not always say so. The user waits, gets the wrong report and starts again.</p>

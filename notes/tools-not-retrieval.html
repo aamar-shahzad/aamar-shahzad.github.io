@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tools instead of retrieval for live data", "description": "Vector search finds what is similar. For live data, call the system that knows.", "url": "https://aamar-shahzad.github.io/notes/tools-not-retrieval.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/tools-not-retrieval.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">4 min read</p>
 <img class="cover" src="../media/tools-not-retrieval.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#call-the-live-system">Call the live system</a></li><li><a href="#which-one-to-use">Which one to use</a></li><li><a href="#from-question-to-answer">From question to answer</a></li><li><a href="#never-let-the-model-say-who-the-user-is">Never let the model say who the user is</a></li><li><a href="#what-makes-a-tool-easy-to-use">What makes a tool easy to use</a></li><li><a href="#what-it-costs-you">What it costs you</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Search by similarity works for documents. It is the wrong tool for numbers that change.</li><li>For live data, let the agent call the system that holds the answer.</li><li>Take the user from the sign-in, never from the model.</li></ul></div>
 
 <p>To give an agent your data, most guides suggest retrieval. You cut the text into pieces and store them in a vector database. For each question, a search finds the pieces that look most similar. For documents this works. For numbers that change every hour, it is the wrong tool.</p>
@@ -79,7 +91,7 @@ def refund_total(store, month):
 <p>Test the choice as well as the tool. Write twenty real questions, note the right tool for each one, and count how often the model picks it. When it picks wrong, change the description before you change the model.</p>
 <h2 id="what-it-costs-you">What it costs you</h2>
 <p>The live system now gets the load, so slow endpoints make slow answers. Set a timeout and a rate limit. And if no tool fits a question, the agent must say so instead of picking the nearest one.</p>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="lambdas-as-tools.html"><span>Previous</span>Your existing Lambdas can be the agent&#x27;s tools</a><a class="next" href="build-evals.html"><span>Next</span>Build LLM evaluations you can trust</a><a class="every" href="./">All notes</a></nav>
 

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=0fa67da3">
+<link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Test a prompt change like a code change", "description": "A test dataset, fixed inputs and a comparison case by case, not by average.", "url": "https://aamar-shahzad.github.io/notes/prompt-tests.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/prompt-tests.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -30,7 +30,19 @@
 <p class="meta">5 min read</p>
 <img class="cover" src="../media/prompt-tests.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#the-average-can-hide-the-damage">The average can hide the damage</a></li><li><a href="#the-path-of-one-change">The path of one change</a></li><li><a href="#what-one-case-looks-like">What one case looks like</a></li><li><a href="#i-tested-a-prompt-against-itself">I tested a prompt against itself</a></li><li><a href="#who-checks-the-answer">Who checks the answer</a></li><li><a href="#change-only-the-prompt">Change only the prompt</a></li><li><a href="#where-the-cases-come-from">Where the cases come from</a></li><li><a href="#record-every-run">Record every run</a></li><li><a href="#keep-test-runs-away-from-production">Keep test runs away from production</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
-<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
+  function mark() {
+    wait = 0; var at = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) at = i; });
+    if (end) at = links.length - 1;
+    if (at === now) return; now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { wait = wait || requestAnimationFrame(mark); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () { heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }); mark(); });
+})();</script>
 <div class="short"><p>In short</p><ul><li>Run each prompt change on the same test cases as the version in production.</li><li>Look at which cases broke, not only at the score. Then repeat those cases, because a single try often shows a break that is not there.</li><li>Turn each real failure into a new test case.</li></ul></div>
 
 <p>A prompt change that fixes one answer can break another. Trying it on three examples will not show that. I treat a prompt like code: a change runs on a dataset of test cases before it ships.</p>
@@ -72,7 +84,7 @@
 <p>A replayed case looks like a real run to the rest of the system. Mark it at the start and store it apart, or your tests end up in reports and send real notifications.</p>
 <h2 id="questions-people-ask">Questions people ask</h2>
 <ul><li><strong>How many cases are enough?</strong> More than feels natural. If a prompt fails 10% of the time, 20 cases will still all pass about 12% of the time. With 50 cases that falls to 0.5%.</li><li><strong>Can a model be the judge?</strong> Yes, for things code cannot check, such as tone. Compare the judge with human answers first. Where code can check the answer, use code.</li><li><strong>The same prompt gives different answers. Now what?</strong> Run important cases several times and look at the pass rate, not at one result.</li></ul>
-<script src="play.js?v=bb09fe49"></script>
+<script src="play.js?v=7711ca76"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="build-evals.html"><span>Previous</span>Build LLM evaluations you can trust</a><a class="next" href="agents-on-aws.html"><span>Next</span>Running an AI agent on AWS with live data</a><a class="every" href="./">All notes</a></nav>
 
