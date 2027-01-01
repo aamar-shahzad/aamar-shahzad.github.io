@@ -91,14 +91,14 @@ def compare(old, new):
     for case in old:
         if new[case] != old[case]:
             print(case, f&quot;{old[case]:.0%} -&gt; {new[case]:.0%}&quot;)</code></pre>
-<p>One case can look like this:</p>
-<pre><code>{&quot;id&quot;: &quot;late-orders-03&quot;,
- &quot;input&quot;: &quot;Which orders are late today?&quot;,
- &quot;data&quot;: {&quot;today&quot;: &quot;2026-03-14&quot;, &quot;orders&quot;: &quot;orders-7.json&quot;},
+<p>One case can look like this. The shop and its rules are made up:</p>
+<pre><code>{&quot;id&quot;: &quot;return-rules-11&quot;,
+ &quot;input&quot;: &quot;Can I send back opened headphones after three weeks?&quot;,
+ &quot;data&quot;: {&quot;rules&quot;: &quot;return-rules-v2.md&quot;},
  &quot;rules&quot;: [
-   {&quot;by&quot;: &quot;code&quot;, &quot;pattern&quot;: &quot;A-1042&quot;, &quot;want&quot;: true},
-   {&quot;by&quot;: &quot;code&quot;, &quot;pattern&quot;: &quot;[0-9]{3}-[0-9]{4}&quot;, &quot;want&quot;: false},
-   {&quot;by&quot;: &quot;model&quot;, &quot;question&quot;: &quot;Does it say which orders are late?&quot;}]}</code></pre>
+   {&quot;by&quot;: &quot;code&quot;, &quot;pattern&quot;: &quot;14 days&quot;, &quot;want&quot;: true},
+   {&quot;by&quot;: &quot;code&quot;, &quot;pattern&quot;: &quot;full refund&quot;, &quot;want&quot;: false},
+   {&quot;by&quot;: &quot;model&quot;, &quot;question&quot;: &quot;Does it say no, and give the reason?&quot;}]}</code></pre>
 <h2 id="what-to-build-next-in-order">What to build next, in order</h2>
 <ol><li><strong>A button that turns a run into a case.</strong> Without it, the dataset stops growing after a month.</li><li><strong>A page that compares two versions.</strong> Show the changed cases first and the average last.</li><li><strong>A run on every pull request.</strong> Use a small, fast set there and the full set before a release.</li><li><strong>A page to label answers.</strong> One answer, two buttons, one field for the reason.</li><li><strong>A sample of live runs.</strong> Users ask things your cases do not cover.</li></ol>
 <h2 id="the-words-other-tools-use">The words other tools use</h2>

@@ -27,7 +27,7 @@
 <main id="main">
 <article>
 <h1>Your existing Lambdas can be the agent&#x27;s tools</h1>
-<p class="meta">6 min read</p>
+<p class="meta">5 min read</p>
 <img class="cover" src="../media/lambdas-as-tools.jpg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#one-door-instead-of-two">One door instead of two</a></li><li><a href="#turn-one-function-into-a-tool">Turn one function into a tool</a></li><li><a href="#what-cutting-the-reply-saves">What cutting the reply saves</a></li><li><a href="#what-is-new-and-what-stays">What is new and what stays</a></li><li><a href="#keep-the-sign-in-you-have">Keep the sign-in you have</a></li><li><a href="#call-the-function-directly-or-through-a-gateway">Call the function directly, or through a gateway</a></li><li><a href="#when-this-does-not-work">When this does not work</a></li><li><a href="#safety-queries-and-cost">Safety, queries and cost</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
@@ -62,7 +62,7 @@
         &quot;user&quot;: session[&quot;user&quot;],    # from the sign-in, never from the model
     }, timeout=10)
     return {&quot;count&quot;: len(reply[&quot;orders&quot;]), &quot;first&quot;: reply[&quot;orders&quot;][:20]}</code></pre>
-<ol><li><strong>Pick the functions that only read.</strong> Leave out everything that changes data until the rest works.</li><li><strong>Rewrite the description, not the code.</strong> The function name made sense to its developer. The model needs to know when to use it and when not to.</li><li><strong>Cut the reply.</strong> A function written for a web page returns far more than a model needs. Send the count and the first rows.</li><li><strong>Set a timeout and a clear error.</strong> "No access to store 15" helps the model. "Error 500" does not.</li><li><strong>Test the choice.</strong> Ask real questions and count how often the model picks the right tool.</li></ol>
+<ol><li><strong>Pick the functions that only read.</strong> Leave out everything that changes data until the rest works.</li><li><strong>Rewrite the description, not the code.</strong> The function name made sense to its developer. The model needs to know when to use it and when not to.</li><li><strong>Cut the reply.</strong> A function written for a web page returns far more than a model needs. Send the count and the first rows.</li><li><strong>Set a timeout and a clear error.</strong> "No access to store 15" helps the model. "Error 500" does not.</li><li><strong>Test the choice.</strong> <a href="tools-not-retrieval.html">Tools instead of retrieval</a> shows how.</li></ol>
 <p>Pick another function and see what the wrapper looks like:</p>
 <figure class="wide play" id="lab-wrap" hidden></figure>
 <h2 id="what-cutting-the-reply-saves">What cutting the reply saves</h2>
