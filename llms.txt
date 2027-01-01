@@ -36,7 +36,7 @@
 - The model provider goes down: The agent retries when it is safe, switches to a second model and keeps the conversation intact.
 - The answers have wrong numbers: The agent asks the live system, and code does the maths.
 - The agent guesses what you meant: It stops, shows a short form with choices and carries on with the answer.
-- Nobody can say what the agent did: Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.
+- Nobody can say what the agent did: Each run leaves a record of what the model saw, which tools it called, the cost and the time.
 - The AI cannot use the systems you already have: I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.
 - The agent must serve many users: I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.
 - The model bill is too high: I keep large data out of the model, cache what repeats and send easy work to cheaper models.

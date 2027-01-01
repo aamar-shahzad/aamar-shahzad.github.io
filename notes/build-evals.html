@@ -29,7 +29,7 @@
 <h1>Build LLM evaluations you can trust</h1>
 <p class="meta">6 min read</p>
 <img class="cover" src="../media/build-evals.svg" width="1200" height="480" alt="">
-<details class="toc"><summary>On this page</summary><ul><li><a href="#read-before-you-measure">Read before you measure</a></li><li><a href="#one-check-for-each-failure">One check for each failure</a></li><li><a href="#test-the-judge-before-you-trust-it">Test the judge before you trust it</a></li><li><a href="#how-many-cases-you-need">How many cases you need</a></li><li><a href="#the-platform-is-four-parts">The platform is four parts</a></li><li><a href="#the-first-version-fits-in-one-file">The first version fits in one file</a></li><li><a href="#what-to-build-next-in-order">What to build next, in order</a></li><li><a href="#the-words-other-tools-use">The words other tools use</a></li><li><a href="#before-and-after-the-release">Before and after the release</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-you-do-not-need-this">When you do not need this</a></li></ul></details>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#read-before-you-measure">Read before you measure</a></li><li><a href="#one-check-for-each-failure">One check for each failure</a></li><li><a href="#test-the-judge-before-you-trust-it">Test the judge before you trust it</a></li><li><a href="#how-many-cases-you-need">How many cases you need</a></li><li><a href="#the-platform-is-four-parts">The platform is four parts</a></li><li><a href="#the-first-version-fits-in-one-file">The first version fits in one file</a></li><li><a href="#what-to-build-next-in-order">What to build next, in order</a></li><li><a href="#the-words-other-tools-use">The words other tools use</a></li><li><a href="#before-and-after-the-release">Before and after the release</a></li><li><a href="#when-the-scores-mislead-you">When the scores mislead you</a></li><li><a href="#when-you-do-not-need-this">When you do not need this</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
 (function () {
   var links = [].slice.call(document.querySelectorAll('.toc a')), heads = [], now, wait;
@@ -45,7 +45,7 @@
 })();</script>
 <div class="short"><p>In short</p><ul><li>Read 100 real runs first. They tell you what to measure.</li><li>Use code for checks with one right answer, and a tested LLM judge for the rest.</li><li>Compare versions case by case. The average hides what broke.</li></ul></div>
 
-<p>Many teams start with a score. They pick "helpfulness from 1 to 5", ask a model to grade, and get 4.2. Next week it is 4.3. Nobody can say what got better.</p>
+<p>Say you start with a score. You pick "helpfulness from 1 to 5", ask a model to grade, and get 4.2. Next week it is 4.3, and nobody can say what got better.</p>
 <p>I would work in this order: read first, then check, then automate.</p>
 <h2 id="read-before-you-measure">Read before you measure</h2>
 <p>Take 100 real runs. Read each one and write one short note about the first thing that went wrong. Then group the notes and count them:</p>
@@ -107,7 +107,7 @@ def compare(old, new):
 <p>The guides from <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic</a>, <a href="https://docs.langchain.com/langsmith/evaluation-concepts">LangSmith</a> and <a href="https://www.braintrust.dev/docs/evaluate/best-practices">Braintrust</a> explain them in more detail.</p>
 <h2 id="before-and-after-the-release">Before and after the release</h2>
 <div class="tw"><table><thead><tr><th></th><th>Offline evaluation</th><th>Online evaluation</th></tr></thead><tbody><tr><td>Runs on</td><td>The dataset, before the release</td><td>Production traces, every day</td></tr><tr><td>Tells you</td><td>If a change broke something you know</td><td>What you did not think of</td></tr><tr><td>Right answer known</td><td>Yes</td><td>Mostly not</td></tr><tr><td>Use</td><td>Stop a bad release</td><td>Find new cases</td></tr></tbody></table></div>
-<h2 id="what-goes-wrong">What goes wrong</h2>
+<h2 id="when-the-scores-mislead-you">When the scores mislead you</h2>
 <div class="tw"><table><thead><tr><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Everything passes</td><td>The cases are too easy. Add runs that failed</td></tr><tr><td>The score rises, users still complain</td><td>You measure the wrong thing. Read 50 new runs</td></tr><tr><td>The judge changed, so all scores moved</td><td>Fix the judge&#x27;s model and prompt, and test it again after a change</td></tr><tr><td>You wrote the prompt to fit the cases</td><td>Keep some cases aside and look at them only before a release</td></tr><tr><td>The full run is slow and expensive</td><td>Run cases side by side, and reuse answers that did not change</td></tr></tbody></table></div>
 <h2 id="when-you-do-not-need-this">When you do not need this</h2>
 <p>If the output has one right answer and code can check it, normal tests are enough. If ten people use the agent, read all their runs. Build the platform when you change prompts often and can no longer read everything.</p>

@@ -307,7 +307,7 @@
     },
     {
       "problem": "Nobody can say what the agent did",
-      "solution": "Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.",
+      "solution": "Each run leaves a record of what the model saw, which tools it called, the cost and the time.",
       "steps": [
         "Run",
         "Record",
