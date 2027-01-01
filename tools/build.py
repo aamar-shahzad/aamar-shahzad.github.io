@@ -63,8 +63,10 @@ NOTES_LINE = "What I have learned about building AI agents. Each note starts wit
 # Page -------------------------------------------------------------------
 items = lambda g: "".join(f"<li>{e(x)}</li>" for x in g["items"])
 rows = lambda xs: "\n".join(xs)
+# where a skill can be seen: its notes, or another part of the page
+proof = lambda g: [(f"notes/{s}.html", titles[s]) for s in g.get("notes", [])] + ([(g["see"]["to"], g["see"]["text"])] if g.get("see") else [])
 link = lambda s: f'<p class="why"><a href="notes/{s}.html">{e(titles[s])}</a> <span>{minutes[s]}</span></p>' if s else ""
-skills = rows(f'<li><h3>{e(g["name"])}</h3><ul class="more">{items(g)}</ul>{"".join(f'<p class="why"><a href="notes/{s}.html">{e(titles[s])}</a></p>' for s in g.get("notes", []))}</li>' for g in p["skills"])
+skills = rows(f'<li><h3>{e(g["name"])}</h3><ul class="more">{items(g)}</ul><div>{"".join(f'<p class="why"><a href="{to}">{e(name)}</a></p>' for to, name in proof(g))}</div></li>' for g in p["skills"])
 tools = rows(f'<li><span class="g">{e(g["name"])}</span><ul class="more">{items(g)}</ul></li>' for g in p["tools"])
 problems = rows(
     f'<li><h3>{e(x["problem"])}</h3><p>{e(x["solution"])}</p><ol class="fl">'

@@ -114,7 +114,11 @@
         "Proof of concept",
         "System integration",
         "Production rollout"
-      ]
+      ],
+      "see": {
+        "to": "#problems",
+        "text": "Problems I solve"
+      }
     },
     {
       "name": "Machine learning and vision",
@@ -125,7 +129,11 @@
         "Segmentation",
         "Federated learning",
         "Confidential computing"
-      ]
+      ],
+      "see": {
+        "to": "#experience",
+        "text": "Federated learning research"
+      }
     }
   ],
   "tools": [

@@ -20,7 +20,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 - `index.html` has no script. The résumé is one page and one column, with no tables or right-aligned text, so any program reads it in the right order. No phone number and no company details in it. Only use a number that is true and already public.
 - Each note has one small script that builds a diagram when it scrolls into view. With scripting off, every diagram shows complete and still.
 - Each note has a diagram the reader can change. They live in `notes/play.js`, one `lab(...)` call each, except the question circle, which is inside `notes/ask-question.html`. A figure that needs the script stays hidden without it, and the text must make sense alone. Say one clear result in a sentence under the diagram.
-- Eight skill groups at most. `notes` links a group to the notes that show it; a group without a fitting note has none.
+- Eight skill groups at most. `notes` links a group to the notes that show it; a group without a fitting note uses `see` to point to another part of the page.
 - Name each skill or tool once. The build stops if one appears twice.
 - Never add a phone number, details from inside an employer (customers, product names, numbers), or invented metrics, quotes and logos.
 - Write in short plain sentences and sentence case. No emoji and no hashtags.
