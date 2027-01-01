@@ -10,7 +10,7 @@
 <meta property="og:title" content="Build LLM evaluations you can trust">
 <meta property="og:description" content="How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/build-evals.html">
-<meta property="og:image" content="https://aamar-shahzad.github.io/media/build-evals.png">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/build-evals-share.jpg">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="note.css?v=b7527710">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build LLM evaluations you can trust", "description": "How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.", "url": "https://aamar-shahzad.github.io/notes/build-evals.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/build-evals.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build LLM evaluations you can trust", "description": "How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.", "url": "https://aamar-shahzad.github.io/notes/build-evals.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/build-evals-share.jpg", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
 <article>
 <h1>Build LLM evaluations you can trust</h1>
 <p class="meta">6 min read</p>
-<img class="cover" src="../media/build-evals.svg" width="1200" height="480" alt="">
+<img class="cover" src="../media/build-evals.jpg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#read-before-you-measure">Read before you measure</a></li><li><a href="#one-check-for-each-failure">One check for each failure</a></li><li><a href="#test-the-judge-before-you-trust-it">Test the judge before you trust it</a></li><li><a href="#how-many-cases-you-need">How many cases you need</a></li><li><a href="#the-platform-is-four-parts">The platform is four parts</a></li><li><a href="#the-first-version-fits-in-one-file">The first version fits in one file</a></li><li><a href="#what-to-build-next-in-order">What to build next, in order</a></li><li><a href="#the-words-other-tools-use">The words other tools use</a></li><li><a href="#before-and-after-the-release">Before and after the release</a></li><li><a href="#when-the-scores-mislead-you">When the scores mislead you</a></li><li><a href="#when-you-do-not-need-this">When you do not need this</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;
 (function () {
