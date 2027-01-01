@@ -80,7 +80,7 @@ education = rows(
 certificates = rows(
     f'<li><div><h3>{e(x["name"])}</h3><p>{e(x["issuer"])}</p><p class="y">{e(x["date"])}</p></div><div><p>{e(x["about"])}</p><p class="why"><a href="{e(x["link"])}">See the certificate</a></p></div></li>'
     for x in p["certificates"])
-contact = (f'<a href="mailto:{p["email"]}">{p["email"]}</a><a data-u="{p["linkedin"]}" href="https://{p["linkedin"]}">LinkedIn</a>'
+contact = (f'<a class="em" data-n="{p["email"][0]}" data-d="{p["email"][1]}">{p["email"][0]} at {p["email"][1].replace(".", " dot ")}</a><a data-u="{p["linkedin"]}" href="https://{p["linkedin"]}">LinkedIn</a>'
            f'<a data-u="{p["github"]}" href="https://{p["github"]}">GitHub</a>')
 city = p["city"].split(",")[0]
 
@@ -91,7 +91,7 @@ data = {"@context": "https://schema.org", "@graph": [
     {"@type": "ProfilePage", "@id": url, "url": url, "name": p["page_title"], "inLanguage": "en",
      "mainEntity": {"@id": url + "#person"}},
     {"@type": "Person", "@id": url + "#person", "name": p["name"], "givenName": p["name"].split()[0], "familyName": p["name"].split()[-1],
-     "jobTitle": p["title"], "description": p["description"], "url": url, "email": "mailto:" + p["email"],
+     "jobTitle": p["title"], "description": p["description"], "url": url,
      "sameAs": ["https://" + p["github"], "https://" + p["linkedin"]],
      "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": city, "addressRegion": "ON", "addressCountry": "CA"}},
      "worksFor": {"@type": "OrganizationRole", "roleName": now["title"], "startDate": f"{start[1]}-{MONTHS.index(start[0]) + 1:02d}",
@@ -142,6 +142,7 @@ css = (ROOT / "tools" / "page.css").read_text().rstrip("\n")
 </ul></div></section>
 </main>
 <footer id="contact"><div class="wrap links">{contact}</div></footer>
+<script>document.querySelectorAll(".em").forEach(function (a) {{ a.textContent = a.dataset.n + "@" + a.dataset.d; a.href = "mailto:" + a.textContent; }});</script>
 </body>
 </html>
 ''')
@@ -177,7 +178,7 @@ lists = "\n".join(f'<section><h2>{e(topic)}</h2><ul class="all">' + "".join(
 ''')
 
 # Plain text and site map ------------------------------------------------
-text = [f'# {p["name"]}\n\n> {p["description"]}\n', f'- Role: {p["title"]}, {p["city"]}', f'- In software since {p["since"]}', f'- Email: {p["email"]}',
+text = [f'# {p["name"]}\n\n> {p["description"]}\n', f'- Role: {p["title"]}, {p["city"]}', f'- In software since {p["since"]}', f'- Email: on {url}#contact',
         f'- [LinkedIn](https://{p["linkedin"]})', f'- [GitHub](https://{p["github"]})', "\n## Skills\n"]
 text += [f'- {g["name"]}: {", ".join(g["items"])}' for g in p["skills"] + p["tools"]]
 text += ["\n## Problems I solve\n"] + [f'- {x["problem"]}: {x["solution"]}' for x in p["problems"]]
@@ -263,7 +264,7 @@ fields = {
     "SCHOOLS": "\n".join([entry(x["degree"], f'{x["school"]}, {x["city"]}', f'{span(x["years"])} | {x["grade"]}. {x["cv"]}') for x in p["education"]]
                          + [entry(" and ".join(x["name"] for x in same), who, when) for (who, when), same in by_issuer.items()]),
     "PROBLEMS": "".join(r"\item " + t(x) for x in cv["problems"]), "SUMMARY": t(cv["summary"]), "HEADLINE": t(cv["headline"]),
-    "NAME": t(p["name"]), "TITLE": t(p["title"]), "CITY": t(p["city"]), "EMAIL": t(p["email"]), "LINKEDIN": p["linkedin"], "GITHUB": p["github"], "SITE": p["site"]}
+    "NAME": t(p["name"]), "TITLE": t(p["title"]), "CITY": t(p["city"]), "EMAIL": t("@".join(p["email"])), "LINKEDIN": p["linkedin"], "GITHUB": p["github"], "SITE": p["site"]}
 for k, v in fields.items():
     tex = re.sub(rf"\b{k}\b", lambda m: v, tex)
 # Use the widest spacing that still fits on one page.

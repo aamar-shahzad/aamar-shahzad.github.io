@@ -17,7 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aamar Shahzad, Senior Software Developer, Ottawa. I build AI agents and the software around them.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
@@ -44,7 +46,6 @@
    "jobTitle": "Senior Software Developer",
    "description": "Aamar Shahzad is a Senior Software Developer and AI engineer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.",
    "url": "https://aamar-shahzad.github.io/",
-   "email": "mailto:s_aamar@yahoo.com",
    "sameAs": [
     "https://github.com/aamar-shahzad",
     "https://linkedin.com/in/aamarshahzad"
@@ -302,7 +303,7 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <p class="say">I build AI agents and the software around them.</p>
 <p>I take ideas to a working prototype fast, then take the prototype to production.</p>
 <p>Senior Software Developer in Ottawa, Canada. In software since 2018.</p>
-<div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div>
+<div class="links"><a class="em" data-n="s_aamar" data-d="yahoo.com">s_aamar at yahoo dot com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div>
 <a class="cv" href="Aamar-Shahzad-Resume.pdf" download>Download résumé (PDF, one page)</a>
 </div></div>
 <section id="problems"><div class="wrap"><h2>Problems I solve</h2><ul class="sk pr">
@@ -354,6 +355,7 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <li><div><h3>Ambient Agents with LangGraph</h3><p>LangChain Academy</p><p class="y">Sep 2025</p></div><div><p>Agents that react to events and ask a person before they act.</p><p class="why"><a href="https://academy.langchain.com/certificates/y7xl8vfsxj">See the certificate</a></p></div></li>
 </ul></div></section>
 </main>
-<footer id="contact"><div class="wrap links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div></footer>
+<footer id="contact"><div class="wrap links"><a class="em" data-n="s_aamar" data-d="yahoo.com">s_aamar at yahoo dot com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div></footer>
+<script>document.querySelectorAll(".em").forEach(function (a) { a.textContent = a.dataset.n + "@" + a.dataset.d; a.href = "mailto:" + a.textContent; });</script>
 </body>
 </html>

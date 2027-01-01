@@ -3,7 +3,7 @@
   "title": "Senior Software Developer",
   "city": "Ottawa, Canada",
   "since": 2018,
-  "email": "s_aamar@yahoo.com",
+  "email": ["s_aamar", "yahoo.com"],
   "linkedin": "linkedin.com/in/aamarshahzad",
   "github": "github.com/aamar-shahzad",
   "site": "aamar-shahzad.github.io",
