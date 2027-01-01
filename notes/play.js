@@ -121,9 +121,9 @@
   }, 'One bar per call, with the numbers from above: ' + key('light', 'instructions') + ', ' + key('grey', 'the order list') + ' and ' + key('blue', 'new text') + '.');
 
   // Heavy lifting: the data against the context window, both drawn by area
-  lab('window', [range('n', 'Orders in the file', 1000, 40000, 1000, 10000), pick('w', 'Context window', ['200,000 tokens', '1,000,000 tokens'], 0)], function (s) {
+  lab('window', [range('n', 'Orders in the file', 1000, 40000, 1000, 20000), pick('w', 'Context window', ['200,000 tokens', '1,000,000 tokens'], 0)], function (s) {
     var win = [200000, 1000000][s.w], t = s.n * 1521975 / 40000, R = s.w ? 150 : 67.1, r = R * Math.sqrt(t / win), over = t > win;
-    return [svg(400, 400, '<circle class="blob ' + (over ? 'miss' : 'fit') + '" cx="200" cy="200" r="' + r.toFixed(1) + '"/><circle class="edge" cx="200" cy="200" r="' + R + '"/><circle class="tiny" cx="200" cy="200" r="2.5"/><text x="200" y="' + (200 + R + 18) + '" text-anchor="middle" class="on">context window</text><text x="200" y="190" text-anchor="middle" class="on">script</text>'),
+    return [svg(400, 400, '<circle class="blob ' + (over ? 'miss' : 'fit') + '" cx="200" cy="200" r="' + r.toFixed(1) + '"/><circle class="edge" cx="200" cy="200" r="' + R + '"/><circle class="tiny" cx="200" cy="200" r="2.5"/><text x="200" y="' + Math.min(200 + Math.max(r, R) + 20, 397).toFixed(1) + '" text-anchor="middle" class="on">black ring: context window</text><text x="200" y="190" text-anchor="middle" class="on">script</text>'),
       S(s.n) + ' orders are about ' + S(t) + ' tokens. ' + (over ? 'They do not fit.' : 'They take ' + Math.round(t / win * 100) + '% of the window, in every call.') + ' The script and its result stay at 91.'];
   }, 'Areas are to scale, except the dot for the script, which would be too small to see. Based on the measured 1,521,975 tokens for 40,000 orders.');
 

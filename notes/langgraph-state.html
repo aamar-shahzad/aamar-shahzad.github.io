@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=b7527710">
+<link rel="stylesheet" href="note.css?v=7e2812f0">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keep your LangGraph state small", "description": "LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.", "url": "https://aamar-shahzad.github.io/notes/langgraph-state.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/langgraph-state-share.jpg", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -92,7 +92,7 @@ graph.add_edge(&quot;find_orders&quot;, END)</code></pre>
 <div class="tw"><table><thead><tr><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Every turn is a little slower</td><td>Look at the size of the state first</td></tr><tr><td>Two nodes write to one key and the graph stops</td><td>Give the key a reducer</td></tr><tr><td>The list doubles</td><td>A node returned the full list, not only the new items</td></tr><tr><td>Private data stays in old saves</td><td>Keep it out of the state, and delete old threads on a schedule</td></tr><tr><td>The agent forgot something important</td><td>Move it from the messages to a key of its own</td></tr></tbody></table></div>
 <h2 id="when-you-do-not-need-this">When you do not need this</h2>
 <p>Short chats with small results are fine as they are. Measure the state once. If it stays under a few kilobytes after a long chat, leave it alone. For more on what to send to the model, see <a href="smart-context.html">smart context</a>.</p>
-<script src="play.js?v=7711ca76"></script>
+<script src="play.js?v=2e340dd4"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="fails-halfway.html"><span>Previous</span>What to do when the model fails halfway through an answer</a><a class="next" href="smart-context.html"><span>Next</span>Smart context beats large context</a><a class="every" href="./">All notes</a></nav>
 
