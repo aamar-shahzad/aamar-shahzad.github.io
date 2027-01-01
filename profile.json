@@ -14,182 +14,364 @@
   "skills": [
     {
       "name": "AI agents",
-      "items": ["Agentic AI", "Multi-agent orchestration", "Planning and task handover", "Long-running agents", "Agent memory"]
-    },
-    {
-      "name": "AI agents on AWS",
-      "items": ["Bedrock", "AgentCore", "Lambda", "Agent authentication"]
-    },
-    {
-      "name": "Customer problem solving",
-      "items": ["Problem discovery", "Requirements gathering", "Proof of concept", "System integration", "Production rollout"]
+      "items": [
+        "Agentic AI",
+        "Generative AI",
+        "Multi-agent orchestration",
+        "Planning and task handover",
+        "Long-running agents",
+        "Agent memory"
+      ],
+      "notes": [
+        "runtime-loss",
+        "langgraph-state"
+      ]
     },
     {
       "name": "LLM evaluation",
-      "items": ["Evals", "Eval datasets", "Regression testing", "Replay of real runs", "Model comparison"]
+      "items": [
+        "Evals",
+        "Eval datasets",
+        "Regression testing",
+        "Replay of real runs",
+        "Model comparison",
+        "Tracing",
+        "LLM observability"
+      ],
+      "notes": [
+        "build-evals",
+        "prompt-tests"
+      ]
     },
     {
-      "name": "Full stack AI",
-      "items": ["Generative AI", "Real-time streaming", "Chat interfaces", "API integration"]
+      "name": "Agents in production",
+      "items": [
+        "Bedrock",
+        "AgentCore",
+        "Lambda",
+        "Provider fallbacks",
+        "Timeouts and retries",
+        "Circuit breakers",
+        "Multi-model routing"
+      ],
+      "notes": [
+        "agents-on-aws",
+        "fails-halfway"
+      ]
     },
     {
-      "name": "Agent reliability",
-      "items": ["Multi-model routing", "Provider fallbacks", "Timeouts and retries", "Circuit breakers"]
-    },
-    {
-      "name": "LLM observability",
-      "items": ["Tracing", "Monitoring and alarms", "Token cost", "Latency"]
-    },
-    {
-      "name": "RAG and search",
-      "items": ["Embeddings", "Vector search", "Document retrieval"]
-    },
-    {
-      "name": "Context engineering",
-      "items": ["Prompt engineering", "Prompt caching", "Token budgets"]
-    },
-    {
-      "name": "Tool calling and MCP",
-      "items": ["MCP servers", "Function calling", "Structured output", "Live data tools"]
+      "name": "Tools, context and RAG",
+      "items": [
+        "MCP servers",
+        "Function calling",
+        "Structured output",
+        "Prompt engineering",
+        "Context engineering",
+        "Prompt caching",
+        "Embeddings",
+        "Vector search"
+      ],
+      "notes": [
+        "lambdas-as-tools",
+        "smart-context"
+      ]
     },
     {
       "name": "AI security",
-      "items": ["Guardrails", "Prompt injection defence", "Human in the loop", "Authorization", "Data privacy"]
+      "items": [
+        "Human in the loop",
+        "Guardrails",
+        "Prompt injection defence",
+        "Authentication and authorization",
+        "Data privacy"
+      ],
+      "notes": [
+        "tools-not-retrieval",
+        "ask-question"
+      ]
     },
     {
-      "name": "Distributed systems",
-      "items": ["System design", "Microservices", "API design", "Event-driven queues", "Scalable backends", "Serverless"]
+      "name": "Full stack and distributed systems",
+      "items": [
+        "System design",
+        "API design",
+        "Microservices",
+        "Event-driven queues",
+        "Serverless",
+        "Real-time streaming",
+        "Chat interfaces",
+        "Automated testing"
+      ],
+      "notes": [
+        "same-message-twice"
+      ]
     },
     {
-      "name": "AI coding agents",
-      "items": ["Claude Code", "Custom skills", "Workflow automation"]
+      "name": "Customer problem solving",
+      "items": [
+        "Problem discovery",
+        "Requirements gathering",
+        "Proof of concept",
+        "System integration",
+        "Production rollout"
+      ]
     },
     {
-      "name": "Engineering practice",
-      "items": ["Code review", "Automated testing", "On-call support", "Technical documentation"]
-    },
-    {
-      "name": "Multimodal AI",
-      "items": ["Computer vision", "Vision language models", "Object detection", "Segmentation"]
-    },
-    {
-      "name": "Machine learning",
-      "items": ["Federated learning", "Confidential computing", "Intel SGX"]
+      "name": "Machine learning and vision",
+      "items": [
+        "Computer vision",
+        "Vision language models",
+        "Object detection",
+        "Segmentation",
+        "Federated learning",
+        "Confidential computing"
+      ]
     }
   ],
   "tools": [
     {
       "name": "AI frameworks",
-      "items": ["LangGraph", "LangChain", "Pydantic", "PyTorch"]
+      "items": [
+        "LangGraph",
+        "LangChain",
+        "Pydantic",
+        "PyTorch"
+      ]
     },
     {
       "name": "Models",
-      "items": ["Claude", "GPT", "Gemini", "Vertex AI"]
+      "items": [
+        "Claude",
+        "GPT",
+        "Gemini",
+        "Vertex AI"
+      ]
     },
     {
       "name": "Languages",
-      "items": ["Python", "TypeScript", "JavaScript", "SQL", "C++", "Solidity"]
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "C++",
+        "Solidity"
+      ]
     },
     {
       "name": "Backend",
-      "items": ["FastAPI", "Node.js", "NestJS", "Express", "REST", "GraphQL", "OpenAPI", "Server-sent events"]
+      "items": [
+        "FastAPI",
+        "Node.js",
+        "NestJS",
+        "Express",
+        "REST",
+        "GraphQL",
+        "OpenAPI",
+        "Server-sent events"
+      ]
     },
     {
       "name": "AWS",
-      "items": ["S3", "SQS", "SNS", "CDK", "CloudWatch", "IAM"]
+      "items": [
+        "S3",
+        "SQS",
+        "SNS",
+        "CDK",
+        "CloudWatch",
+        "IAM"
+      ]
     },
     {
       "name": "DevOps",
-      "items": ["Docker", "Git", "GitHub Actions", "CI/CD", "OpenTelemetry"]
+      "items": [
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "CI/CD",
+        "OpenTelemetry",
+        "Claude Code"
+      ]
     },
     {
       "name": "Data",
-      "items": ["MongoDB", "PostgreSQL", "DynamoDB", "Redis", "pgvector", "Pinecone", "Pandas", "NumPy"]
+      "items": [
+        "MongoDB",
+        "PostgreSQL",
+        "DynamoDB",
+        "Redis",
+        "pgvector",
+        "Pinecone",
+        "Pandas",
+        "NumPy"
+      ]
     },
     {
       "name": "Web",
-      "items": ["React", "Next.js", "Vue.js", "Vite", "Material UI", "React Query"]
+      "items": [
+        "React",
+        "Next.js",
+        "Vue.js",
+        "Vite",
+        "Material UI",
+        "React Query"
+      ]
     },
     {
       "name": "Testing",
-      "items": ["pytest", "Jest", "Cypress", "Testing Library"]
+      "items": [
+        "pytest",
+        "Jest",
+        "Cypress",
+        "Testing Library"
+      ]
     },
     {
       "name": "Sign-in",
-      "items": ["OAuth 2.0", "OpenID Connect", "JWT", "Auth0"]
+      "items": [
+        "OAuth 2.0",
+        "OpenID Connect",
+        "JWT",
+        "Auth0"
+      ]
     }
   ],
   "problems": [
     {
       "problem": "Nobody knows yet what the AI should do",
       "solution": "I work with the people who will use it, write down what they need and build a prototype they can try.",
-      "steps": ["Talk to users", "Write it down", "Prototype", "Feedback", "Production"],
+      "steps": [
+        "Talk to users",
+        "Write it down",
+        "Prototype",
+        "Feedback",
+        "Production"
+      ],
       "post": ""
     },
     {
       "problem": "The demo works, but production does not",
       "solution": "I test every change on a dataset of test cases, so one fix does not break old answers.",
-      "steps": ["Real question", "Test case", "Baseline and new", "Compare", "Release"],
+      "steps": [
+        "Real question",
+        "Test case",
+        "Baseline and new",
+        "Compare",
+        "Release"
+      ],
       "post": "prompt-tests"
     },
     {
       "problem": "The model provider goes down",
       "solution": "The agent retries when it is safe, switches to a second model and keeps the conversation intact.",
-      "steps": ["First model fails", "Retry if safe", "Second model", "Same conversation"],
+      "steps": [
+        "First model fails",
+        "Retry if safe",
+        "Second model",
+        "Same conversation"
+      ],
       "post": "fails-halfway"
     },
     {
       "problem": "The answers have wrong numbers",
       "solution": "The agent asks the live system, and code does the maths.",
-      "steps": ["Question", "Tool call", "Code does the maths", "Checked answer"],
+      "steps": [
+        "Question",
+        "Tool call",
+        "Code does the maths",
+        "Checked answer"
+      ],
       "post": "heavy-lifting"
     },
     {
       "problem": "The agent guesses what you meant",
       "solution": "It stops, shows a short form with choices and carries on with the answer.",
-      "steps": ["Unclear request", "Short form", "Saved state", "Answer", "Continue"],
+      "steps": [
+        "Unclear request",
+        "Short form",
+        "Saved state",
+        "Answer",
+        "Continue"
+      ],
       "post": "ask-question"
     },
     {
       "problem": "Nobody can say what the agent did",
       "solution": "Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.",
-      "steps": ["Run", "Record", "Replay", "Find the step", "Fix"],
+      "steps": [
+        "Run",
+        "Record",
+        "Replay",
+        "Find the step",
+        "Fix"
+      ],
       "post": "build-evals"
     },
     {
       "problem": "The AI cannot use the systems you already have",
       "solution": "I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.",
-      "steps": ["Existing function", "Thin wrapper", "Agent tool", "Live answer"],
+      "steps": [
+        "Existing function",
+        "Thin wrapper",
+        "Agent tool",
+        "Live answer"
+      ],
       "post": "lambdas-as-tools"
     },
     {
       "problem": "The agent must serve many users",
       "solution": "I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.",
-      "steps": ["App", "Sign-in check", "Own session", "Streamed answer"],
+      "steps": [
+        "App",
+        "Sign-in check",
+        "Own session",
+        "Streamed answer"
+      ],
       "post": "agents-on-aws"
     },
     {
       "problem": "The model bill is too high",
       "solution": "I keep large data out of the model, cache what repeats and send easy work to cheaper models.",
-      "steps": ["Large result", "Saved to a file", "One line in context", "Smaller bill"],
-      "post": "smart-context", "also": "langgraph-state"
+      "steps": [
+        "Large result",
+        "Saved to a file",
+        "One line in context",
+        "Smaller bill"
+      ],
+      "post": "smart-context",
+      "also": "langgraph-state"
     },
     {
       "problem": "The agent could show private data",
       "solution": "Code checks permission with the signed-in user. The model never decides who is asking.",
-      "steps": ["Signed-in user", "Permission check", "Only their data", "Answer"],
+      "steps": [
+        "Signed-in user",
+        "Permission check",
+        "Only their data",
+        "Answer"
+      ],
       "post": "tools-not-retrieval"
     },
     {
       "problem": "The agent gets stuck on long tasks",
       "solution": "Clear errors, a retry that learns something new, and a rule for when to stop.",
-      "steps": ["Try", "Read the error", "Change the plan", "Try again or ask"],
+      "steps": [
+        "Try",
+        "Read the error",
+        "Change the plan",
+        "Try again or ask"
+      ],
       "post": "runtime-loss"
     },
     {
       "problem": "The same job runs twice",
       "solution": "A worker claims each job before it starts, so nobody pays or gets an email twice.",
-      "steps": ["Message", "Claim", "Do the work", "Mark as done"],
+      "steps": [
+        "Message",
+        "Claim",
+        "Do the work",
+        "Mark as done"
+      ],
       "post": "same-message-twice"
     }
   ],
@@ -214,7 +396,10 @@
       "city": "Montreal",
       "from": "Jan 2023",
       "to": "Dec 2024",
-      "lines": ["Researched federated learning that keeps each party's data private, using Intel SGX", "Built prototypes with PyTorch and Docker, and published and presented the work"]
+      "lines": [
+        "Researched federated learning that keeps each party's data private, using Intel SGX",
+        "Built prototypes with PyTorch and Docker, and published and presented the work"
+      ]
     },
     {
       "title": "Software Engineer",
@@ -222,7 +407,9 @@
       "city": "Islamabad",
       "from": "Apr 2022",
       "to": "Jan 2023",
-      "lines": ["Built and shipped web applications with Node.js, GraphQL and TypeScript"]
+      "lines": [
+        "Built and shipped web applications with Node.js, GraphQL and TypeScript"
+      ]
     },
     {
       "title": "Software Engineer",
@@ -230,7 +417,9 @@
       "city": "Islamabad",
       "from": "Jun 2021",
       "to": "Mar 2022",
-      "lines": ["Developed Node.js backend services, connected outside APIs and deployed to AWS"]
+      "lines": [
+        "Developed Node.js backend services, connected outside APIs and deployed to AWS"
+      ]
     },
     {
       "title": "Junior Software Developer",
@@ -278,10 +467,26 @@
     }
   ],
   "topics": {
-    "Agents that ask and recover": ["ask-question", "runtime-loss", "fails-halfway"],
-    "State and context": ["langgraph-state", "smart-context", "heavy-lifting"],
-    "Tools and live data": ["lambdas-as-tools", "tools-not-retrieval"],
-    "Testing and running": ["build-evals", "prompt-tests", "agents-on-aws", "same-message-twice"]
+    "Agents that ask and recover": [
+      "ask-question",
+      "runtime-loss",
+      "fails-halfway"
+    ],
+    "State and context": [
+      "langgraph-state",
+      "smart-context",
+      "heavy-lifting"
+    ],
+    "Tools and live data": [
+      "lambdas-as-tools",
+      "tools-not-retrieval"
+    ],
+    "Testing and running": [
+      "build-evals",
+      "prompt-tests",
+      "agents-on-aws",
+      "same-message-twice"
+    ]
   },
   "cv": {
     "headline": "Senior Software Developer, AI agents and full stack",
@@ -292,30 +497,56 @@
       "Existing systems the AI cannot use: APIs and libraries turned into agent tools, with the same access rules"
     ],
     "skill_rows": {
-      "AI agents": ["AI agents"],
-      "AI agents on AWS": ["AI agents on AWS"],
-      "Customer problem solving": ["Customer problem solving"],
-      "LLM evaluation": ["LLM evaluation"],
-      "Tool calling and MCP": ["Tool calling and MCP"],
-      "Context engineering and RAG": ["Context engineering", "RAG and search"],
-      "Agent reliability": ["Agent reliability"],
-      "LLM observability": ["LLM observability"],
-      "AI security": ["AI security"],
-      "Full stack AI": ["Full stack AI"],
-      "AI coding agents": ["AI coding agents"],
-      "Distributed systems": ["Distributed systems"],
-      "Multimodal AI": ["Multimodal AI"],
-      "Machine learning": ["Machine learning"],
-      "Engineering practice": ["Engineering practice"]
+      "AI agents": [
+        "AI agents"
+      ],
+      "LLM evaluation": [
+        "LLM evaluation"
+      ],
+      "Agents in production": [
+        "Agents in production"
+      ],
+      "Tools, context and RAG": [
+        "Tools, context and RAG"
+      ],
+      "AI security": [
+        "AI security"
+      ],
+      "Full stack and distributed systems": [
+        "Full stack and distributed systems"
+      ],
+      "Customer problem solving": [
+        "Customer problem solving"
+      ],
+      "Machine learning and vision": [
+        "Machine learning and vision"
+      ]
     },
     "tool_rows": {
-      "AI and models": ["AI frameworks", "Models"],
-      "Languages": ["Languages"],
-      "Backend": ["Backend"],
-      "Data": ["Data"],
-      "AWS and DevOps": ["AWS", "DevOps"],
-      "Web": ["Web"],
-      "Testing and sign-in": ["Testing", "Sign-in"]
+      "AI and models": [
+        "AI frameworks",
+        "Models"
+      ],
+      "Languages": [
+        "Languages"
+      ],
+      "Backend": [
+        "Backend"
+      ],
+      "Data": [
+        "Data"
+      ],
+      "AWS and DevOps": [
+        "AWS",
+        "DevOps"
+      ],
+      "Web": [
+        "Web"
+      ],
+      "Testing and sign-in": [
+        "Testing",
+        "Sign-in"
+      ]
     }
   }
 }

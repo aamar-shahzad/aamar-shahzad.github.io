@@ -10,28 +10,20 @@
 
 ## Skills
 
-- AI agents: Agentic AI, Multi-agent orchestration, Planning and task handover, Long-running agents, Agent memory
-- AI agents on AWS: Bedrock, AgentCore, Lambda, Agent authentication
+- AI agents: Agentic AI, Generative AI, Multi-agent orchestration, Planning and task handover, Long-running agents, Agent memory
+- LLM evaluation: Evals, Eval datasets, Regression testing, Replay of real runs, Model comparison, Tracing, LLM observability
+- Agents in production: Bedrock, AgentCore, Lambda, Provider fallbacks, Timeouts and retries, Circuit breakers, Multi-model routing
+- Tools, context and RAG: MCP servers, Function calling, Structured output, Prompt engineering, Context engineering, Prompt caching, Embeddings, Vector search
+- AI security: Human in the loop, Guardrails, Prompt injection defence, Authentication and authorization, Data privacy
+- Full stack and distributed systems: System design, API design, Microservices, Event-driven queues, Serverless, Real-time streaming, Chat interfaces, Automated testing
 - Customer problem solving: Problem discovery, Requirements gathering, Proof of concept, System integration, Production rollout
-- LLM evaluation: Evals, Eval datasets, Regression testing, Replay of real runs, Model comparison
-- Full stack AI: Generative AI, Real-time streaming, Chat interfaces, API integration
-- Agent reliability: Multi-model routing, Provider fallbacks, Timeouts and retries, Circuit breakers
-- LLM observability: Tracing, Monitoring and alarms, Token cost, Latency
-- RAG and search: Embeddings, Vector search, Document retrieval
-- Context engineering: Prompt engineering, Prompt caching, Token budgets
-- Tool calling and MCP: MCP servers, Function calling, Structured output, Live data tools
-- AI security: Guardrails, Prompt injection defence, Human in the loop, Authorization, Data privacy
-- Distributed systems: System design, Microservices, API design, Event-driven queues, Scalable backends, Serverless
-- AI coding agents: Claude Code, Custom skills, Workflow automation
-- Engineering practice: Code review, Automated testing, On-call support, Technical documentation
-- Multimodal AI: Computer vision, Vision language models, Object detection, Segmentation
-- Machine learning: Federated learning, Confidential computing, Intel SGX
+- Machine learning and vision: Computer vision, Vision language models, Object detection, Segmentation, Federated learning, Confidential computing
 - AI frameworks: LangGraph, LangChain, Pydantic, PyTorch
 - Models: Claude, GPT, Gemini, Vertex AI
 - Languages: Python, TypeScript, JavaScript, SQL, C++, Solidity
 - Backend: FastAPI, Node.js, NestJS, Express, REST, GraphQL, OpenAPI, Server-sent events
 - AWS: S3, SQS, SNS, CDK, CloudWatch, IAM
-- DevOps: Docker, Git, GitHub Actions, CI/CD, OpenTelemetry
+- DevOps: Docker, Git, GitHub Actions, CI/CD, OpenTelemetry, Claude Code
 - Data: MongoDB, PostgreSQL, DynamoDB, Redis, pgvector, Pinecone, Pandas, NumPy
 - Web: React, Next.js, Vue.js, Vite, Material UI, React Query
 - Testing: pytest, Jest, Cypress, Testing Library

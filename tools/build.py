@@ -37,6 +37,10 @@ for x in p["problems"]:
     for post in (x["post"], x.get("also")):
         if post and post not in titles:
             stop(f'the problem "{x["problem"]}" links to the unknown post "{post}".')
+for g in p["skills"]:
+    for post in g.get("notes", []):
+        if post not in titles:
+            stop(f'the skill "{g["name"]}" links to the unknown post "{post}".')
 for job in p["experience"]:
     if len(job["lines"]) > 5:
         stop(f'{job["company"]} has more than five lines.')
@@ -59,9 +63,9 @@ NOTES_LINE = "What I have learned about building AI agents. Each note starts wit
 # Page -------------------------------------------------------------------
 items = lambda g: "".join(f"<li>{e(x)}</li>" for x in g["items"])
 rows = lambda xs: "\n".join(xs)
-skills = rows(f'<li><h3>{e(g["name"])}</h3><ul class="more">{items(g)}</ul></li>' for g in p["skills"])
-tools = rows(f'<li><span class="g">{e(g["name"])}</span><ul class="more">{items(g)}</ul></li>' for g in p["tools"])
 link = lambda s: f'<p class="why"><a href="notes/{s}.html">{e(titles[s])}</a> <span>{minutes[s]}</span></p>' if s else ""
+skills = rows(f'<li><h3>{e(g["name"])}</h3><ul class="more">{items(g)}</ul>{"".join(f'<p class="why"><a href="notes/{s}.html">{e(titles[s])}</a></p>' for s in g.get("notes", []))}</li>' for g in p["skills"])
+tools = rows(f'<li><span class="g">{e(g["name"])}</span><ul class="more">{items(g)}</ul></li>' for g in p["tools"])
 problems = rows(
     f'<li><h3>{e(x["problem"])}</h3><p>{e(x["solution"])}</p><ol class="fl">'
     + "".join(f"<li>{e(s)}</li>" for s in x["steps"]) + f'</ol>{link(x["post"])}{link(x.get("also"))}</li>' for x in p["problems"])

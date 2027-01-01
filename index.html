@@ -119,87 +119,65 @@
    ],
    "knowsAbout": [
     "AI agents",
-    "AI agents on AWS",
-    "Customer problem solving",
     "LLM evaluation",
-    "Full stack AI",
-    "Agent reliability",
-    "LLM observability",
-    "RAG and search",
-    "Context engineering",
-    "Tool calling and MCP",
+    "Agents in production",
+    "Tools, context and RAG",
     "AI security",
-    "Distributed systems",
-    "AI coding agents",
-    "Engineering practice",
-    "Multimodal AI",
-    "Machine learning",
+    "Full stack and distributed systems",
+    "Customer problem solving",
+    "Machine learning and vision",
     "Agentic AI",
+    "Generative AI",
     "Multi-agent orchestration",
     "Planning and task handover",
     "Long-running agents",
     "Agent memory",
-    "Bedrock",
-    "AgentCore",
-    "Lambda",
-    "Agent authentication",
-    "Problem discovery",
-    "Requirements gathering",
-    "Proof of concept",
-    "System integration",
-    "Production rollout",
     "Evals",
     "Eval datasets",
     "Regression testing",
     "Replay of real runs",
     "Model comparison",
-    "Generative AI",
-    "Real-time streaming",
-    "Chat interfaces",
-    "API integration",
-    "Multi-model routing",
+    "Tracing",
+    "LLM observability",
+    "Bedrock",
+    "AgentCore",
+    "Lambda",
     "Provider fallbacks",
     "Timeouts and retries",
     "Circuit breakers",
-    "Tracing",
-    "Monitoring and alarms",
-    "Token cost",
-    "Latency",
-    "Embeddings",
-    "Vector search",
-    "Document retrieval",
-    "Prompt engineering",
-    "Prompt caching",
-    "Token budgets",
+    "Multi-model routing",
     "MCP servers",
     "Function calling",
     "Structured output",
-    "Live data tools",
+    "Prompt engineering",
+    "Context engineering",
+    "Prompt caching",
+    "Embeddings",
+    "Vector search",
+    "Human in the loop",
     "Guardrails",
     "Prompt injection defence",
-    "Human in the loop",
-    "Authorization",
+    "Authentication and authorization",
     "Data privacy",
     "System design",
-    "Microservices",
     "API design",
+    "Microservices",
     "Event-driven queues",
-    "Scalable backends",
     "Serverless",
-    "Claude Code",
-    "Custom skills",
-    "Workflow automation",
-    "Code review",
+    "Real-time streaming",
+    "Chat interfaces",
     "Automated testing",
-    "On-call support",
-    "Technical documentation",
+    "Problem discovery",
+    "Requirements gathering",
+    "Proof of concept",
+    "System integration",
+    "Production rollout",
     "Computer vision",
     "Vision language models",
     "Object detection",
     "Segmentation",
     "Federated learning",
     "Confidential computing",
-    "Intel SGX",
     "LangGraph",
     "LangChain",
     "Pydantic",
@@ -233,6 +211,7 @@
     "GitHub Actions",
     "CI/CD",
     "OpenTelemetry",
+    "Claude Code",
     "MongoDB",
     "PostgreSQL",
     "DynamoDB",
@@ -283,7 +262,7 @@ h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1}
 section{padding-block:clamp(2.4rem,5vw,4rem);border-top:2px solid var(--ink)}
 h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1.4rem}
 .sk,.st{display:grid;gap:0 4rem}.sk>li{padding-block:1.1rem 1.2rem;border-top:1px solid var(--rule)}
-h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+h3{font-size:clamp(1.55rem,2.3vw,1.85rem)}
 .s2{font-size:1.5rem;margin:2rem 0 .8rem}
 .st>li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;padding-block:.5rem;border-top:1px solid var(--rule)}.st .more{margin:0}
 .g{font-weight:700}
@@ -341,29 +320,21 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <li><h3>The same job runs twice</h3><p>A worker claims each job before it starts, so nobody pays or gets an email twice.</p><ol class="fl"><li>Message</li><li>Claim</li><li>Do the work</li><li>Mark as done</li></ol><p class="why"><a href="notes/same-message-twice.html">The same message will arrive twice</a> <span>4 min read</span></p></li>
 </ul><p class="why all"><a href="notes/">All 12 notes by topic</a></p></div></section>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
-<li><h3>AI agents</h3><ul class="more"><li>Agentic AI</li><li>Multi-agent orchestration</li><li>Planning and task handover</li><li>Long-running agents</li><li>Agent memory</li></ul></li>
-<li><h3>AI agents on AWS</h3><ul class="more"><li>Bedrock</li><li>AgentCore</li><li>Lambda</li><li>Agent authentication</li></ul></li>
+<li><h3>AI agents</h3><ul class="more"><li>Agentic AI</li><li>Generative AI</li><li>Multi-agent orchestration</li><li>Planning and task handover</li><li>Long-running agents</li><li>Agent memory</li></ul><p class="why"><a href="notes/runtime-loss.html">Why agents fail on long tasks</a></p><p class="why"><a href="notes/langgraph-state.html">Keep your LangGraph state small</a></p></li>
+<li><h3>LLM evaluation</h3><ul class="more"><li>Evals</li><li>Eval datasets</li><li>Regression testing</li><li>Replay of real runs</li><li>Model comparison</li><li>Tracing</li><li>LLM observability</li></ul><p class="why"><a href="notes/build-evals.html">Build LLM evaluations you can trust</a></p><p class="why"><a href="notes/prompt-tests.html">Test a prompt change like a code change</a></p></li>
+<li><h3>Agents in production</h3><ul class="more"><li>Bedrock</li><li>AgentCore</li><li>Lambda</li><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li><li>Multi-model routing</li></ul><p class="why"><a href="notes/agents-on-aws.html">Running an AI agent on AWS with live data</a></p><p class="why"><a href="notes/fails-halfway.html">What to do when the model fails halfway through an answer</a></p></li>
+<li><h3>Tools, context and RAG</h3><ul class="more"><li>MCP servers</li><li>Function calling</li><li>Structured output</li><li>Prompt engineering</li><li>Context engineering</li><li>Prompt caching</li><li>Embeddings</li><li>Vector search</li></ul><p class="why"><a href="notes/lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a></p><p class="why"><a href="notes/smart-context.html">Smart context beats large context</a></p></li>
+<li><h3>AI security</h3><ul class="more"><li>Human in the loop</li><li>Guardrails</li><li>Prompt injection defence</li><li>Authentication and authorization</li><li>Data privacy</li></ul><p class="why"><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></p><p class="why"><a href="notes/ask-question.html">Let the agent ask before it guesses</a></p></li>
+<li><h3>Full stack and distributed systems</h3><ul class="more"><li>System design</li><li>API design</li><li>Microservices</li><li>Event-driven queues</li><li>Serverless</li><li>Real-time streaming</li><li>Chat interfaces</li><li>Automated testing</li></ul><p class="why"><a href="notes/same-message-twice.html">The same message will arrive twice</a></p></li>
 <li><h3>Customer problem solving</h3><ul class="more"><li>Problem discovery</li><li>Requirements gathering</li><li>Proof of concept</li><li>System integration</li><li>Production rollout</li></ul></li>
-<li><h3>LLM evaluation</h3><ul class="more"><li>Evals</li><li>Eval datasets</li><li>Regression testing</li><li>Replay of real runs</li><li>Model comparison</li></ul></li>
-<li><h3>Full stack AI</h3><ul class="more"><li>Generative AI</li><li>Real-time streaming</li><li>Chat interfaces</li><li>API integration</li></ul></li>
-<li><h3>Agent reliability</h3><ul class="more"><li>Multi-model routing</li><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li></ul></li>
-<li><h3>LLM observability</h3><ul class="more"><li>Tracing</li><li>Monitoring and alarms</li><li>Token cost</li><li>Latency</li></ul></li>
-<li><h3>RAG and search</h3><ul class="more"><li>Embeddings</li><li>Vector search</li><li>Document retrieval</li></ul></li>
-<li><h3>Context engineering</h3><ul class="more"><li>Prompt engineering</li><li>Prompt caching</li><li>Token budgets</li></ul></li>
-<li><h3>Tool calling and MCP</h3><ul class="more"><li>MCP servers</li><li>Function calling</li><li>Structured output</li><li>Live data tools</li></ul></li>
-<li><h3>AI security</h3><ul class="more"><li>Guardrails</li><li>Prompt injection defence</li><li>Human in the loop</li><li>Authorization</li><li>Data privacy</li></ul></li>
-<li><h3>Distributed systems</h3><ul class="more"><li>System design</li><li>Microservices</li><li>API design</li><li>Event-driven queues</li><li>Scalable backends</li><li>Serverless</li></ul></li>
-<li><h3>AI coding agents</h3><ul class="more"><li>Claude Code</li><li>Custom skills</li><li>Workflow automation</li></ul></li>
-<li><h3>Engineering practice</h3><ul class="more"><li>Code review</li><li>Automated testing</li><li>On-call support</li><li>Technical documentation</li></ul></li>
-<li><h3>Multimodal AI</h3><ul class="more"><li>Computer vision</li><li>Vision language models</li><li>Object detection</li><li>Segmentation</li></ul></li>
-<li><h3>Machine learning</h3><ul class="more"><li>Federated learning</li><li>Confidential computing</li><li>Intel SGX</li></ul></li>
+<li><h3>Machine learning and vision</h3><ul class="more"><li>Computer vision</li><li>Vision language models</li><li>Object detection</li><li>Segmentation</li><li>Federated learning</li><li>Confidential computing</li></ul></li>
 </ul><h2 class="s2">Tools</h2><ul class="st">
 <li><span class="g">AI frameworks</span><ul class="more"><li>LangGraph</li><li>LangChain</li><li>Pydantic</li><li>PyTorch</li></ul></li>
 <li><span class="g">Models</span><ul class="more"><li>Claude</li><li>GPT</li><li>Gemini</li><li>Vertex AI</li></ul></li>
 <li><span class="g">Languages</span><ul class="more"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>Solidity</li></ul></li>
 <li><span class="g">Backend</span><ul class="more"><li>FastAPI</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>REST</li><li>GraphQL</li><li>OpenAPI</li><li>Server-sent events</li></ul></li>
 <li><span class="g">AWS</span><ul class="more"><li>S3</li><li>SQS</li><li>SNS</li><li>CDK</li><li>CloudWatch</li><li>IAM</li></ul></li>
-<li><span class="g">DevOps</span><ul class="more"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>CI/CD</li><li>OpenTelemetry</li></ul></li>
+<li><span class="g">DevOps</span><ul class="more"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>CI/CD</li><li>OpenTelemetry</li><li>Claude Code</li></ul></li>
 <li><span class="g">Data</span><ul class="more"><li>MongoDB</li><li>PostgreSQL</li><li>DynamoDB</li><li>Redis</li><li>pgvector</li><li>Pinecone</li><li>Pandas</li><li>NumPy</li></ul></li>
 <li><span class="g">Web</span><ul class="more"><li>React</li><li>Next.js</li><li>Vue.js</li><li>Vite</li><li>Material UI</li><li>React Query</li></ul></li>
 <li><span class="g">Testing</span><ul class="more"><li>pytest</li><li>Jest</li><li>Cypress</li><li>Testing Library</li></ul></li>
