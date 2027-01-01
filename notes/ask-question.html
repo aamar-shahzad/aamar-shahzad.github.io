@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=6a83532b">
+<link rel="stylesheet" href="note.css?v=00639772">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Let the agent ask before it guesses", "description": "A tool that pauses the agent, shows a short form and carries on with the answer.", "url": "https://aamar-shahzad.github.io/notes/ask-question.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/ask-question.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -32,65 +32,97 @@
 <div class="short"><p>In short</p><ul><li>A vague request can mean many things. A model that cannot ask will guess, often without saying so.</li><li>A small form with two or three choices settles it in seconds.</li><li>The agent saves its state and stops while it waits, so the user can answer tomorrow.</li></ul></div>
 
 <p>"Make me a report." For which dates? Which stores? A model that cannot ask will pick something, and it will not always say so. The user waits, gets the wrong report and starts again.</p>
-<p>Asking in the chat helps, but free text brings its own trouble. So I built a tool that lets the agent ask with a small form, as middleware for LangChain agents. I <a href="https://github.com/langchain-ai/langchain/issues/38768">proposed it to LangChain</a>. The proposal is still open, and <a href="https://github.com/aamar-shahzad/langchain/blob/feat/ask-question-middleware/libs/langchain_v1/langchain/agents/middleware/ask_question.py">the code</a> is public on my copy of the project.</p>
 <h2 id="what-the-user-sees">What the user sees</h2>
 <p>Try it. This is a small chat with the tool built in:</p>
 <figure class="dg" id="chat-still"><div class="ask" role="img" aria-label="Example form with two questions. Which date range: last 7 days, last 30 days or custom. What should the report show: sales, refunds and profit, with up to two choices."><p class="zt">Two questions before I start</p><p>The report runs for all stores, so the range matters.</p><p class="q">Which date range?</p><ul><li class="on">Last 7 days</li><li>Last 30 days</li><li>Other, describe it</li></ul><p class="q">What should it show? <span>up to 2</span></p><ul class="m"><li class="on">Sales</li><li class="on">Refunds</li><li>Profit</li></ul><p class="bt">Start the report</p></div><figcaption>The agent wrote the questions and the choices. The app only draws them.</figcaption></figure>
-<figure class="wide chat" id="chat" hidden><div class="two"><div class="win-c"><div class="top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10"/><path d="M10 25v-6M18 25V11M26 25v-9"/></svg><div><strong>Report assistant</strong><span class="st-t">Ready</span></div><button type="button" data-again>Start again</button></div><div class="log" role="log" aria-label="Chat with a made-up report assistant" tabindex="0"></div><form class="say"><p class="box">Make me a report</p><button type="submit">Send</button></form></div><div class="beh"><fieldset><legend>The agent</legend><div class="chips n2"><label><input type="radio" name="tool" value="1" checked><span>can ask</span></label><label><input type="radio" name="tool" value="0"><span>cannot ask</span></label></div></fieldset><p class="bt-t">Behind the chat</p><ol></ol></div></div><figcaption>Send the message and answer the questions, then try the agent that cannot ask. The app, the dates and the numbers are made up, and no model runs on this page.</figcaption></figure>
+<figure class="wide chat" id="chat" hidden><div class="two"><div class="win-c"><div class="top"><strong>Report assistant</strong><button type="button" data-again>New chat</button></div><div class="log" role="log" aria-label="Chat with a made-up report assistant" tabindex="0"></div><div class="dock"></div><form class="say"><p class="box"></p><button type="submit" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button></form></div><div class="beh"><fieldset><legend>The agent</legend><div class="chips n2"><label><input type="radio" name="tool" value="1" checked><span>can ask</span></label><label><input type="radio" name="tool" value="0"><span>cannot ask</span></label></div></fieldset><p class="bt-t">Behind the chat</p><ol></ol></div></div><figcaption>Send the message and answer the questions, then try the agent that cannot ask. The app, the dates and the numbers are made up, and no model runs on this page.</figcaption></figure>
 <script>
 (function () {
-  var root = document.getElementById('chat'), log = root.querySelector('.log'), say = root.querySelector('.say'), list = root.querySelector('.beh ol'), box = say.querySelector('.box'), state = root.querySelector('.st-t'), send = say.querySelector('button');
+  var root = document.getElementById('chat'), log = root.querySelector('.log'), dock = root.querySelector('.dock'), say = root.querySelector('.say'), list = root.querySelector('.beh ol'), box = say.querySelector('.box'), send = say.querySelector('button');
   document.getElementById('chat-still').hidden = true; root.hidden = false;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, run = 0;
   var WITH = [['The model reads the message', 'The dates and the content are missing.'], ['It calls the tool', 'AskQuestion with 2 questions'], ['The agent saves its state and stops', 'Nothing runs while the user thinks.'], ['The answers come back as ids', ''], ['The agent goes on', 'It makes one report, the right one.']];
   var WITHOUT = [['The model reads the message', 'The dates and the content are missing.'], ['It guesses', 'dates: last year, show: profit'], ['The user corrects it', 'The dates are right now, the content is not.'], ['The user corrects it again', 'Third run for one report.']];
-  var NUM = { Sales: [12480, 53100], Refunds: [310, 1420], Profit: [3900, 16800] };
+  var NUM = {
+    week: { Sales: [1620, 1480, 1710, 1850, 2040, 2210, 1570], Refunds: [40, 25, 60, 30, 55, 70, 30], Profit: [500, 460, 540, 580, 640, 690, 490] },
+    month: { Sales: [8200, 8600, 8400, 9100, 9500, 9300], Refunds: [210, 260, 190, 280, 250, 230], Profit: [2600, 2700, 2650, 2900, 3050, 2900] },
+    year: { Profit: [15200, 14900, 16100, 16400, 16800, 17500, 17900, 17200, 17000, 16600, 17300, 18100] }
+  };
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
-  function put(n) { log.appendChild(n); log.scrollTop = log.scrollHeight; return n; }
+  function down() { log.scrollTop = log.scrollHeight; }
+  function put(n) { log.appendChild(n); down(); return n; }
   function user(t) { put(el('p', 'me-b', t)); }
-  function bot(t) { return put(el('p', 'ag-b', t)); }
   function steps(all) { list.textContent = ''; all.forEach(function (s) { var li = el('li'); li.appendChild(el('strong', '', s[0])); li.appendChild(el('span', '', s[1])); list.appendChild(li); }); }
   function at(k, note) { [].forEach.call(list.children, function (li, i) { li.className = i < k ? 'past' : i === k ? 'now' : ''; if (i === k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); if (note) list.children[k].querySelector('span').textContent = note; }
-  function status(t, c) { state.textContent = t; state.className = 'st-t ' + (c || ''); }
-  function wait(ms, then) { status('Working', 'busy'); var me = run, dots = put(el('p', 'ag-b dots')); dots.innerHTML = '<i></i><i></i><i></i>'; dots.setAttribute('aria-hidden', 'true'); setTimeout(function () { dots.remove(); if (me === run) then(); }, calm ? 0 : ms); }
-  function report(title, names, k, ok) {
-    var c = el('div', 'ag-b rep'); c.appendChild(el('strong', '', title));
-    var top = Math.max.apply(null, names.map(function (n) { return NUM[n][k]; }));
-    names.forEach(function (n) { var r = el('p'); r.appendChild(el('span', '', n)); r.appendChild(el('b', '', '$' + NUM[n][k].toLocaleString('en-US'))); var bar = el('i'); bar.style.width = Math.max(2, NUM[n][k] / top * 100) + '%'; var hold = el('span', 'hold'); hold.appendChild(bar); r.appendChild(hold); c.appendChild(r); });
-    put(c); status(ok ? 'Done' : 'Ready');
+  function later(ms, then) { var me = run; setTimeout(function () { if (me === run) then(); }, calm ? 0 : ms); }
+  // a line for work in progress; it stays as a record of what was done
+  function work(doing, done, ms, then) { var w = put(el('p', 'work busy', doing)); later(ms, function () { w.className = 'work'; w.textContent = done; then(w); }); }
+  // the answer appears word by word
+  function write(text, then) {
+    var p = put(el('p', 'ag')), all = text.split(' '), i = 0, me = run;
+    if (calm) { p.textContent = text; then(); return; }
+    log.setAttribute('aria-busy', 'true');
+    (function next() { if (me !== run) return; p.textContent = all.slice(0, ++i).join(' '); down(); if (i < all.length) setTimeout(next, 45); else { log.removeAttribute('aria-busy'); then(); } })();
   }
-  function talk(text, on) { box.textContent = text || 'The example ends here'; send.disabled = !text; say.onsubmit = function (e) { e.preventDefault(); if (!text) return; send.disabled = true; box.textContent = ''; var h = log.querySelector('.hint'); if (h) h.remove(); user(text); on(); }; }
-  function askForm() {
-    at(2); status('Waiting for you', 'hold-on');
-    var f = el('form', 'ag-b card');
-    f.innerHTML = '<p class="hd" tabindex="-1">Two questions before I start</p><fieldset><legend>Which dates?</legend>' + ['Last 7 days', 'Last 30 days', 'Other'].map(function (t, i) { return '<label><input type="radio" name="when" value="' + i + '"><span>' + t + '</span></label>'; }).join('') + '<input class="oth" type="text" maxlength="40" aria-label="Describe the dates" placeholder="such as March" hidden></fieldset><fieldset><legend>What should it show? <small>up to 2</small></legend>' + ['Sales', 'Refunds', 'Profit'].map(function (t) { return '<label><input type="checkbox" name="show" value="' + t + '"><span>' + t + '</span></label>'; }).join('') + '</fieldset><button type="submit" disabled>Start the report</button>';
-    put(f); f.querySelector('.hd').focus({ preventScroll: true });
-    var other = f.querySelector('.oth'), go = f.querySelector('button');
-    function read() { var w = f.querySelector('[name=when]:checked'); return { when: w ? +w.value : -1, show: [].map.call(f.querySelectorAll('[name=show]:checked'), function (x) { return x.value; }) }; }
-    f.oninput = function () {
-      var a = read(); other.hidden = a.when !== 2;
-      [].forEach.call(f.querySelectorAll('[name=show]'), function (x) { x.disabled = !x.checked && a.show.length === 2; });
-      go.disabled = a.when < 0 || !a.show.length || (a.when === 2 && !other.value.trim());
-      log.scrollTop = log.scrollHeight;
-    };
-    f.onsubmit = function (e) {
-      e.preventDefault(); var a = read(), when = a.when === 2 ? other.value.trim() : ['Last 7 days', 'Last 30 days'][a.when];
-      var done = el('div', 'ag-b sum'); [['Dates', when], ['Content', a.show.join(', ')]].forEach(function (r) { var l = el('p'); l.appendChild(el('span', '', r[0])); l.appendChild(el('strong', '', r[1])); done.appendChild(l); }); f.replaceWith(done);
-      at(3, 'dates: ' + (a.when === 2 ? 'other, "' + when + '"' : ['7d', '30d'][a.when]) + ', show: ' + a.show.join(', ').toLowerCase());
-      log.focus({ preventScroll: true });
-      wait(1300, function () { at(4); report(when, a.show, a.when === 1 ? 1 : 0, true); talk(''); });
-    };
+  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function report(names, set) {
+    var c = el('div', 'rep');
+    names.forEach(function (n) {
+      var v = NUM[set][n], top = Math.max.apply(null, v), d = el('div'), bars = el('div', 'bars'); bars.setAttribute('aria-hidden', 'true');
+      d.appendChild(el('span', '', n)); d.appendChild(el('strong', '', money(v.reduce(function (a, b) { return a + b; }))));
+      v.forEach(function (x, i) { var b = el('i'); b.style.height = x / top * 100 + '%'; b.style.animationDelay = i * 40 + 'ms'; bars.appendChild(b); });
+      d.appendChild(bars); c.appendChild(d);
+    });
+    put(c);
+  }
+  function talk(text, on) {
+    box.textContent = text || 'The example ends here'; box.className = 'box' + (text ? '' : ' none'); send.disabled = !text;
+    say.onsubmit = function (e) { e.preventDefault(); if (!text || send.disabled) return; send.disabled = true; box.textContent = 'Reply to the assistant'; box.className = 'box none'; var h = log.querySelector('.hello'); if (h) h.remove(); user(text); log.focus({ preventScroll: true }); on(); };
+  }
+  // the two questions take the place of the message box until they are answered
+  function ask(done) {
+    var a = { when: '', id: '', show: [] };
+    say.hidden = true;
+    function panel(n, title, hint) {
+      dock.textContent = ''; var f = el('form', 'q'), head = el('div', 'q-h'), h = el('p', 'q-t', title); h.tabIndex = -1; h.id = 'chat-q';
+      if (hint) h.appendChild(el('small', '', hint)); head.appendChild(h); head.appendChild(el('span', '', n + ' of 2')); f.appendChild(head); f.setAttribute('aria-labelledby', 'chat-q'); f.onsubmit = function (e) { e.preventDefault(); };
+      dock.appendChild(f); h.focus({ preventScroll: true }); down(); return f;
+    }
+    function option(title, text) { var b = el('button', 'opt'); b.type = 'button'; b.appendChild(el('strong', '', title)); b.appendChild(el('span', '', text)); return b; }
+    function dates() {
+      var f = panel(1, 'Which dates?');
+      [['Last 7 days', 'How it is going now', '7d'], ['Last 30 days', 'Long enough to see a trend', '30d']].forEach(function (o) { var b = option(o[0], o[1]); b.setAttribute('aria-pressed', String(a.id === o[2])); b.onclick = function () { a.when = o[0]; a.id = o[2]; content(); }; f.appendChild(b); });
+      var row = el('div', 'free'), t = el('input'), go = el('button', 'next', 'Next'); t.type = 'text'; t.maxLength = 40; t.placeholder = 'Other, like March'; t.setAttribute('aria-label', 'Other dates'); if (a.id === 'other') t.value = a.when;
+      go.type = 'submit'; go.disabled = !t.value.trim(); t.oninput = function () { go.disabled = !t.value.trim(); };
+      f.onsubmit = function (e) { e.preventDefault(); if (!t.value.trim()) return; a.when = t.value.trim(); a.id = 'other'; content(); };
+      row.appendChild(t); row.appendChild(go); f.appendChild(row);
+    }
+    function content() {
+      var f = panel(2, 'What should it show?', 'Choose one or two'), all = [], go = el('button', 'next', 'Make the report'), back = el('button', 'back', 'Back');
+      function paint() { all.forEach(function (b) { var on = a.show.indexOf(b.name) >= 0; b.setAttribute('aria-pressed', String(on)); b.disabled = !on && a.show.length === 2; }); go.disabled = !a.show.length; }
+      [['Sales', 'What customers paid'], ['Refunds', 'What went back to them'], ['Profit', 'What is left after costs']].forEach(function (o) { var b = option(o[0], o[1]); b.name = o[0]; b.onclick = function () { var i = a.show.indexOf(o[0]); if (i >= 0) a.show.splice(i, 1); else a.show.push(o[0]); paint(); }; all.push(b); f.appendChild(b); });
+      var row = el('div', 'end'); back.type = 'button'; back.onclick = dates; go.type = 'submit'; row.appendChild(back); row.appendChild(go); f.appendChild(row); paint();
+      f.onsubmit = function (e) { e.preventDefault(); if (!a.show.length) return; a.show = ['Sales', 'Refunds', 'Profit'].filter(function (x) { return a.show.indexOf(x) >= 0; }); dock.textContent = ''; say.hidden = false; log.focus({ preventScroll: true }); done(a); };
+    }
+    dates();
   }
   function start() {
-    run++; status('Ready'); log.textContent = ''; log.appendChild(el('p', 'hint', 'Press Send to begin')); var ask = root.querySelector('[name=tool]:checked').value === '1';
-    steps(ask ? WITH : WITHOUT); at(-1);
+    run++; log.textContent = ''; dock.textContent = ''; say.hidden = false; log.removeAttribute('aria-busy');
+    var can = root.querySelector('[name=tool]:checked').value === '1';
+    steps(can ? WITH : WITHOUT); at(-1);
+    log.appendChild(el('p', 'hello', 'What do you want to know?'));
     talk('Make me a report', function () {
-      at(0); log.focus({ preventScroll: true });
-      wait(900, function () {
-        if (ask) { at(1); wait(800, askForm); return; }
-        at(1); report('Profit, last year', ['Profit'], 1);
-        talk('No, I meant the last 7 days', function () { at(2); wait(1100, function () { report('Profit, last 7 days', ['Profit'], 0);
-          talk('Sales and refunds, not profit', function () { at(3); wait(1100, function () { report('Last 7 days', ['Sales', 'Refunds'], 0, true); talk(''); }); }); }); });
+      at(0);
+      work('Thinking', 'Read your message', 900, function () {
+        at(1);
+        if (can) { write('I can do that. Two quick questions first, so that you get the right one.', function () { later(300, function () { at(2); ask(function (a) {
+          var sum = el('dl', 'sum'); [['Dates', a.when], ['Content', a.show.join(' and ')]].forEach(function (r) { var d = el('div'); d.appendChild(el('dt', '', r[0])); d.appendChild(el('dd', '', r[1])); sum.appendChild(d); }); put(sum);
+          at(3, 'dates: ' + (a.id === 'other' ? 'other, "' + a.when + '"' : a.id) + ', show: ' + a.show.join(', ').toLowerCase());
+          work('Making the report', 'Made the report', 1300, function () { at(4); write('Here is your report with ' + a.show.join(' and ').toLowerCase() + '.', function () { report(a.show, a.id === '7d' ? 'week' : 'month'); talk(''); }); });
+        }); }); }); return; }
+        work('Making the report', 'Made the report', 900, function () { write('Here is your profit for the last year.', function () { report(['Profit'], 'year');
+          talk('No, I meant the last 7 days', function () { at(2); work('Making the report', 'Made the report again', 1100, function () { write('Here is your profit for the last 7 days.', function () { report(['Profit'], 'week');
+            talk('Sales and refunds, not profit', function () { at(3); work('Making the report', 'Made the report a third time', 1100, function () { write('Here are sales and refunds for the last 7 days.', function () { report(['Sales', 'Refunds'], 'week'); talk(''); }); }); }); }); }); }); }); });
       });
     });
   }
@@ -99,6 +131,7 @@
   start();
 })();
 </script>
+<p>Asking in the chat helps, but free text brings its own trouble. So I built a tool that lets the agent ask with a small form, as middleware for LangChain agents. I <a href="https://github.com/langchain-ai/langchain/issues/38768">proposed it to LangChain</a>. The proposal is still open, and <a href="https://github.com/aamar-shahzad/langchain/blob/feat/ask-question-middleware/libs/langchain_v1/langchain/agents/middleware/ask_question.py">the code</a> is public on my copy of the project.</p>
 <div class="tw"><table><thead><tr><th></th><th>The agent guesses</th><th>Asks in the chat</th><th>Asks with a form</th></tr></thead><tbody><tr><td>Effort for the user</td><td>None, until it is wrong</td><td>Reads and types</td><td>Two taps</td></tr><tr><td>The answer</td><td>There is none</td><td>Any text, such as &quot;the usual&quot;</td><td>One of the choices, by its id</td></tr><tr><td>Several questions</td><td></td><td>Users answer the first one</td><td>All in one step</td></tr><tr><td>The app can check it</td><td>No</td><td>No</td><td>Yes</td></tr></tbody></table></div>
 <h2 id="one-vague-sentence-27-reports">One vague sentence, 27 reports</h2>
 <p>"Make me a report" leaves three things open: the dates, the stores and the content. Say each has three sensible choices. Then there are 3 × 3 × 3 results, and the user has one of them in mind. Pick the report you want, or let the agent guess:</p>
