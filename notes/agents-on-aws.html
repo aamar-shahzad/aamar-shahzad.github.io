@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=00639772">
+<link rel="stylesheet" href="note.css?v=0fa67da3">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Running an AI agent on AWS with live data", "description": "Where the agent should run, how it knows the user, and how existing APIs become its tools.", "url": "https://aamar-shahzad.github.io/notes/agents-on-aws.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/agents-on-aws.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -27,7 +27,7 @@
 <main id="main">
 <article>
 <h1>Running an AI agent on AWS with live data</h1>
-<p class="meta">5 min read</p>
+<p class="meta">6 min read</p>
 <img class="cover" src="../media/agents-on-aws.svg" width="1200" height="480" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#the-path-of-one-question">The path of one question</a></li><li><a href="#lambda-or-agentcore">Lambda or AgentCore</a></li><li><a href="#how-to-move-from-lambda-to-agentcore">How to move from Lambda to AgentCore</a></li><li><a href="#turn-what-you-have-into-tools">Turn what you have into tools</a></li><li><a href="#where-the-waiting-time-and-the-cost-go">Where the waiting time and the cost go</a></li><li><a href="#the-answer-that-appears-twice">The answer that appears twice</a></li><li><a href="#when-it-is-slow-or-wrong">When it is slow or wrong</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
@@ -41,8 +41,8 @@
 <p>Choose where three things are kept, then end the session:</p>
 <figure class="wide play" id="lab-session" hidden></figure>
 <h2 id="lambda-or-agentcore">Lambda or AgentCore</h2>
-<div class="tw"><table><thead><tr><th></th><th>Lambda</th><th>AgentCore Runtime</th></tr></thead><tbody><tr><td>Good for</td><td>Short, separate jobs and tools</td><td>Conversations and long tasks</td></tr><tr><td>Longest run</td><td>30 minutes</td><td>15 minutes for a normal request, 60 for a stream, 8 hours for a background job on a microVM</td></tr><tr><td>Between messages</td><td>No session of its own</td><td>Session stays in its own microVM until it ends</td></tr><tr><td>User sign-in</td><td>You check it, or API Gateway does</td><td>Can check the token before your code runs</td></tr></tbody></table></div>
-<p>These are the standard limits in the AWS documentation. They change, so check them before you design around them.</p>
+<div class="tw"><table><thead><tr><th></th><th>Lambda</th><th>AgentCore Runtime</th></tr></thead><tbody><tr><td>Good for</td><td>Short, separate jobs and tools</td><td>Conversations and long tasks</td></tr><tr><td>Longest run</td><td>30 minutes for a normal function. A durable function can run for up to a year, in steps</td><td>15 minutes for a normal request, 60 for a stream, 8 hours for a background job on a microVM</td></tr><tr><td>Between messages</td><td>No session of its own</td><td>Session stays in its own microVM until it ends</td></tr><tr><td>User sign-in</td><td>You check it, or API Gateway does</td><td>Can check the token before your code runs</td></tr></tbody></table></div>
+<p>This compares normal Lambda functions. Lambda MicroVMs are a separate option that keeps its state for up to 8 hours. These are the standard limits in the AWS documentation. They change, so check them before you design around them.</p>
 <p>I like to use both: the agent on AgentCore, its tools on Lambda. Even with a session, save the conversation outside it. A microVM and everything in its memory go away when the session ends.</p>
 <h2 id="how-to-move-from-lambda-to-agentcore">How to move from Lambda to AgentCore</h2>
 <p>The move is small if the agent does not know where it runs. Keep three layers apart from the first day:</p>

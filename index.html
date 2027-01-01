@@ -130,7 +130,7 @@
     "Agentic AI",
     "Generative AI",
     "Multi-agent orchestration",
-    "Planning and task handover",
+    "Planning and agent handoffs",
     "Long-running agents",
     "Agent memory",
     "Evals",
@@ -183,6 +183,7 @@
     "LangChain",
     "Pydantic",
     "PyTorch",
+    "Claude Code",
     "Claude",
     "GPT",
     "Gemini",
@@ -212,7 +213,6 @@
     "GitHub Actions",
     "CI/CD",
     "OpenTelemetry",
-    "Claude Code",
     "MongoDB",
     "PostgreSQL",
     "DynamoDB",
@@ -314,14 +314,14 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <li><h3>The agent guesses what you meant</h3><p>It stops, shows a short form with choices and carries on with the answer.</p><ol class="fl"><li>Unclear request</li><li>Short form</li><li>Saved state</li><li>Answer</li><li>Continue</li></ol><p class="why"><a href="notes/ask-question.html">Let the agent ask before it guesses</a> <span>9 min read</span></p></li>
 <li><h3>Nobody can say what the agent did</h3><p>Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.</p><ol class="fl"><li>Run</li><li>Record</li><li>Replay</li><li>Find the step</li><li>Fix</li></ol><p class="why"><a href="notes/build-evals.html">Build LLM evaluations you can trust</a> <span>6 min read</span></p></li>
 <li><h3>The AI cannot use the systems you already have</h3><p>I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.</p><ol class="fl"><li>Existing function</li><li>Thin wrapper</li><li>Agent tool</li><li>Live answer</li></ol><p class="why"><a href="notes/lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a> <span>6 min read</span></p></li>
-<li><h3>The agent must serve many users</h3><p>I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.</p><ol class="fl"><li>App</li><li>Sign-in check</li><li>Own session</li><li>Streamed answer</li></ol><p class="why"><a href="notes/agents-on-aws.html">Running an AI agent on AWS with live data</a> <span>5 min read</span></p></li>
+<li><h3>The agent must serve many users</h3><p>I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.</p><ol class="fl"><li>App</li><li>Sign-in check</li><li>Own session</li><li>Streamed answer</li></ol><p class="why"><a href="notes/agents-on-aws.html">Running an AI agent on AWS with live data</a> <span>6 min read</span></p></li>
 <li><h3>The model bill is too high</h3><p>I keep large data out of the model, cache what repeats and send easy work to cheaper models.</p><ol class="fl"><li>Large result</li><li>Saved to a file</li><li>One line in context</li><li>Smaller bill</li></ol><p class="why"><a href="notes/smart-context.html">Smart context beats large context</a> <span>6 min read</span></p><p class="why"><a href="notes/langgraph-state.html">Keep your LangGraph state small</a> <span>5 min read</span></p></li>
 <li><h3>The agent could show private data</h3><p>Code checks permission with the signed-in user. The model never decides who is asking.</p><ol class="fl"><li>Signed-in user</li><li>Permission check</li><li>Only their data</li><li>Answer</li></ol><p class="why"><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a> <span>4 min read</span></p></li>
-<li><h3>The agent gets stuck on long tasks</h3><p>Clear errors, a retry that learns something new, and a rule for when to stop.</p><ol class="fl"><li>Try</li><li>Read the error</li><li>Change the plan</li><li>Try again or ask</li></ol><p class="why"><a href="notes/runtime-loss.html">Why agents fail on long tasks</a> <span>4 min read</span></p></li>
+<li><h3>The agent gets stuck on long tasks</h3><p>Clear errors, retries that use what the error says, and a rule for when to stop.</p><ol class="fl"><li>Try</li><li>Read the error</li><li>Change the plan</li><li>Try again or ask</li></ol><p class="why"><a href="notes/runtime-loss.html">Why agents fail on long tasks</a> <span>4 min read</span></p></li>
 <li><h3>The same job runs twice</h3><p>A worker claims each job before it starts, so nobody pays or gets an email twice.</p><ol class="fl"><li>Message</li><li>Claim</li><li>Do the work</li><li>Mark as done</li></ol><p class="why"><a href="notes/same-message-twice.html">The same message will arrive twice</a> <span>4 min read</span></p></li>
 </ul><p class="why all"><a href="notes/">All 14 notes by topic</a></p></div></section>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
-<li><h3>AI agents</h3><ul class="more"><li>Agentic AI</li><li>Generative AI</li><li>Multi-agent orchestration</li><li>Planning and task handover</li><li>Long-running agents</li><li>Agent memory</li></ul><div><p class="why"><a href="notes/runtime-loss.html">Why agents fail on long tasks</a></p><p class="why"><a href="notes/langgraph-state.html">Keep your LangGraph state small</a></p></div></li>
+<li><h3>AI agents</h3><ul class="more"><li>Agentic AI</li><li>Generative AI</li><li>Multi-agent orchestration</li><li>Planning and agent handoffs</li><li>Long-running agents</li><li>Agent memory</li></ul><div><p class="why"><a href="notes/runtime-loss.html">Why agents fail on long tasks</a></p><p class="why"><a href="notes/langgraph-state.html">Keep your LangGraph state small</a></p></div></li>
 <li><h3>LLM evaluation</h3><ul class="more"><li>Evals</li><li>Eval datasets</li><li>Regression testing</li><li>Replay of real runs</li><li>Model comparison</li><li>Tracing</li><li>LLM observability</li></ul><div><p class="why"><a href="notes/build-evals.html">Build LLM evaluations you can trust</a></p><p class="why"><a href="notes/prompt-tests.html">Test a prompt change like a code change</a></p></div></li>
 <li><h3>Agents in production</h3><ul class="more"><li>Bedrock</li><li>AgentCore</li><li>Lambda</li><li>Provider fallbacks</li><li>Timeouts and retries</li><li>Circuit breakers</li><li>Multi-model routing</li></ul><div><p class="why"><a href="notes/agents-on-aws.html">Running an AI agent on AWS with live data</a></p><p class="why"><a href="notes/fails-halfway.html">What to do when the model fails halfway through an answer</a></p></div></li>
 <li><h3>Tools, context and RAG</h3><ul class="more"><li>MCP servers</li><li>Function calling</li><li>Structured output</li><li>Prompt engineering</li><li>Context engineering</li><li>Prompt caching</li><li>Embeddings</li><li>Vector search</li></ul><div><p class="why"><a href="notes/lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a></p><p class="why"><a href="notes/smart-context.html">Smart context beats large context</a></p></div></li>
@@ -330,12 +330,12 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <li><h3>Customer problem solving</h3><ul class="more"><li>Problem discovery</li><li>Requirements gathering</li><li>Proof of concept</li><li>System integration</li><li>Production rollout</li></ul><div><p class="why"><a href="notes/first-questions.html">Questions to ask before you build an agent</a></p></div></li>
 <li><h3>Machine learning and vision</h3><ul class="more"><li>Computer vision</li><li>Vision language models</li><li>Object detection</li><li>Segmentation</li><li>Federated learning</li><li>Confidential computing</li></ul><div><p class="why"><a href="#experience">Federated learning research</a></p></div></li>
 </ul><h2 class="s2">Tools</h2><ul class="st">
-<li><span class="g">AI frameworks</span><ul class="more"><li>LangGraph</li><li>LangChain</li><li>Pydantic</li><li>PyTorch</li></ul></li>
+<li><span class="g">AI frameworks</span><ul class="more"><li>LangGraph</li><li>LangChain</li><li>Pydantic</li><li>PyTorch</li><li>Claude Code</li></ul></li>
 <li><span class="g">Models</span><ul class="more"><li>Claude</li><li>GPT</li><li>Gemini</li><li>Vertex AI</li></ul></li>
 <li><span class="g">Languages</span><ul class="more"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>Solidity</li></ul></li>
 <li><span class="g">Backend</span><ul class="more"><li>FastAPI</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>REST</li><li>GraphQL</li><li>OpenAPI</li><li>Server-sent events</li></ul></li>
 <li><span class="g">AWS</span><ul class="more"><li>S3</li><li>SQS</li><li>SNS</li><li>CDK</li><li>CloudWatch</li><li>IAM</li></ul></li>
-<li><span class="g">DevOps</span><ul class="more"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>CI/CD</li><li>OpenTelemetry</li><li>Claude Code</li></ul></li>
+<li><span class="g">DevOps</span><ul class="more"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>CI/CD</li><li>OpenTelemetry</li></ul></li>
 <li><span class="g">Data</span><ul class="more"><li>MongoDB</li><li>PostgreSQL</li><li>DynamoDB</li><li>Redis</li><li>pgvector</li><li>Pinecone</li><li>Pandas</li><li>NumPy</li></ul></li>
 <li><span class="g">Web</span><ul class="more"><li>React</li><li>Next.js</li><li>Vue.js</li><li>Vite</li><li>Material UI</li><li>React Query</li></ul></li>
 <li><span class="g">Testing</span><ul class="more"><li>pytest</li><li>Jest</li><li>Cypress</li><li>Testing Library</li></ul></li>
@@ -343,7 +343,7 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 </ul></div></section>
 <section id="experience"><div class="wrap"><h2>Experience</h2><ul class="job">
 <li><div><h3>Senior Software Developer</h3><p>Edge Signal, Ottawa</p><p class="y">Mar 2025 to now</p></div><ul class="did"><li>Built the company&#x27;s first AI agents on AWS Lambda, then moved them to Bedrock AgentCore, with live data through tools</li><li>Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers</li><li>Built evaluation tools and a replayable record of each AI run, which the team uses to improve results</li><li>Cut model cost by about 40% with prompt caching and by picking the model for each task</li><li>Add human approval, access control and security scans to AI systems</li></ul></li>
-<li><div><h3>Research Assistant</h3><p>T-RIZE Lab, École de technologie supérieure, Montreal</p><p class="y">Jan 2023 to Dec 2024</p></div><ul class="did"><li>Researched federated learning that keeps each party&#x27;s data private, using Intel SGX</li><li>Built prototypes with PyTorch and Docker, and published and presented the work</li></ul></li>
+<li><div><h3>Research Assistant</h3><p>T-RIZE Lab, École de technologie supérieure, Montreal</p><p class="y">Jan 2023 to Dec 2024</p></div><ul class="did"><li>Researched federated learning that keeps each party&#x27;s data private, using Intel SGX, a protected area inside the processor</li><li>Built prototypes with PyTorch and Docker, and published and presented the work</li></ul></li>
 <li><div><h3>Software Engineer</h3><p>BCDapps, Islamabad</p><p class="y">Apr 2022 to Jan 2023</p></div><ul class="did"><li>Built and shipped web applications with Node.js, GraphQL and TypeScript</li></ul></li>
 <li><div><h3>Software Engineer</h3><p>01 Hire, Islamabad</p><p class="y">Jun 2021 to Mar 2022</p></div><ul class="did"><li>Developed Node.js backend services, connected outside APIs and deployed to AWS</li></ul></li>
 <li><div><h3>Junior Software Developer</h3><p>Business Incubation Centre, Islamabad</p><p class="y">2018 to 2020</p></div></li>

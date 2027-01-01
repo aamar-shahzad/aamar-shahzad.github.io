@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=00639772">
+<link rel="stylesheet" href="note.css?v=0fa67da3">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Smart context beats large context", "description": "Every model call sends the whole conversation again. What you keep in it decides the cost.", "url": "https://aamar-shahzad.github.io/notes/smart-context.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/smart-context.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -62,7 +62,7 @@
 <h2 id="a-cache-that-costs-more-than-no-cache">A cache that costs more than no cache</h2>
 <p>A cache can also be switched on and still save nothing. Take a made-up library assistant. Its instructions and tools are 6,000 tokens and never change. Then come 800 tokens with the current time and the question. Where you set the cache marker decides the bill for 200 requests:</p>
 <div class="tw"><table><thead><tr><th>Cache marker</th><th>Billed like this many input tokens</th></tr></thead><tbody><tr><td>None</td><td>1,360,000</td></tr><tr><td>After the time and the question</td><td>1,700,000</td></tr><tr><td>After the stable part</td><td>286,900</td></tr></tbody></table></div>
-<p>In the second row, the cached text contains the time, so it is never the same twice. Every request pays to write a cache that nobody reads. Nothing looks broken, only the bill. The sum assumes that writing costs 1.25 times the normal price and reading 0.1 times, and that requests come often enough to keep the cache alive. Prices differ by model. The code is in <a href="tests.py">tests.py</a>.</p>
+<p>In the second row, the cached text contains the time, so it is never the same twice. Every request pays to write a cache that nobody reads. Nothing looks broken, only the bill. The sum assumes that writing costs 1.25 times the normal price and reading 0.1 times, and that requests come often enough to keep the cache alive. Prices differ by model, and on some newer ones reading is cheaper still. The code is in <a href="tests.py">tests.py</a>.</p>
 <p><strong>How to notice it:</strong> log the cached tokens that were read and written for each call. If you see writes but no reads, move the marker up. Some libraries set the marker for you, so check where they put it.</p>
 <h2 id="give-each-part-a-budget">Give each part a budget</h2>
 <p>Without a budget the window fills with whatever came last. This is an example for a window that I want to keep to 40,000 tokens. The numbers are a place to start, not a rule:</p>

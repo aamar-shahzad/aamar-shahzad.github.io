@@ -18,7 +18,7 @@
         "Agentic AI",
         "Generative AI",
         "Multi-agent orchestration",
-        "Planning and task handover",
+        "Planning and agent handoffs",
         "Long-running agents",
         "Agent memory"
       ],
@@ -143,7 +143,8 @@
         "LangGraph",
         "LangChain",
         "Pydantic",
-        "PyTorch"
+        "PyTorch",
+        "Claude Code"
       ]
     },
     {
@@ -197,8 +198,7 @@
         "Git",
         "GitHub Actions",
         "CI/CD",
-        "OpenTelemetry",
-        "Claude Code"
+        "OpenTelemetry"
       ]
     },
     {
@@ -362,7 +362,7 @@
     },
     {
       "problem": "The agent gets stuck on long tasks",
-      "solution": "Clear errors, a retry that learns something new, and a rule for when to stop.",
+      "solution": "Clear errors, retries that use what the error says, and a rule for when to stop.",
       "steps": [
         "Try",
         "Read the error",
@@ -405,7 +405,7 @@
       "from": "Jan 2023",
       "to": "Dec 2024",
       "lines": [
-        "Researched federated learning that keeps each party's data private, using Intel SGX",
+        "Researched federated learning that keeps each party's data private, using Intel SGX, a protected area inside the processor",
         "Built prototypes with PyTorch and Docker, and published and presented the work"
       ]
     },

@@ -10,7 +10,7 @@
 
 ## Skills
 
-- AI agents: Agentic AI, Generative AI, Multi-agent orchestration, Planning and task handover, Long-running agents, Agent memory
+- AI agents: Agentic AI, Generative AI, Multi-agent orchestration, Planning and agent handoffs, Long-running agents, Agent memory
 - LLM evaluation: Evals, Eval datasets, Regression testing, Replay of real runs, Model comparison, Tracing, LLM observability
 - Agents in production: Bedrock, AgentCore, Lambda, Provider fallbacks, Timeouts and retries, Circuit breakers, Multi-model routing
 - Tools, context and RAG: MCP servers, Function calling, Structured output, Prompt engineering, Context engineering, Prompt caching, Embeddings, Vector search
@@ -18,12 +18,12 @@
 - Full stack and distributed systems: System design, API design, Microservices, Event-driven queues, Serverless, Real-time streaming, Chat interfaces, Automated testing
 - Customer problem solving: Problem discovery, Requirements gathering, Proof of concept, System integration, Production rollout
 - Machine learning and vision: Computer vision, Vision language models, Object detection, Segmentation, Federated learning, Confidential computing
-- AI frameworks: LangGraph, LangChain, Pydantic, PyTorch
+- AI frameworks: LangGraph, LangChain, Pydantic, PyTorch, Claude Code
 - Models: Claude, GPT, Gemini, Vertex AI
 - Languages: Python, TypeScript, JavaScript, SQL, C++, Solidity
 - Backend: FastAPI, Node.js, NestJS, Express, REST, GraphQL, OpenAPI, Server-sent events
 - AWS: S3, SQS, SNS, CDK, CloudWatch, IAM
-- DevOps: Docker, Git, GitHub Actions, CI/CD, OpenTelemetry, Claude Code
+- DevOps: Docker, Git, GitHub Actions, CI/CD, OpenTelemetry
 - Data: MongoDB, PostgreSQL, DynamoDB, Redis, pgvector, Pinecone, Pandas, NumPy
 - Web: React, Next.js, Vue.js, Vite, Material UI, React Query
 - Testing: pytest, Jest, Cypress, Testing Library
@@ -41,7 +41,7 @@
 - The agent must serve many users: I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.
 - The model bill is too high: I keep large data out of the model, cache what repeats and send easy work to cheaper models.
 - The agent could show private data: Code checks permission with the signed-in user. The model never decides who is asking.
-- The agent gets stuck on long tasks: Clear errors, a retry that learns something new, and a rule for when to stop.
+- The agent gets stuck on long tasks: Clear errors, retries that use what the error says, and a rule for when to stop.
 - The same job runs twice: A worker claims each job before it starts, so nobody pays or gets an email twice.
 
 ## Experience
@@ -53,7 +53,7 @@
   - Cut model cost by about 40% with prompt caching and by picking the model for each task
   - Add human approval, access control and security scans to AI systems
 - Jan 2023 to Dec 2024: Research Assistant, T-RIZE Lab, École de technologie supérieure, Montreal
-  - Researched federated learning that keeps each party's data private, using Intel SGX
+  - Researched federated learning that keeps each party's data private, using Intel SGX, a protected area inside the processor
   - Built prototypes with PyTorch and Docker, and published and presented the work
 - Apr 2022 to Jan 2023: Software Engineer, BCDapps, Islamabad
   - Built and shipped web applications with Node.js, GraphQL and TypeScript
