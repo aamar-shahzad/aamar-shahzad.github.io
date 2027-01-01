@@ -42,7 +42,7 @@
 <p>Change the numbers yourself:</p>
 <figure class="wide play" id="lab-steps" hidden></figure>
 <h2 id="a-retry-needs-new-information">A retry needs new information</h2>
-<p>The second line in the chart is only true if the agent sees that a step failed and can do something different. Repeating the same call gives the same error. So the quality of the error message matters as much as the model.</p>
+<p>The numbers with one retry are only true if the agent sees that a step failed and can do something different. Repeating the same call gives the same error. So the quality of the error message matters as much as the model.</p>
 <div class="tw"><table><thead><tr><th>The tool returns</th><th>What the agent does next</th></tr></thead><tbody><tr><td>500 Internal Server Error</td><td>Tries the same call again</td></tr><tr><td>Month must look like 2026-03, got &quot;March&quot;</td><td>Fixes the month</td></tr><tr><td>Found 0 orders for store 12. Stores with orders: 1 to 50</td><td>Checks the other filters</td></tr></tbody></table></div>
 <h2 id="what-a-vague-error-costs">What a vague error costs</h2>
 <p>The chart above assumes that a retry is as good as the first try. Often it is not. Say 30% of failures pass on their own, such as a lost connection. The other 70% come from a wrong input, which fails again if nothing changes:</p>
