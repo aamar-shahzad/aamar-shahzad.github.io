@@ -74,6 +74,24 @@
     return [svg(400, base + 30, b), n === 1 ? 'One worker, one paid call, one email. The job ends before the message comes back.' : s.c ? n + ' workers got the message, but only one did the work. One paid call, one email.' : n + ' workers did the same job. ' + paid + ' paid calls and ' + paid + ' emails, and no error in the logs.'];
   }, 'Made-up times. The message comes back each time the hiding time ends, until the first worker deletes it.');
 
+  // Silent bugs: with the bug and after the fix
+  lab('silent', [pick('b', 'The bug', ['Email sent again', 'Job paid twice', 'Answer shown twice', 'Cache raises the bill', 'Storage fills up', 'Memory repeats', 'Private data in the log', 'Test fails for no reason'], 0)], function (s) {
+    var d = [['Emails to one person', 4, 1, '', 'The step ran again after each of the three answers.'], ['Jobs paid twice, of 1,000', 650, 0, '', 'Two workers read "waiting" at the same time.'], ['Times the answer appears', 2, 1, '', 'Two agents stream the same text.'], ['Tokens billed for 200 requests', 1700000, 286900, '', 'The cached text contains the time, so it is never the same twice.'], ['Storage after 40 turns', 123, .5, ' MB', 'Every step saves all large results again.'], ['Memories after 10 questions', 23, 10, '', 'The code saves after each model call, not once per question.'], ['Messages with private data, of 6', 3, 0, '', 'The error message repeats the value that broke the script.'], ['False alarms', 77, 4, '%', 'The model does not give the same answer each time.']][s.b];
+    var row = function (y, name, v, c) { return '<text x="14" y="' + y + '">' + name + '</text><rect class="bar ' + c + '" x="14" y="' + (y + 12) + '" width="' + Math.max(3, 260 * v / d[1]).toFixed(1) + '" height="44" rx="3"/><text class="big" x="' + (26 + Math.max(3, 260 * v / d[1])).toFixed(1) + '" y="' + (y + 41) + '">' + (v < 1 && v ? v : S(v)) + d[3] + '</text>'; };
+    return [svg(400, 270, '<text class="small" x="14" y="24">' + d[0] + '</text>' + row(64, 'With the bug', d[1], 'miss') + row(166, 'After the fix', d[2], 'hit')), d[4]];
+  }, 'Results from small tests with made-up data. The cache numbers are a calculation and the false alarms are a simulation.');
+
+  // First questions: each answer adds a part or removes one
+  lab('scope', [pick('f', 'The information changes', ['Rarely', 'All the time'], 1), pick('a', 'The assistant', ['Only answers', 'Also acts'], 0), pick('w', 'A wrong answer', ['Is annoying', 'Costs money'], 0), pick('r', 'The requests are', ['All alike', 'All different'], 1)], function (s) {
+    var plain = !s.r, n = 1 + s.a + s.w + 1, list = [
+      plain ? ['A form or a plain program', 'The same steps each time need no agent.', 'hit'] : ['An agent', 'It picks the next step for each request.', 'hit'],
+      s.f ? ['A call to the live system', 'Every answer uses the current data.', 'hit'] : ['Search in the documents', 'Update the index when a document changes.', 'hit'],
+      s.a ? ['Permission and confirmation', 'Code checks the user, and the user confirms the action.', 'hit'] : ['No actions', 'Nothing to confirm and nothing to undo.', 'off'],
+      s.w ? ['A person approves', 'Until the tests show where that is not needed.', 'hit'] : ['A way to report a mistake', 'Each report becomes a test case.', 'soft'],
+      ['20 real examples', 'The first test, before anything is built.', 'soft']];
+    return [trail(list), plain ? 'Start without an agent. A model may still help to read free text.' : s.a && s.w ? 'This is the hard case. Start with one action and have a person approve each one.' : s.a ? 'Start with one action that is easy to undo.' : s.w ? 'Start with answers that a person checks before they are used.' : 'This is the easy case. A small first version can go to real users early.'];
+  }, 'Blue parts are needed for these answers, white parts are for every project, and grey parts can wait. This is my rule of thumb, not a standard.');
+
   // Prompt tests: 20 test cases in a ring
   lab('tests', [pick('v', 'Which prompt', ['Baseline', 'New A', 'New B'], 1)], function (s) {
     var old = [1, 2], fails = [old, [6, 13], [17]][s.v], b = '';

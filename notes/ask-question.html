@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=bdc02b08">
+<link rel="stylesheet" href="note.css?v=6a83532b">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Let the agent ask before it guesses", "description": "A tool that pauses the agent, shows a short form and carries on with the answer.", "url": "https://aamar-shahzad.github.io/notes/ask-question.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/ask-question.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -36,10 +36,10 @@
 <h2 id="what-the-user-sees">What the user sees</h2>
 <p>Try it. This is a small chat with the tool built in:</p>
 <figure class="dg" id="chat-still"><div class="ask" role="img" aria-label="Example form with two questions. Which date range: last 7 days, last 30 days or custom. What should the report show: sales, refunds and profit, with up to two choices."><p class="zt">Two questions before I start</p><p>The report runs for all stores, so the range matters.</p><p class="q">Which date range?</p><ul><li class="on">Last 7 days</li><li>Last 30 days</li><li>Other, describe it</li></ul><p class="q">What should it show? <span>up to 2</span></p><ul class="m"><li class="on">Sales</li><li class="on">Refunds</li><li>Profit</li></ul><p class="bt">Start the report</p></div><figcaption>The agent wrote the questions and the choices. The app only draws them.</figcaption></figure>
-<figure class="wide chat" id="chat" hidden><div class="two"><div class="win-c"><div class="top"><strong>Report assistant</strong><button type="button" data-again>Start again</button></div><div class="log" role="log" aria-label="Chat with a made-up report assistant" tabindex="0"></div><form class="say"><p class="box">Make me a report</p><button type="submit">Send</button></form></div><div class="beh"><fieldset><legend>The agent</legend><div class="chips n2"><label><input type="radio" name="tool" value="1" checked><span>can ask</span></label><label><input type="radio" name="tool" value="0"><span>cannot ask</span></label></div></fieldset><p class="bt-t">Behind the chat</p><ol></ol></div></div><figcaption>Send the message and answer the questions, then try the agent that cannot ask. The app and its numbers are made up, and no model runs on this page.</figcaption></figure>
+<figure class="wide chat" id="chat" hidden><div class="two"><div class="win-c"><div class="top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10"/><path d="M10 25v-6M18 25V11M26 25v-9"/></svg><div><strong>Report assistant</strong><span class="st-t">Ready</span></div><button type="button" data-again>Start again</button></div><div class="log" role="log" aria-label="Chat with a made-up report assistant" tabindex="0"></div><form class="say"><p class="box">Make me a report</p><button type="submit">Send</button></form></div><div class="beh"><fieldset><legend>The agent</legend><div class="chips n2"><label><input type="radio" name="tool" value="1" checked><span>can ask</span></label><label><input type="radio" name="tool" value="0"><span>cannot ask</span></label></div></fieldset><p class="bt-t">Behind the chat</p><ol></ol></div></div><figcaption>Send the message and answer the questions, then try the agent that cannot ask. The app, the dates and the numbers are made up, and no model runs on this page.</figcaption></figure>
 <script>
 (function () {
-  var root = document.getElementById('chat'), log = root.querySelector('.log'), say = root.querySelector('.say'), list = root.querySelector('.beh ol'), box = say.querySelector('.box'), send = say.querySelector('button');
+  var root = document.getElementById('chat'), log = root.querySelector('.log'), say = root.querySelector('.say'), list = root.querySelector('.beh ol'), box = say.querySelector('.box'), state = root.querySelector('.st-t'), send = say.querySelector('button');
   document.getElementById('chat-still').hidden = true; root.hidden = false;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, run = 0;
   var WITH = [['The model reads the message', 'The dates and the content are missing.'], ['It calls the tool', 'AskQuestion with 2 questions'], ['The agent saves its state and stops', 'Nothing runs while the user thinks.'], ['The answers come back as ids', ''], ['The agent goes on', 'It makes one report, the right one.']];
@@ -51,16 +51,17 @@
   function bot(t) { return put(el('p', 'ag-b', t)); }
   function steps(all) { list.textContent = ''; all.forEach(function (s) { var li = el('li'); li.appendChild(el('strong', '', s[0])); li.appendChild(el('span', '', s[1])); list.appendChild(li); }); }
   function at(k, note) { [].forEach.call(list.children, function (li, i) { li.className = i < k ? 'past' : i === k ? 'now' : ''; if (i === k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); if (note) list.children[k].querySelector('span').textContent = note; }
-  function wait(ms, then) { var me = run, dots = put(el('p', 'ag-b dots')); dots.innerHTML = '<i></i><i></i><i></i>'; dots.setAttribute('aria-hidden', 'true'); setTimeout(function () { dots.remove(); if (me === run) then(); }, calm ? 0 : ms); }
-  function report(title, names, k) {
+  function status(t, c) { state.textContent = t; state.className = 'st-t ' + (c || ''); }
+  function wait(ms, then) { status('Working', 'busy'); var me = run, dots = put(el('p', 'ag-b dots')); dots.innerHTML = '<i></i><i></i><i></i>'; dots.setAttribute('aria-hidden', 'true'); setTimeout(function () { dots.remove(); if (me === run) then(); }, calm ? 0 : ms); }
+  function report(title, names, k, ok) {
     var c = el('div', 'ag-b rep'); c.appendChild(el('strong', '', title));
     var top = Math.max.apply(null, names.map(function (n) { return NUM[n][k]; }));
-    names.forEach(function (n) { var r = el('p'); r.appendChild(el('span', '', n)); var bar = el('i'); bar.style.width = Math.max(2, NUM[n][k] / top * 100) + '%'; var hold = el('span', 'hold'); hold.appendChild(bar); r.appendChild(hold); r.appendChild(el('b', '', NUM[n][k].toLocaleString('en-US'))); c.appendChild(r); });
-    put(c);
+    names.forEach(function (n) { var r = el('p'); r.appendChild(el('span', '', n)); r.appendChild(el('b', '', '$' + NUM[n][k].toLocaleString('en-US'))); var bar = el('i'); bar.style.width = Math.max(2, NUM[n][k] / top * 100) + '%'; var hold = el('span', 'hold'); hold.appendChild(bar); r.appendChild(hold); c.appendChild(r); });
+    put(c); status(ok ? 'Done' : 'Ready');
   }
-  function talk(text, on) { box.textContent = text || 'The example ends here'; send.disabled = !text; say.onsubmit = function (e) { e.preventDefault(); if (!text) return; send.disabled = true; box.textContent = ''; user(text); on(); }; }
+  function talk(text, on) { box.textContent = text || 'The example ends here'; send.disabled = !text; say.onsubmit = function (e) { e.preventDefault(); if (!text) return; send.disabled = true; box.textContent = ''; var h = log.querySelector('.hint'); if (h) h.remove(); user(text); on(); }; }
   function askForm() {
-    at(2);
+    at(2); status('Waiting for you', 'hold-on');
     var f = el('form', 'ag-b card');
     f.innerHTML = '<p class="hd" tabindex="-1">Two questions before I start</p><fieldset><legend>Which dates?</legend>' + ['Last 7 days', 'Last 30 days', 'Other'].map(function (t, i) { return '<label><input type="radio" name="when" value="' + i + '"><span>' + t + '</span></label>'; }).join('') + '<input class="oth" type="text" maxlength="40" aria-label="Describe the dates" placeholder="such as March" hidden></fieldset><fieldset><legend>What should it show? <small>up to 2</small></legend>' + ['Sales', 'Refunds', 'Profit'].map(function (t) { return '<label><input type="checkbox" name="show" value="' + t + '"><span>' + t + '</span></label>'; }).join('') + '</fieldset><button type="submit" disabled>Start the report</button>';
     put(f); f.querySelector('.hd').focus({ preventScroll: true });
@@ -74,15 +75,14 @@
     };
     f.onsubmit = function (e) {
       e.preventDefault(); var a = read(), when = a.when === 2 ? other.value.trim() : ['Last 7 days', 'Last 30 days'][a.when];
-      [].forEach.call(f.elements, function (x) { x.disabled = true; }); go.remove();
-      user(when + ', ' + a.show.join(' and ').toLowerCase());
+      var done = el('div', 'ag-b sum'); [['Dates', when], ['Content', a.show.join(', ')]].forEach(function (r) { var l = el('p'); l.appendChild(el('span', '', r[0])); l.appendChild(el('strong', '', r[1])); done.appendChild(l); }); f.replaceWith(done);
       at(3, 'dates: ' + (a.when === 2 ? 'other, "' + when + '"' : ['7d', '30d'][a.when]) + ', show: ' + a.show.join(', ').toLowerCase());
       log.focus({ preventScroll: true });
-      wait(1300, function () { at(4); report(when, a.show, a.when === 1 ? 1 : 0); talk(''); });
+      wait(1300, function () { at(4); report(when, a.show, a.when === 1 ? 1 : 0, true); talk(''); });
     };
   }
   function start() {
-    run++; log.textContent = ''; var ask = root.querySelector('[name=tool]:checked').value === '1';
+    run++; status('Ready'); log.textContent = ''; log.appendChild(el('p', 'hint', 'Press Send to begin')); var ask = root.querySelector('[name=tool]:checked').value === '1';
     steps(ask ? WITH : WITHOUT); at(-1);
     talk('Make me a report', function () {
       at(0); log.focus({ preventScroll: true });
@@ -90,7 +90,7 @@
         if (ask) { at(1); wait(800, askForm); return; }
         at(1); report('Profit, last year', ['Profit'], 1);
         talk('No, I meant the last 7 days', function () { at(2); wait(1100, function () { report('Profit, last 7 days', ['Profit'], 0);
-          talk('Sales and refunds, not profit', function () { at(3); wait(1100, function () { report('Last 7 days', ['Sales', 'Refunds'], 0); talk(''); }); }); }); });
+          talk('Sales and refunds, not profit', function () { at(3); wait(1100, function () { report('Last 7 days', ['Sales', 'Refunds'], 0, true); talk(''); }); }); }); });
       });
     });
   }
@@ -221,7 +221,7 @@ def send(state):                       # runs once
 <h2 id="when-not-to-ask">When not to ask</h2>
 <ul><li><strong>The answer is in the conversation,</strong> or a tool can look it up.</li><li><strong>A wrong guess is cheap.</strong> Pick a default, say which one, and let the user change it.</li><li><strong>Nobody is there.</strong> A job that runs at night needs a rule, not a question.</li></ul>
 
-<nav class="more" aria-label="More notes"><a class="next" href="runtime-loss.html"><span>Next</span>Why agents fail on long tasks</a><a class="every" href="./">All notes</a></nav>
+<nav class="more" aria-label="More notes"><a class="previous" href="first-questions.html"><span>Previous</span>Questions to ask before you build an agent</a><a class="next" href="runtime-loss.html"><span>Next</span>Why agents fail on long tasks</a><a class="every" href="./">All notes</a></nav>
 
 </article>
 </main>

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=bdc02b08">
+<link rel="stylesheet" href="note.css?v=6a83532b">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why agents fail on long tasks", "description": "At 95% per step, a 20-step task fails two times in three. A better loop fixes more than a larger model.", "url": "https://aamar-shahzad.github.io/notes/runtime-loss.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/runtime-loss.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -73,7 +73,7 @@ return ask_for_help(state)</code></pre>
 <figure class="dg"><svg viewBox="0 0 320 268" role="img" aria-label="An agent plans an action, runs it on real systems, gets a result or an error, reflects on it, and starts the next turn." style="max-width:320px"><rect x="40" y="12" width="268" height="52" rx="4"/><text class="t" x="52" y="34">Plan</text><text class="s" x="52" y="52">reasoning and the next action</text><line x1="174" y1="64" x2="174" y2="99"/><polygon points="169,98 179,98 174,106"/><text class="e" x="186" y="90.0">action</text><rect x="40" y="108" width="268" height="52" rx="4"/><text class="t" x="52" y="130">Real systems</text><text class="s" x="52" y="148">APIs and databases</text><line x1="174" y1="160" x2="174" y2="195"/><polygon points="169,194 179,194 174,202"/><text class="e" x="186" y="186.0">result or error</text><rect x="40" y="204" width="268" height="52" rx="4" class="key"/><text class="t" x="52" y="226">Reflect</text><text class="s" x="52" y="244">compare with the goal, update state</text><polyline points="40,230 12,230 12,38 31,38"/><polygon points="30,33 30,43 38,38"/><text class="e" x="26" y="134" text-anchor="middle" transform="rotate(-90 26 134)">next turn</text><circle class="tok" cx="174" cy="0" r="5" style="--y0:64px;--y1:204px;--d:0.92s"/></svg><figcaption>One turn of an agent. The Reflect step does the job that the weight update does in training. Only the context changes, not the weights.</figcaption></figure>
 
 <p>So when an agent fails on long tasks, look at the loop before you pay for a larger model.</p>
-<script src="play.js?v=67af834a"></script>
+<script src="play.js?v=bb09fe49"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="ask-question.html"><span>Previous</span>Let the agent ask before it guesses</a><a class="next" href="fails-halfway.html"><span>Next</span>What to do when the model fails halfway through an answer</a><a class="every" href="./">All notes</a></nav>
 

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=bdc02b08">
+<link rel="stylesheet" href="note.css?v=6a83532b">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your existing Lambdas can be the agent's tools", "description": "Give an agent live data without a new way into your systems, and without a rebuild.", "url": "https://aamar-shahzad.github.io/notes/lambdas-as-tools.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/lambdas-as-tools.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -71,7 +71,7 @@
 <ul><li><strong>The rules are in the web page.</strong> If the function trusts the page to hide things, the agent will show them. Move the check into the function first.</li><li><strong>The function is too slow.</strong> Ten seconds behind a spinner is fine. Three of those in one answer is not.</li><li><strong>The question needs many small calls.</strong> "Compare all stores for the year" should not become 600 calls. Write one function that does it.</li><li><strong>The answer is in documents.</strong> Then <a href="tools-not-retrieval.html">use retrieval</a>.</li></ul>
 <h2 id="questions-people-ask">Questions people ask</h2>
 <ul><li><strong>Is it safe to give an agent our production functions?</strong> It is as safe as the functions are. Give the agent its own role that can call only the ones on the list, log each call with the user, and ask a person before anything is changed.</li><li><strong>Why not let the model write database queries?</strong> It is more flexible, and it goes around the rules in your code. It can be right for a read-only copy that holds nothing private.</li><li><strong>What does it cost?</strong> No index to build and no copy to keep up to date. You pay for the model and for the calls that users really make.</li></ul>
-<script src="play.js?v=67af834a"></script>
+<script src="play.js?v=bb09fe49"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="heavy-lifting.html"><span>Previous</span>Stop letting the model do the heavy lifting</a><a class="next" href="tools-not-retrieval.html"><span>Next</span>Tools instead of retrieval for live data</a><a class="every" href="./">All notes</a></nav>
 

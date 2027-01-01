@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions to ask before you build an agent</title>
+<meta name="description" content="Two made-up requests, the questions I would ask first, and how each answer changes the design.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/first-questions.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Questions to ask before you build an agent">
+<meta property="og:description" content="Two made-up requests, the questions I would ask first, and how each answer changes the design.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/first-questions.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/first-questions.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css?v=6a83532b">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Questions to ask before you build an agent", "description": "Two made-up requests, the questions I would ask first, and how each answer changes the design.", "url": "https://aamar-shahzad.github.io/notes/first-questions.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/first-questions.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="me" href="../">Aamar Shahzad</a><nav aria-label="Main"><ul><li><a href="../index.html#problems">Problems</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="./" aria-current="true">Notes</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav></div></header>
+<main id="main">
+<article>
+<h1>Questions to ask before you build an agent</h1>
+<p class="meta">3 min read</p>
+<img class="cover" src="../media/first-questions.svg" width="1080" height="320" alt="">
+<details class="toc"><summary>On this page</summary><ul><li><a href="#the-four-questions">The four questions</a></li><li><a href="#case-1-a-chain-of-bicycle-workshops">Case 1: a chain of bicycle workshops</a></li><li><a href="#case-2-an-office-that-types-in-invoices">Case 2: an office that types in invoices</a></li><li><a href="#when-i-would-not-build-an-agent">When I would not build an agent</a></li></ul></details>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+<div class="short"><p>In short</p><ul><li>Ask four things first: how fresh the data must be, whether the agent acts, what a mistake costs, and how much the requests differ.</li><li>Each answer adds a part to the system or removes one.</li><li>Sometimes the right answer is a text message or a form, not an agent.</li></ul></div>
+
+<p>"We want an AI assistant" is a wish, not a plan. Before I choose a model or a framework, I want to know four things. Each answer adds a part to the system or removes one. Change the answers:</p>
+<figure class="wide play" id="lab-scope" hidden></figure>
+<h2 id="the-four-questions">The four questions</h2>
+<div class="tw"><table><thead><tr><th>Question</th><th>Why it matters</th></tr></thead><tbody><tr><td>How often does the information change?</td><td>Documents can be searched. Live data needs a call to the system that holds it.</td></tr><tr><td>Does it only answer, or also act?</td><td>An action needs permission, a confirmation and protection against running twice.</td></tr><tr><td>What does a wrong answer cost?</td><td>This decides how much checking you need, and when a person takes over.</td></tr><tr><td>Are the requests all alike?</td><td>If they are, a form or a plain program can be cheaper and safer than an agent.</td></tr></tbody></table></div>
+<p>I would ask the people who do the work today, and I would ask for 20 real examples. Examples show things that nobody mentions in a meeting.</p>
+<h2 id="case-1-a-chain-of-bicycle-workshops">Case 1: a chain of bicycle workshops</h2>
+<p><strong>The request:</strong> "Customers call all day to ask if their bike is ready. We want a chatbot." The workshops are made up.</p>
+<div class="tw"><table><thead><tr><th>I would ask</th><th>Say the answer is</th><th>What changes</th></tr></thead><tbody><tr><td>Where is the repair status?</td><td>In the booking system, always current</td><td>The agent calls that system. No copy of the data.</td></tr><tr><td>Who may see a repair?</td><td>Only the customer who brought the bike</td><td>The customer signs in. Code checks it, not the model.</td></tr><tr><td>What else do they ask?</td><td>The price, and &quot;can you also fix the brakes?&quot;</td><td>The price is a tool call. New work goes to a person.</td></tr></tbody></table></div>
+<p><strong>First version:</strong> status and price only, in one workshop. Every other question goes to the staff.</p>
+<p><strong>The trade-off:</strong> a text message when the bike is ready may prevent most of these calls, with no AI at all. I would suggest that first and build the assistant for the questions that remain.</p>
+<h2 id="case-2-an-office-that-types-in-invoices">Case 2: an office that types in invoices</h2>
+<p><strong>The request:</strong> "Three people copy invoices into our accounting program. Let an agent do it." The office is made up too.</p>
+<div class="tw"><table><thead><tr><th>I would ask</th><th>Say the answer is</th><th>What changes</th></tr></thead><tbody><tr><td>What happens after a mistake?</td><td>We may pay the wrong amount</td><td>A person approves each payment.</td></tr><tr><td>How different are the invoices?</td><td>80% come from ten suppliers</td><td>Start with these ten. They also become the test cases.</td></tr><tr><td>Can code check the result?</td><td>Yes: the lines must add up to the total</td><td>Code checks the sum. The model only reads.</td></tr></tbody></table></div>
+<p><strong>First version:</strong> the model reads the invoice, code checks the sum, and a person presses "Approve". Nothing is paid on its own.</p>
+<p><strong>The trade-off:</strong> approving everything saves less time. But it also shows which suppliers are always right, and those can skip the approval later.</p>
+<h2 id="when-i-would-not-build-an-agent">When I would not build an agent</h2>
+<ul><li><strong>The steps never change.</strong> A plain program is faster, cheaper and easier to test.</li><li><strong>Nobody can say what a good answer is.</strong> Then you cannot test it. Collect examples first.</li><li><strong>A mistake cannot be undone and nobody has time to check.</strong> Solve that problem first.</li></ul>
+<p>What to do after the questions: <a href="build-evals.html">turn the examples into tests</a>, and <a href="lambdas-as-tools.html">give the agent the functions you already have</a>.</p>
+<script src="play.js?v=bb09fe49"></script>
+
+<nav class="more" aria-label="More notes"><a class="next" href="ask-question.html"><span>Next</span>Let the agent ask before it guesses</a><a class="every" href="./">All notes</a></nav>
+
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>

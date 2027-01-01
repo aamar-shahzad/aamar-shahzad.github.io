@@ -73,6 +73,7 @@
 
 ## Notes
 
+- [Questions to ask before you build an agent](https://aamar-shahzad.github.io/notes/first-questions.html)
 - [Let the agent ask before it guesses](https://aamar-shahzad.github.io/notes/ask-question.html)
 - [Why agents fail on long tasks](https://aamar-shahzad.github.io/notes/runtime-loss.html)
 - [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
@@ -85,3 +86,4 @@
 - [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)
 - [Running an AI agent on AWS with live data](https://aamar-shahzad.github.io/notes/agents-on-aws.html)
 - [The same message will arrive twice](https://aamar-shahzad.github.io/notes/same-message-twice.html)
+- [Eight agent bugs your error log will not show](https://aamar-shahzad.github.io/notes/silent-bugs.html)

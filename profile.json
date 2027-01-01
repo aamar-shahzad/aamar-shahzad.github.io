@@ -103,7 +103,8 @@
         "Automated testing"
       ],
       "notes": [
-        "same-message-twice"
+        "same-message-twice",
+        "silent-bugs"
       ]
     },
     {
@@ -115,10 +116,9 @@
         "System integration",
         "Production rollout"
       ],
-      "see": {
-        "to": "#problems",
-        "text": "Problems I solve"
-      }
+      "notes": [
+        "first-questions"
+      ]
     },
     {
       "name": "Machine learning and vision",
@@ -255,7 +255,7 @@
         "Feedback",
         "Production"
       ],
-      "post": ""
+      "post": "first-questions"
     },
     {
       "problem": "The demo works, but production does not",
@@ -475,6 +475,9 @@
     }
   ],
   "topics": {
+    "Before you build": [
+      "first-questions"
+    ],
     "Agents that ask and recover": [
       "ask-question",
       "runtime-loss",
@@ -493,7 +496,8 @@
       "build-evals",
       "prompt-tests",
       "agents-on-aws",
-      "same-message-twice"
+      "same-message-twice",
+      "silent-bugs"
     ]
   },
   "cv": {
@@ -502,7 +506,8 @@
     "problems": [
       "Unclear need: gather requirements, build a prototype people can try, take it to production",
       "Wrong or changing answers: live data through tools, maths in code, regression tests on a dataset before each release",
-      "Existing systems the AI cannot use: APIs and libraries turned into agent tools, with the same access rules"
+      "Existing systems the AI cannot use: APIs and libraries turned into agent tools, with the same access rules",
+      "Requests that are too vague: a tool that lets the agent ask before it guesses, proposed to LangChain with working code"
     ],
     "skill_rows": {
       "AI agents": [

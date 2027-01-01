@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aamar-shahzad.github.io/</loc></url>
   <url><loc>https://aamar-shahzad.github.io/notes/</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/first-questions.html</loc></url>
   <url><loc>https://aamar-shahzad.github.io/notes/ask-question.html</loc></url>
   <url><loc>https://aamar-shahzad.github.io/notes/runtime-loss.html</loc></url>
   <url><loc>https://aamar-shahzad.github.io/notes/fails-halfway.html</loc></url>
@@ -14,4 +15,5 @@
   <url><loc>https://aamar-shahzad.github.io/notes/prompt-tests.html</loc></url>
   <url><loc>https://aamar-shahzad.github.io/notes/agents-on-aws.html</loc></url>
   <url><loc>https://aamar-shahzad.github.io/notes/same-message-twice.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/silent-bugs.html</loc></url>
 </urlset>
