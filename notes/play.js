@@ -20,7 +20,7 @@
     var root = document.getElementById('lab-' + id); if (!root) return;
     root.innerHTML = '<div class="pl"><form class="ctl">' + controls.map(function (c) {
       if (c.options) return '<fieldset><legend>' + c.label + '</legend><div class="chips n' + c.options.length + '">' + c.options.map(function (o, i) { return '<label><input type="radio" name="' + id + c.key + '" data-k="' + c.key + '" value="' + i + '"' + (i === c.value ? ' checked' : '') + '><span>' + o + '</span></label>'; }).join('') + '</div></fieldset>';
-      return '<label class="rng"><span>' + c.label + '<output></output></span><input type="range" data-k="' + c.key + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '"></label>';
+      return '<label class="rng"><span>' + c.label + '<output></output></span><input type="range" data-k="' + c.key + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '" aria-label="' + c.label + '"></label>';
     }).join('') + '</form><div class="view"></div></div><p class="said" role="status"></p><figcaption>' + caption + '</figcaption>';
     root.hidden = false; root.classList.add('live');
     var form = root.querySelector('form'), view = root.querySelector('.view'), said = root.querySelector('.said');
@@ -74,14 +74,14 @@
     return [svg(400, base + 30, b), n === 1 ? 'One worker, one paid call, one email. The job ends before the message comes back.' : s.c ? n + ' workers got the message, but only one did the work. One paid call, one email.' : n + ' workers did the same job. ' + paid + ' paid calls and ' + paid + ' emails, and no error in the logs.'];
   }, 'Made-up times. The message comes back each time the hiding time ends, until the first worker deletes it.');
 
-  // Prompt tests: 20 saved cases in a ring
-  lab('tests', [pick('v', 'Which prompt', ['Old', 'New A', 'New B'], 1)], function (s) {
+  // Prompt tests: 20 test cases in a ring
+  lab('tests', [pick('v', 'Which prompt', ['Baseline', 'New A', 'New B'], 1)], function (s) {
     var old = [1, 2], fails = [old, [6, 13], [17]][s.v], b = '';
     for (var i = 1; i <= 20; i++) {
       var a = (i - 1) / 20 * 6.2832 - 1.5708, bad = fails.indexOf(i) >= 0, fixed = !bad && s.v && old.indexOf(i) >= 0;
       b += dot(200 + 150 * Math.cos(a), 200 + 150 * Math.sin(a), 19, bad ? 'miss' : fixed ? 'hit' : 'fit', bad ? i + ' ×' : String(i));
     }
-    return [svg(400, 400, b + mid(20 - fails.length, 'of 20 pass')), ['The old prompt fails cases 1 and 2.', 'New A has the same score. It fixes 1 and 2 and breaks 6 and 13.', 'New B has the best score, but case 17 now shows a phone number. Do not release it.'][s.v]];
+    return [svg(400, 400, b + mid(20 - fails.length, 'of 20 pass')), ['The baseline fails cases 1 and 2.', 'New A has the same score. It fixes 1 and 2 and breaks 6 and 13.', 'New B has the best score, but case 17 now shows a phone number. Do not release it.'][s.v]];
   }, 'Made-up results. Red cases fail and dark blue cases are fixed. Case 17 is the rule "never show a phone number".');
 
   // Smart context: what the model reads over a whole task
@@ -123,10 +123,10 @@
   }, 'A made-up shop. The message can come from the user or from a text that the agent reads. The database login here has full rights.');
 
   // Lambdas as tools: from function to tool
-  lab('wrap', [pick('f', 'Your function', ['late-orders', 'order-status', 'store-visitors'], 1)], function (s) {
+  lab('wrap', [pick('f', 'Your function', ['late-orders', 'order-status', 'stock-level'], 1)], function (s) {
     var f = [['late_orders', 'store', 'Orders of one store that are late right now.', 'store: number, such as 12.', '{"count": len(r["orders"]), "first": r["orders"][:20]}', 'the count and the first 20 orders'],
       ['order_status', 'order', 'Where one order is now.', 'order: id, such as A-1042.', '{"status": r["status"], "expected": r["expected"]}', 'two fields'],
-      ['store_visitors', 'store, day', 'How many people visited one store on one day.', 'day: date, such as 2026-03-14.', '{"visitors": r["total"]}', 'one number']][s.f];
+      ['stock_level', 'store, item', 'How many pieces of one item a store has now.', 'item: number, such as 88120.', '{"pieces": r["total"]}', 'one number']][s.f];
     var esc = function (t) { return t.replace(/</g, '&lt;'); };
     return ['<pre class="call">' + esc('def ' + f[0] + '(session, ' + f[1] + '):\n    """' + f[2] + '\n    ' + f[3] + '"""\n    r = call_lambda("' + f[0].replace('_', '-') + '", {\n' + f[1].split(', ').map(function (a) { return '        "' + a + '": ' + a + ',\n'; }).join('') + '        "user": session["user"],\n    }, timeout=10)\n    return ' + f[4]) + '</pre>', 'The function does not change. Its long reply shrinks to ' + f[5] + '.'];
   }, 'Three made-up functions, one pattern: describe it, add the user from the sign-in, set a timeout, cut the reply.');
@@ -158,4 +158,12 @@
     return [svg(400, 170, '<text x="' + X(q * 100).toFixed(1) + '" y="34" text-anchor="' + (q > 0.93 ? 'end' : 'middle') + '" class="on">measured ' + Math.round(q * 100) + '%</text><rect class="bar soft2" x="' + X(lo).toFixed(1) + '" y="58" width="' + ((hi - lo) * 4.4).toFixed(1) + '" height="44" rx="4"/><rect class="bar hit" x="' + (X(q * 100) - 2).toFixed(1) + '" y="46" width="4" height="68"/><line class="axis" x1="24" y1="128" x2="376" y2="128"/>' + [20, 40, 60, 80, 100].map(function (v) { return '<text class="small" x="' + X(v) + '" y="148" text-anchor="' + (v === 100 ? 'end' : v === 20 ? 'start' : 'middle') + '">' + v + '%</text>'; }).join('')),
       k + ' of ' + S(s.n) + ' passed. The true rate is probably between ' + lo + '% and ' + hi + '%.' + (hi - lo > 20 ? ' Too wide to compare two prompts.' : '')];
   }, 'The light bar is the range. It gets narrow slowly: four times the cases make it about half as wide.');
+
+  // LangGraph state: measured storage in KB for 5 to 40 turns (LangGraph 1.3.6, in-memory checkpointer)
+  lab('state', [pick('k', 'The state keeps', ['Every full result', 'The last six', 'File names'], 0), pick('m', 'Save', ['At each step', 'At the end of a turn'], 0), range('t', 'Turns', 5, 40, 5, 40)], function (s) {
+    var stored = [[[2268, 8295, 18080, 31624, 48927, 69989, 94809, 123388], [1516, 3284, 5051, 6819, 8587, 10354, 12122, 13890], [19, 50, 92, 145, 209, 285, 371, 469]], [[755, 2763, 6024, 10538, 16304, 23324, 31596, 41121], [454, 959, 1463, 1968, 2472, 2977, 3481, 3986], [6, 15, 28, 44, 65, 89, 117, 149]]], held = [[250.5, 501.1, 751.6, 1002.2, 1252.7, 1503.3, 1753.8, 2004.4], [100.2, 100.2, 100.2, 100.2, 100.2, 100.2, 100.2, 100.2], [0.7, 1.4, 2.1, 2.9, 3.6, 4.3, 5.0, 5.7]], i = s.t / 5 - 1, all = stored[s.m][s.k][i], now = held[s.k][i];
+    var R = function (kb) { return Math.max(2, 165 * Math.sqrt(kb / 123388)); }, T = function (kb) { return kb >= 1000 ? (kb / 1000).toFixed(kb >= 10000 ? 0 : 1) + ' MB' : Math.round(kb) + ' KB'; };
+    return [svg(400, 400, '<circle class="blob soft" cx="200" cy="215" r="' + R(all).toFixed(1) + '"/><circle class="blob hit" cx="200" cy="215" r="' + R(now).toFixed(1) + '"/><text x="200" y="28" text-anchor="middle" class="on">' + T(all) + ' stored</text>'),
+      'The state holds ' + T(now) + '. The storage holds ' + T(all) + ', about ' + S(Math.round(all / now)) + ' times as much.'];
+  }, 'The areas are to scale: light is everything stored, dark is the state after the last turn. Each tool result is 50 KB.');
 })();

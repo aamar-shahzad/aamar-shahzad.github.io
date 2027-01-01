@@ -7,6 +7,7 @@
 <meta name="description" content="Aamar Shahzad is a Senior Software Developer and AI engineer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.">
 <link rel="canonical" href="https://aamar-shahzad.github.io/">
 <link rel="alternate" type="text/plain" href="https://aamar-shahzad.github.io/llms.txt" title="Profile as plain text">
+<link rel="alternate" type="application/rss+xml" href="https://aamar-shahzad.github.io/feed.xml" title="Notes by Aamar Shahzad">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Aamar Shahzad, Senior Software Developer, AI agents, Ottawa">
 <meta property="og:description" content="Aamar Shahzad is a Senior Software Developer and AI engineer in Ottawa who builds AI agents and full stack software with Python, TypeScript, LangGraph and AWS, from first prototype to production.">
@@ -30,7 +31,6 @@
    "url": "https://aamar-shahzad.github.io/",
    "name": "Aamar Shahzad, Senior Software Developer, AI agents, Ottawa",
    "inLanguage": "en",
-   "dateModified": "2026-12-31",
    "mainEntity": {
     "@id": "https://aamar-shahzad.github.io/#person"
    }
@@ -272,8 +272,8 @@ a:hover{color:var(--b)}
 .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:2}
 .bar{position:sticky;top:0;z-index:1;background:#fff;border-bottom:2px solid var(--ink)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:.7rem}
-.bar ul{display:flex;gap:1.3rem;font-size:1rem}.bar li a{text-decoration:none;font-weight:600;display:block;padding-block:.15rem}
+.bar .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:.2rem 1rem;padding-block:.7rem}.bar .me{text-decoration:none;font-weight:800}.why.all{margin-top:1.6rem;font-size:1.125rem}
+.bar ul{display:flex;gap:1.3rem;font-size:1rem}.bar li a{text-decoration:none;font-weight:600;display:block;padding-block:.15rem}.bar li a:hover,.bar .me:hover{text-decoration:underline;text-decoration-thickness:.14em}@media(max-width:600px){.bar{position:static}.bar .me{display:none}.bar .wrap{display:block}.bar ul{justify-content:space-between;gap:.3rem;font-size:.9rem}.bar li a{padding-block:.6rem}}@media(max-width:350px){.bar ul{font-size:.8rem}}
 h1,h2,h3{font-stretch:68%;font-weight:800;line-height:1.08}
 h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1}
 .hero{padding-block:clamp(2.2rem,5vw,4rem)}
@@ -290,8 +290,8 @@ h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}
 .job>li{display:grid;gap:.6rem 4rem;padding-block:1.3rem 1.4rem;border-top:1px solid var(--rule)}.job h3{font-size:1.35rem;font-stretch:100%;line-height:1.2}.job p{margin-top:.3rem;max-width:40rem}.job>li>div+div>p:first-child{margin-top:0}
 .did li{list-style:disc;margin-left:1.1rem;padding:.2rem 0;max-width:40rem}.did li::marker{color:var(--b)}
 .pr h3{font-size:1.35rem;font-stretch:100%;line-height:1.2}.pr p{margin-top:.35rem;max-width:34rem}
-.fl{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:.7rem;font-size:.92rem}.fl li{position:relative;padding:.2rem .55rem;border:1px solid var(--rule);border-radius:3px;background:#f4f5f8}.fl li+li::before{content:"";position:absolute;left:-1.02rem;top:50%;width:.42rem;height:.42rem;border:solid var(--b);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
-.why{margin-top:.5rem;font-weight:600;color:var(--b)}
+.fl{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:.7rem;font-size:.92rem}.fl li{position:relative;padding:.2rem .55rem;border:1px solid var(--rule);border-radius:3px;background:#f4f5f8}.fl li:not(:last-child)::after{content:"";position:absolute;right:-.98rem;top:50%;width:.42rem;height:.42rem;border:solid var(--b);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.why{margin-top:.5rem;font-weight:600;color:var(--b)}.why span{white-space:nowrap;margin-left:.4rem;font-weight:400;color:var(--soft)}
 .more{display:flex;flex-wrap:wrap;align-content:start;gap:.1rem 1.3rem;color:var(--soft);margin-top:.35rem}
 .y{color:var(--soft)}
 @media(min-width:820px){.job>li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.did li:first-child{padding-top:0}.sk,.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -299,7 +299,7 @@ footer{border-top:2px solid var(--ink);padding-block:1.6rem 2.6rem}
 [hidden]{display:none!important}
 .cv{display:inline-block;margin:1.3rem 0 .4rem;background:#fff;color:var(--b);font-weight:700;text-decoration:none;padding:.65rem 1.1rem;border-radius:4px;box-shadow:0 5px 0 #0f1f7a;transition:transform .12s ease-out,box-shadow .12s ease-out}
 .hero .cv:hover{color:var(--b);transform:translateY(-2px);box-shadow:0 7px 0 #0f1f7a}.hero .cv:active{transform:translateY(4px);box-shadow:0 1px 0 #0f1f7a}
-@media(max-width:360px){.bar ul{gap:.8rem;font-size:.92rem}}@media(max-width:560px){.more{gap:.35rem 1.3rem}}
+@media(max-width:560px){.more{gap:.35rem 1.3rem}}
 @page{margin:12mm 14mm}
 @media print{
 body{font-size:9.5pt;line-height:1.35}.wrap{max-width:none;padding:0}.bar,.skip,#problems,.cv,main .links{display:none!important}
@@ -316,7 +316,7 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap"><nav aria-label="Sections"><ul><li><a href="#skills">Skills</a></li><li><a href="#problems">Problems</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<header class="bar"><div class="wrap"><a class="me" href="#main">Aamar Shahzad</a><nav aria-label="Main"><ul><li><a href="#problems">Problems</a></li><li><a href="#skills">Skills</a></li><li><a href="notes/">Notes</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
 <h1>Aamar Shahzad</h1>
@@ -326,6 +326,20 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <div class="links"><a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a><a data-u="linkedin.com/in/aamarshahzad" href="https://linkedin.com/in/aamarshahzad">LinkedIn</a><a data-u="github.com/aamar-shahzad" href="https://github.com/aamar-shahzad">GitHub</a></div>
 <a class="cv" href="Aamar-Shahzad-Resume.pdf" download>Download résumé (PDF, one page)</a>
 </div></div>
+<section id="problems"><div class="wrap"><h2>Problems I solve</h2><ul class="sk pr">
+<li><h3>Nobody knows yet what the AI should do</h3><p>I work with the people who will use it, write down what they need and build a prototype they can try.</p><ol class="fl"><li>Talk to users</li><li>Write it down</li><li>Prototype</li><li>Feedback</li><li>Production</li></ol></li>
+<li><h3>The demo works, but production does not</h3><p>I test every change on a dataset of test cases, so one fix does not break old answers.</p><ol class="fl"><li>Real question</li><li>Test case</li><li>Baseline and new</li><li>Compare</li><li>Release</li></ol><p class="why"><a href="notes/prompt-tests.html">Test a prompt change like a code change</a> <span>4 min read</span></p></li>
+<li><h3>The model provider goes down</h3><p>The agent retries when it is safe, switches to a second model and keeps the conversation intact.</p><ol class="fl"><li>First model fails</li><li>Retry if safe</li><li>Second model</li><li>Same conversation</li></ol><p class="why"><a href="notes/fails-halfway.html">What to do when the model fails halfway through an answer</a> <span>4 min read</span></p></li>
+<li><h3>The answers have wrong numbers</h3><p>The agent asks the live system, and code does the maths.</p><ol class="fl"><li>Question</li><li>Tool call</li><li>Code does the maths</li><li>Checked answer</li></ol><p class="why"><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a> <span>4 min read</span></p></li>
+<li><h3>The agent guesses what you meant</h3><p>It stops, shows a short form with choices and carries on with the answer.</p><ol class="fl"><li>Unclear request</li><li>Short form</li><li>Saved state</li><li>Answer</li><li>Continue</li></ol><p class="why"><a href="notes/ask-question.html">Let the agent ask before it guesses</a> <span>9 min read</span></p></li>
+<li><h3>Nobody can say what the agent did</h3><p>Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.</p><ol class="fl"><li>Run</li><li>Record</li><li>Replay</li><li>Find the step</li><li>Fix</li></ol><p class="why"><a href="notes/build-evals.html">Build LLM evaluations you can trust</a> <span>6 min read</span></p></li>
+<li><h3>The AI cannot use the systems you already have</h3><p>I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.</p><ol class="fl"><li>Existing function</li><li>Thin wrapper</li><li>Agent tool</li><li>Live answer</li></ol><p class="why"><a href="notes/lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a> <span>5 min read</span></p></li>
+<li><h3>The agent must serve many users</h3><p>I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.</p><ol class="fl"><li>App</li><li>Sign-in check</li><li>Own session</li><li>Streamed answer</li></ol><p class="why"><a href="notes/agents-on-aws.html">Running an AI agent on AWS with live data</a> <span>5 min read</span></p></li>
+<li><h3>The model bill is too high</h3><p>I keep large data out of the model, cache what repeats and send easy work to cheaper models.</p><ol class="fl"><li>Large result</li><li>Saved to a file</li><li>One line in context</li><li>Smaller bill</li></ol><p class="why"><a href="notes/smart-context.html">Smart context beats large context</a> <span>5 min read</span></p><p class="why"><a href="notes/langgraph-state.html">Keep your LangGraph state small</a> <span>4 min read</span></p></li>
+<li><h3>The agent could show private data</h3><p>Code checks permission with the signed-in user. The model never decides who is asking.</p><ol class="fl"><li>Signed-in user</li><li>Permission check</li><li>Only their data</li><li>Answer</li></ol><p class="why"><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a> <span>4 min read</span></p></li>
+<li><h3>The agent gets stuck on long tasks</h3><p>Clear errors, a retry that learns something new, and a rule for when to stop.</p><ol class="fl"><li>Try</li><li>Read the error</li><li>Change the plan</li><li>Try again or ask</li></ol><p class="why"><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a> <span>4 min read</span></p></li>
+<li><h3>The same job runs twice</h3><p>A worker claims each job before it starts, so nobody pays or gets an email twice.</p><ol class="fl"><li>Message</li><li>Claim</li><li>Do the work</li><li>Mark as done</li></ol><p class="why"><a href="notes/same-message-twice.html">The same message will arrive twice</a> <span>4 min read</span></p></li>
+</ul><p class="why all"><a href="notes/">All 12 notes by topic</a></p></div></section>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
 <li><h3>AI agents</h3><ul class="more"><li>Agentic AI</li><li>Multi-agent orchestration</li><li>Planning and task handover</li><li>Long-running agents</li><li>Agent memory</li></ul></li>
 <li><h3>AI agents on AWS</h3><ul class="more"><li>Bedrock</li><li>AgentCore</li><li>Lambda</li><li>Agent authentication</li></ul></li>
@@ -354,20 +368,6 @@ footer{padding:8pt 0 0;border-top:1px solid #101214}footer .links{margin:0}foote
 <li><span class="g">Web</span><ul class="more"><li>React</li><li>Next.js</li><li>Vue.js</li><li>Vite</li><li>Material UI</li><li>React Query</li></ul></li>
 <li><span class="g">Testing</span><ul class="more"><li>pytest</li><li>Jest</li><li>Cypress</li><li>Testing Library</li></ul></li>
 <li><span class="g">Sign-in</span><ul class="more"><li>OAuth 2.0</li><li>OpenID Connect</li><li>JWT</li><li>Auth0</li></ul></li>
-</ul></div></section>
-<section id="problems"><div class="wrap"><h2>Problems I solve</h2><ul class="sk pr">
-<li><h3>Nobody knows yet what the AI should do</h3><p>I work with the people who will use it, write down what they need and build a prototype they can try.</p><ol class="fl"><li>Talk to users</li><li>Write it down</li><li>Prototype</li><li>Feedback</li><li>Production</li></ol></li>
-<li><h3>The demo works, but production does not</h3><p>I test every change on saved cases, so one fix does not break old answers.</p><ol class="fl"><li>Real question</li><li>Saved case</li><li>Old and new prompt</li><li>Compare</li><li>Release</li></ol><p class="why"><a href="notes/prompt-tests.html">Test a prompt change like a code change</a></p></li>
-<li><h3>The model provider goes down</h3><p>The agent retries when it is safe, switches to a second model and keeps the conversation intact.</p><ol class="fl"><li>First model fails</li><li>Retry if safe</li><li>Second model</li><li>Same conversation</li></ol><p class="why"><a href="notes/fails-halfway.html">What to do when the model fails halfway through an answer</a></p></li>
-<li><h3>The answers have wrong numbers</h3><p>The agent asks the live system, and code does the maths.</p><ol class="fl"><li>Question</li><li>Tool call</li><li>Code does the maths</li><li>Checked answer</li></ol><p class="why"><a href="notes/heavy-lifting.html">Stop letting the model do the heavy lifting</a></p></li>
-<li><h3>The agent guesses what you meant</h3><p>It stops, shows a short form with choices and carries on with the answer.</p><ol class="fl"><li>Unclear request</li><li>Short form</li><li>Saved state</li><li>Answer</li><li>Continue</li></ol><p class="why"><a href="notes/ask-question.html">Let the agent ask before it guesses</a></p></li>
-<li><h3>Nobody can say what the agent did</h3><p>Each run leaves a record of what the model saw, which tools it called, the cost and the time. The team can replay it.</p><ol class="fl"><li>Run</li><li>Record</li><li>Replay</li><li>Find the step</li><li>Fix</li></ol><p class="why"><a href="notes/build-evals.html">Build LLM evaluations you can trust</a></p></li>
-<li><h3>The AI cannot use the systems you already have</h3><p>I turn existing APIs and libraries into tools the agent can call, with the same rules and the same sign-in. No rebuild and no second copy of the data.</p><ol class="fl"><li>Existing function</li><li>Thin wrapper</li><li>Agent tool</li><li>Live answer</li></ol><p class="why"><a href="notes/lambdas-as-tools.html">Your existing Lambdas can be the agent&#x27;s tools</a></p></li>
-<li><h3>The agent must serve many users</h3><p>I run agents on AWS. Each user gets a separate session, and the answer appears while it is written.</p><ol class="fl"><li>App</li><li>Sign-in check</li><li>Own session</li><li>Streamed answer</li></ol><p class="why"><a href="notes/agents-on-aws.html">Running an AI agent on AWS with live data</a></p></li>
-<li><h3>The model bill is too high</h3><p>I keep large data out of the model, cache what repeats and send easy work to cheaper models.</p><ol class="fl"><li>Large result</li><li>Saved to a file</li><li>One line in context</li><li>Smaller bill</li></ol><p class="why"><a href="notes/smart-context.html">Smart context beats large context</a></p></li>
-<li><h3>The agent could show private data</h3><p>Code checks permission with the signed-in user. The model never decides who is asking.</p><ol class="fl"><li>Signed-in user</li><li>Permission check</li><li>Only their data</li><li>Answer</li></ol><p class="why"><a href="notes/tools-not-retrieval.html">Tools instead of retrieval for live data</a></p></li>
-<li><h3>The agent gets stuck on long tasks</h3><p>Clear errors, a retry that learns something new, and a rule for when to stop.</p><ol class="fl"><li>Try</li><li>Read the error</li><li>Change the plan</li><li>Try again or ask</li></ol><p class="why"><a href="notes/runtime-loss.html">Agent design is loss minimization at runtime</a></p></li>
-<li><h3>The same job runs twice</h3><p>A worker claims each job before it starts, so nobody pays or gets an email twice.</p><ol class="fl"><li>Message</li><li>Claim</li><li>Do the work</li><li>Mark as done</li></ol><p class="why"><a href="notes/same-message-twice.html">The same message will arrive twice</a></p></li>
 </ul></div></section>
 <section id="experience"><div class="wrap"><h2>Experience</h2><ul class="job">
 <li><div><h3>Senior Software Developer</h3><p>Edge Signal, Ottawa</p><p class="y">Mar 2025 to now</p></div><ul class="did"><li>Built the company&#x27;s first AI agents on AWS Lambda, then moved them to Bedrock AgentCore, with live data through tools</li><li>Keep AI features working when a model provider fails, with retries, a second provider and circuit breakers</li><li>Built evaluation tools and a replayable record of each AI run, which the team uses to improve results</li><li>Cut model cost by about 40% with prompt caching and by picking the model for each task</li><li>Add human approval, access control and security scans to AI systems</li></ul></li>

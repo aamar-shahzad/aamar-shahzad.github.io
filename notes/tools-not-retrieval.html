@@ -15,28 +15,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css">
+<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tools instead of retrieval for live data", "description": "Vector search finds what is similar. For live data, call the system that knows.", "url": "https://aamar-shahzad.github.io/notes/tools-not-retrieval.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="me" href="../">Aamar Shahzad</a><nav aria-label="Main"><ul><li><a href="../index.html#problems">Problems</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="./" aria-current="true">Notes</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav></div></header>
+<main id="main">
 <article>
-<a href="../index.html">Aamar Shahzad</a>
 <h1>Tools instead of retrieval for live data</h1>
-<p class="meta">First posted on LinkedIn in 2026. Expanded in December 2026.</p>
+<p class="meta">4 min read</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#call-the-live-system">Call the live system</a></li><li><a href="#which-one-to-use">Which one to use</a></li><li><a href="#from-question-to-answer">From question to answer</a></li><li><a href="#never-let-the-model-say-who-the-user-is">Never let the model say who the user is</a></li><li><a href="#what-makes-a-tool-easy-to-use">What makes a tool easy to use</a></li><li><a href="#what-it-costs-you">What it costs you</a></li></ul></details>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 
 <p>The standard way to ground an agent is to split the data into chunks, embed them, store them in a vector database and run a similarity search. For documents this works. For data that lives in production databases and APIs, it is the wrong tool.</p>
 <p>Vector search finds what is similar, not what is correct. "Refunds for store 12 in March" and "refunds for store 21 in May" look almost the same to it. For the person asking, one is right and one is wrong.</p>
-<h2>Call the live system</h2>
+<h2 id="call-the-live-system">Call the live system</h2>
 <p>I call the alternative tool-augmented generation, or just-in-time data fetching. The agent maps the question to one API endpoint, and the API returns exact, current data.</p>
 <figure class="dg wide"><div class="zones z3" role="group" aria-label="Retrieval works before the question: split, embed, store, then search. A tool works after the question: choose, call, answer."><div class="zone"><p class="zt">Before anyone asks</p><ul><li class=""><strong>Split and embed</strong><span>all documents or rows</span></li><li class="bad"><strong>Vector database</strong><span>a second copy of the data</span></li><li class="bad"><strong>Keep it up to date</strong><span>after every change</span></li></ul></div><div class="zone"><span class="zl">later</span><p class="zt">Question arrives</p><ul><li class=""><b class="n">1</b><strong>Find similar text</strong><span>good for documents</span></li><li class="key"><b class="n">2</b><strong>Or choose a tool</strong><span>good for live data</span></li></ul></div><div class="zone"><span class="zl">tool call</span><p class="zt">Live system</p><ul><li class="key"><b class="n">3</b><strong>Permission check</strong><span>for the signed-in user</span></li><li class=""><b class="n">4</b><strong>Query</strong><span>store 12, March</span></li><li class="key"><b class="n">5</b><strong>Exact answer</strong><span>total and row count</span></li></ul></div></div><figcaption>The first column is the cost of retrieval. With a tool, that column is empty.</figcaption></figure>
 <p>There is also a cost that is easy to miss. With a vector database you pay to embed the data before anyone has asked a question, and you pay again each time it changes. A tool costs nothing until someone asks.</p>
 <p>Ask how many are in stock at different times of the day:</p>
 <figure class="wide play" id="lab-stale" hidden></figure>
-<h2>Which one to use</h2>
+<h2 id="which-one-to-use">Which one to use</h2>
 <div class="tw"><table><thead><tr><th>Question</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>What does our refund policy say?</td><td>Retrieval</td><td>The answer is a passage of text</td></tr><tr><td>How much did store 12 refund in March?</td><td>Tool</td><td>The answer is a number that changes</td></tr><tr><td>Which contracts mention late fees?</td><td>Retrieval, then a tool</td><td>Find by meaning, then list exactly</td></tr><tr><td>Is this item in stock?</td><td>Tool</td><td>A copy from last night is wrong today</td></tr></tbody></table></div>
 <p>The same choice as a set of questions:</p>
 <figure class="dg"><svg viewBox="0 0 340 332" role="img" aria-label="If the answer is in a text, use retrieval. If it does not change often, a saved copy is fine. If there is no tool, say so and add one. Otherwise call the tool." style="max-width:459px"><rect x="8" y="8" width="196" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Is the answer in a text?</text><text class="s" x="20" y="48" >policy, contract, manual</text><line x1="204" y1="34" x2="236" y2="34"/><polygon points="235,29 235,39 243,34"/><text class="e" x="209" y="26" >yes</text><text class="s" x="247" y="31" >Use</text><text class="s" x="247" y="47" >retrieval</text><line x1="106.0" y1="60" x2="106.0" y2="87"/><polygon points="101.0,86 111.0,86 106.0,94"/><text class="e" x="118.0" y="80" >no</text><rect x="8" y="96" width="196" height="52" rx="4" class=""/><text class="t" x="20" y="118" >Does it change often?</text><text class="s" x="20" y="136" >stock, orders, prices</text><line x1="204" y1="122" x2="236" y2="122"/><polygon points="235,117 235,127 243,122"/><text class="e" x="209" y="114" >no</text><text class="s" x="247" y="119" >A copy</text><text class="s" x="247" y="135" >is fine</text><line x1="106.0" y1="148" x2="106.0" y2="175"/><polygon points="101.0,174 111.0,174 106.0,182"/><text class="e" x="118.0" y="168" >yes</text><rect x="8" y="184" width="196" height="52" rx="4" class="key"/><text class="t" x="20" y="206" >Is there a tool for it?</text><text class="s" x="20" y="224" >one that returns exactly this</text><line x1="204" y1="210" x2="236" y2="210"/><polygon points="235,205 235,215 243,210"/><text class="e" x="209" y="202" >no</text><text class="s" x="247" y="207" >Say so,</text><text class="s" x="247" y="223" >add a tool</text><line x1="106.0" y1="236" x2="106.0" y2="263"/><polygon points="101.0,262 111.0,262 106.0,270"/><text class="e" x="118.0" y="256" >yes</text><rect x="8" y="272" width="196" height="52" rx="4" class=""/><text class="t" x="20" y="294" >Call the tool</text><text class="s" x="20" y="312" >then answer from the result</text></svg><figcaption>Retrieval is one of four possible answers here, not the starting point.</figcaption></figure>
-<h2>From question to answer</h2>
+<h2 id="from-question-to-answer">From question to answer</h2>
 <p>One question, with everything that passes between the parts:</p>
 <pre><code>user:   How much did store 12 refund in March?
 
@@ -48,7 +53,7 @@ tool:   {&quot;store&quot;: 12, &quot;month&quot;: &quot;2026-03&quot;, &quot;re
 
 model:  Store 12 refunded 564.79 in March, across 5 refunds.</code></pre>
 <p>The user never said 2026. The model has to get the year from the current date, so the date must be in its context. When the period is unclear, let the answer name it, as this one does with March.</p>
-<h2>Never let the model say who the user is</h2>
+<h2 id="never-let-the-model-say-who-the-user-is">Never let the model say who the user is</h2>
 <figure class="dg"><svg viewBox="0 0 340 332" role="img" aria-label="The model picks the tool and its inputs. Code checks the permission with the user from the session. Only then is the live API called." style="max-width:459px"><rect x="8" y="8" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="30" >Question</text><text class="s" x="20" y="48" >refunds for store 15 in March?</text><line x1="166.0" y1="60" x2="166.0" y2="87"/><polygon points="161.0,86 171.0,86 166.0,94"/><text class="e" x="178.0" y="80" ></text><rect x="8" y="96" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="118" >Model</text><text class="s" x="20" y="136" >picks the tool, the store and the month</text><line x1="166.0" y1="148" x2="166.0" y2="175"/><polygon points="161.0,174 171.0,174 166.0,182"/><text class="e" x="178.0" y="168" >store 15, 2026-03</text><rect x="8" y="184" width="316" height="52" rx="4" class="key"/><text class="t" x="20" y="206" >Permission check</text><text class="s" x="20" y="224" >user comes from the session, not the model</text><line x1="166.0" y1="236" x2="166.0" y2="263"/><polygon points="161.0,262 171.0,262 166.0,270"/><text class="e" x="178.0" y="256" >allowed</text><rect x="8" y="272" width="316" height="52" rx="4" class=""/><text class="t" x="20" y="294" >Live API</text><text class="s" x="20" y="312" >returns one exact row</text></svg><figcaption>The model fills in the store and the month. It never fills in the user.</figcaption></figure>
 <p>If the user is one of the tool's inputs, a clever message can make the model fill in someone else. So the tool takes the user from the signed-in session, where the model cannot reach it.</p>
 <pre><code>def refund_total(session, store, month):   # the model sees only store and month
@@ -56,7 +61,7 @@ model:  Store 12 refunded 564.79 in March, across 5 refunds.</code></pre>
         raise NotAllowed(f&quot;no access to store {store}&quot;)
     return api.refunds(store=store, month=month)</code></pre>
 <p>A version you can run is in <a href="example.py">example.py</a>.</p>
-<h2>What makes a tool easy to use</h2>
+<h2 id="what-makes-a-tool-easy-to-use">What makes a tool easy to use</h2>
 <ul><li><strong>One clear job.</strong> Two tools that sound alike get mixed up. Merge them or rename them.</li><li><strong>Few inputs, with formats.</strong> Say "month, such as 2026-03", not "date".</li><li><strong>Small results.</strong> Return the total and the row count, not every row.</li><li><strong>Errors the model can act on.</strong> "Month must look like 2026-03" gets fixed on the next try. "Bad request" does not.</li></ul>
 <p>The description is what the model reads when it chooses. Compare these two:</p>
 <pre><code># the model has to guess
@@ -68,11 +73,11 @@ def refund_total(store, month):
     store: number, such as 12.  month: such as 2026-03.
     For a list of single refunds, use list_refunds.&quot;&quot;&quot;</code></pre>
 <p>Test the choice as well as the tool. Write twenty real questions, note the right tool for each one, and count how often the model picks it. When it picks wrong, change the description before you change the model.</p>
-<h2>What it costs you</h2>
+<h2 id="what-it-costs-you">What it costs you</h2>
 <p>The live system now gets the load, so slow endpoints make slow answers. Set a timeout and a rate limit. And if no tool fits a question, the agent must say so instead of picking the nearest one.</p>
-<script src="play.js"></script>
+<script src="play.js?v=67af834a"></script>
 
-<p>Next: <a href="smart-context.html">Smart context beats large context</a></p>
+<nav class="more" aria-label="More notes"><a class="previous" href="lambdas-as-tools.html"><span>Previous</span>Your existing Lambdas can be the agent&#x27;s tools</a><a class="next" href="build-evals.html"><span>Next</span>Build LLM evaluations you can trust</a><a class="every" href="./">All notes</a></nav>
 
 <footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
 </article>

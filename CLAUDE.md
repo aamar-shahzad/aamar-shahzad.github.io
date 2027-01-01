@@ -5,7 +5,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 ## Files
 
 - `profile.json`: every fact on the site: skills, tools, problems, jobs, education, certificates and résumé text. Change facts here and nowhere else.
-- `tools/build.py`: builds `index.html`, `llms.txt`, `sitemap.xml` and the résumé from `profile.json`. `tools/page.css` holds the page styles.
+- `tools/build.py`: builds `index.html`, `notes/index.html`, `llms.txt`, `sitemap.xml`, `feed.xml` and the résumé from `profile.json`. `tools/page.css` holds the page styles.
 - `.claude/skills/edit-site/`: the steps and checks for changing the site, for Claude Code.
 - `index.html`: the profile page. Built, so do not edit it by hand.
 - `notes/*.html` and `notes/note.css`: notes linked from the Problems section. `notes/example.py` produces the measured numbers in them, on made-up data.
@@ -37,7 +37,10 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 
 - Preview: run `python3 -m http.server` in the repo and open `http://localhost:8000`.
 - Change a fact: edit `profile.json`, run `python3 tools/build.py`, look at the page, then commit. The build checks for repeated skills, broken note links and a résumé longer than one page.
-- Add a note: copy a file in `notes/`, add its name to `posts` in `profile.json`, link it from a problem, and run the build.
+- Add a note: copy a file in `notes/`, add its name to a topic in `topics` in `profile.json`, link it from a problem, and run the build.
+- Every page has the same menu. Each note also has a contents list and links to the previous and the next note, in the order of `topics`.
+- Run the build after any change to `note.css` or `play.js`. It puts a new version in their links, so browsers do not mix old and new files.
+- Notes carry no dates: none under the title, in the page data, in the feed or in the site map.
 
 ## Publishing
 

@@ -40,7 +40,7 @@
 ## Problems I solve
 
 - Nobody knows yet what the AI should do: I work with the people who will use it, write down what they need and build a prototype they can try.
-- The demo works, but production does not: I test every change on saved cases, so one fix does not break old answers.
+- The demo works, but production does not: I test every change on a dataset of test cases, so one fix does not break old answers.
 - The model provider goes down: The agent retries when it is safe, switches to a second model and keeps the conversation intact.
 - The answers have wrong numbers: The agent asks the live system, and code does the maths.
 - The agent guesses what you meant: It stops, shows a short form with choices and carries on with the answer.
@@ -82,13 +82,14 @@
 ## Notes
 
 - [Let the agent ask before it guesses](https://aamar-shahzad.github.io/notes/ask-question.html)
-- [Build LLM evaluations you can trust](https://aamar-shahzad.github.io/notes/build-evals.html)
-- [Your existing Lambdas can be the agent's tools](https://aamar-shahzad.github.io/notes/lambdas-as-tools.html)
-- [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
-- [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)
-- [The same message will arrive twice](https://aamar-shahzad.github.io/notes/same-message-twice.html)
-- [Running an AI agent on AWS with live data](https://aamar-shahzad.github.io/notes/agents-on-aws.html)
-- [Stop letting the model do the heavy lifting](https://aamar-shahzad.github.io/notes/heavy-lifting.html)
-- [Tools instead of retrieval for live data](https://aamar-shahzad.github.io/notes/tools-not-retrieval.html)
-- [Smart context beats large context](https://aamar-shahzad.github.io/notes/smart-context.html)
 - [Agent design is loss minimization at runtime](https://aamar-shahzad.github.io/notes/runtime-loss.html)
+- [What to do when the model fails halfway through an answer](https://aamar-shahzad.github.io/notes/fails-halfway.html)
+- [Keep your LangGraph state small](https://aamar-shahzad.github.io/notes/langgraph-state.html)
+- [Smart context beats large context](https://aamar-shahzad.github.io/notes/smart-context.html)
+- [Stop letting the model do the heavy lifting](https://aamar-shahzad.github.io/notes/heavy-lifting.html)
+- [Your existing Lambdas can be the agent's tools](https://aamar-shahzad.github.io/notes/lambdas-as-tools.html)
+- [Tools instead of retrieval for live data](https://aamar-shahzad.github.io/notes/tools-not-retrieval.html)
+- [Build LLM evaluations you can trust](https://aamar-shahzad.github.io/notes/build-evals.html)
+- [Test a prompt change like a code change](https://aamar-shahzad.github.io/notes/prompt-tests.html)
+- [Running an AI agent on AWS with live data](https://aamar-shahzad.github.io/notes/agents-on-aws.html)
+- [The same message will arrive twice](https://aamar-shahzad.github.io/notes/same-message-twice.html)

@@ -2,16 +2,16 @@
 
     python3 tools/build.py
 
-Writes index.html, llms.txt, sitemap.xml and Aamar-Shahzad-Resume.pdf.
+Writes index.html, notes/index.html, llms.txt, sitemap.xml, feed.xml and Aamar-Shahzad-Resume.pdf.
 The PDF needs tectonic (brew install tectonic). Without it, only the pages are built.
 """
-import datetime, html, json, pathlib, re, shutil, subprocess, sys, tempfile
+import hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 p = json.loads((ROOT / "profile.json").read_text())
+p["posts"] = [s for slugs in p["topics"].values() for s in slugs]
 e = html.escape
 url = f"https://{p['site']}/"
-today = datetime.date.today().isoformat()
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -26,15 +26,17 @@ for group in p["skills"] + p["tools"]:
         if item.lower() in seen:
             stop(f'"{item}" is in both "{seen[item.lower()]}" and "{group["name"]}". Keep one.')
         seen[item.lower()] = group["name"]
-titles = {}
+titles, minutes = {}, {}
 for slug in p["posts"]:
     file = ROOT / "notes" / f"{slug}.html"
     if not file.exists():
         stop(f"the post notes/{slug}.html does not exist.")
+    minutes[slug] = re.search(r"\d+ min read", file.read_text()).group(0)
     titles[slug] = html.unescape(re.sub("<[^>]+>", "", re.search(r"(?s)<h1>(.*?)</h1>", file.read_text()).group(1)))
 for x in p["problems"]:
-    if x["post"] and x["post"] not in titles:
-        stop(f'the problem "{x["problem"]}" links to the unknown post "{x["post"]}".')
+    for post in (x["post"], x.get("also")):
+        if post and post not in titles:
+            stop(f'the problem "{x["problem"]}" links to the unknown post "{post}".')
 for job in p["experience"]:
     if len(job["lines"]) > 5:
         stop(f'{job["company"]} has more than five lines.')
@@ -44,15 +46,25 @@ for part, groups in (("skill_rows", "skills"), ("tool_rows", "tools")):
     if missing:
         stop(f'cv.{part} does not match {groups}: {", ".join(sorted(missing))}')
 
+
+
+def bar(up, here, notes=False):
+    """The menu. The posts carry the same one."""
+    links = [("Problems", here + "problems"), ("Skills", here + "skills"), ("Notes", up + "notes/"), ("Experience", here + "experience"), ("Contact", here + "contact")]
+    return (f'<header class="bar"><div class="wrap"><a class="me" href="{up or "#main"}">{e(p["name"])}</a><nav aria-label="Main"><ul>'
+            + "".join(f'<li><a href="{to}"{' aria-current="page"' if notes and name == "Notes" else ""}>{name}</a></li>' for name, to in links) + "</ul></nav></div></header>")
+
+
+NOTES_LINE = "What I have learned about building AI agents. Most notes have a diagram you can change."
 # Page -------------------------------------------------------------------
 items = lambda g: "".join(f"<li>{e(x)}</li>" for x in g["items"])
 rows = lambda xs: "\n".join(xs)
 skills = rows(f'<li><h3>{e(g["name"])}</h3><ul class="more">{items(g)}</ul></li>' for g in p["skills"])
 tools = rows(f'<li><span class="g">{e(g["name"])}</span><ul class="more">{items(g)}</ul></li>' for g in p["tools"])
-link = lambda s: f'<p class="why"><a href="notes/{s}.html">{e(titles[s])}</a></p>' if s else ""
+link = lambda s: f'<p class="why"><a href="notes/{s}.html">{e(titles[s])}</a> <span>{minutes[s]}</span></p>' if s else ""
 problems = rows(
     f'<li><h3>{e(x["problem"])}</h3><p>{e(x["solution"])}</p><ol class="fl">'
-    + "".join(f"<li>{e(s)}</li>" for s in x["steps"]) + f'</ol>{link(x["post"])}</li>' for x in p["problems"])
+    + "".join(f"<li>{e(s)}</li>" for s in x["steps"]) + f'</ol>{link(x["post"])}{link(x.get("also"))}</li>' for x in p["problems"])
 jobs = rows(
     f'<li><div><h3>{e(j["title"])}</h3><p>{e(j["company"])}, {e(j["city"])}</p><p class="y">{e(j["from"])} to {e(j["to"])}</p></div>'
     + (f'<ul class="did">{"".join(f"<li>{e(x)}</li>" for x in j["lines"])}</ul>' if j["lines"] else "") + "</li>" for j in p["experience"])
@@ -70,7 +82,7 @@ now = p["experience"][0]
 start = now["from"].split()
 college = lambda x: {"@type": "CollegeOrUniversity", "name": x["school"]}
 data = {"@context": "https://schema.org", "@graph": [
-    {"@type": "ProfilePage", "@id": url, "url": url, "name": p["page_title"], "inLanguage": "en", "dateModified": today,
+    {"@type": "ProfilePage", "@id": url, "url": url, "name": p["page_title"], "inLanguage": "en",
      "mainEntity": {"@id": url + "#person"}},
     {"@type": "Person", "@id": url + "#person", "name": p["name"], "givenName": p["name"].split()[0], "familyName": p["name"].split()[-1],
      "jobTitle": p["title"], "description": p["description"], "url": url, "email": "mailto:" + p["email"],
@@ -97,7 +109,7 @@ css = (ROOT / "tools" / "page.css").read_text().rstrip("\n")
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap"><nav aria-label="Sections"><ul><li><a href="#skills">Skills</a></li><li><a href="#problems">Problems</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+{bar("", "#")}
 <main id="main">
 <div class="hero"><div class="wrap">
 <h1>{e(p["name"])}</h1>
@@ -107,13 +119,13 @@ css = (ROOT / "tools" / "page.css").read_text().rstrip("\n")
 <div class="links">{contact}</div>
 <a class="cv" href="Aamar-Shahzad-Resume.pdf" download>Download résumé (PDF, one page)</a>
 </div></div>
+<section id="problems"><div class="wrap"><h2>Problems I solve</h2><ul class="sk pr">
+{problems}
+</ul><p class="why all"><a href="notes/">All {len(p["posts"])} notes by topic</a></p></div></section>
 <section id="skills"><div class="wrap"><h2>Skills</h2><ul class="sk">
 {skills}
 </ul><h2 class="s2">Tools</h2><ul class="st">
 {tools}
-</ul></div></section>
-<section id="problems"><div class="wrap"><h2>Problems I solve</h2><ul class="sk pr">
-{problems}
 </ul></div></section>
 <section id="experience"><div class="wrap"><h2>Experience</h2><ul class="job">
 {jobs}
@@ -128,6 +140,36 @@ css = (ROOT / "tools" / "page.css").read_text().rstrip("\n")
 </html>
 ''')
 
+# Notes ------------------------------------------------------------------
+# A new address for each version of the styles and the script, so that no browser mixes old and new.
+NOTES = ROOT / "notes"
+for name in ("note.css", "play.js"):
+    mark = hashlib.sha256((NOTES / name).read_bytes()).hexdigest()[:8]
+    for s in p["posts"]:
+        file = NOTES / f"{s}.html"
+        file.write_text(re.sub(rf'"{re.escape(name)}(\?v=\w+)?"', f'"{name}?v={mark}"', file.read_text()))
+about = lambda s: re.search(r'<meta name="description" content="([^"]*)"', (NOTES / f"{s}.html").read_text()).group(1)
+first = (NOTES / f'{p["posts"][0]}.html').read_text()
+top = re.sub(r'(?s)<script type="application/ld\+json">.*?</script>\n', "", first[:first.index("<body>")])
+for old_text, new_text in ((e(titles[p["posts"][0]]), f'Notes by {e(p["name"])}'), (about(p["posts"][0]), NOTES_LINE), (f'notes/{p["posts"][0]}.html', "notes/")):
+    top = top.replace(old_text, new_text)
+lists = "\n".join(f'<section><h2>{e(topic)}</h2><ul class="all">' + "".join(
+    f'<li><a href="{s}.html">{e(titles[s])}</a><p>{about(s)}</p><span class="meta">{minutes[s]}</span></li>' for s in slugs) + "</ul></section>"
+    for topic, slugs in p["topics"].items())
+(NOTES / "index.html").write_text(f'''{top.replace('content="article"', 'content="website"')}<body>
+<a class="skip" href="#main">Skip to content</a>
+{bar("../", "../index.html#", True)}
+<main id="main">
+<article class="list">
+<h1>Notes</h1>
+<p>{NOTES_LINE}</p>
+{lists}
+</article>
+</main>
+</body>
+</html>
+''')
+
 # Plain text and site map ------------------------------------------------
 text = [f'# {p["name"]}\n\n> {p["description"]}\n', f'- Role: {p["title"]}, {p["city"]}', f'- In software since {p["since"]}', f'- Email: {p["email"]}',
         f'- [LinkedIn](https://{p["linkedin"]})', f'- [GitHub](https://{p["github"]})', "\n## Skills\n"]
@@ -138,10 +180,19 @@ text += ["\n## Education\n"] + [f'- {x["years"]}: {x["degree"]}, {x["school"]}, 
 text += ["\n## Certificates\n"] + [f'- {x["date"]}: [{x["name"]}]({x["link"]}), {x["issuer"]}' for x in p["certificates"]]
 text += ["\n## Notes\n"] + [f"- [{titles[s]}]({url}notes/{s}.html)" for s in p["posts"]]
 (ROOT / "llms.txt").write_text("\n".join(text) + "\n")
-pages = [url] + [f"{url}notes/{s}.html" for s in p["posts"]]
+pages = [url, url + "notes/"] + [f"{url}notes/{s}.html" for s in p["posts"]]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{x}</loc><lastmod>{today}</lastmod></url>\n" for x in pages) + "</urlset>\n")
-print("Built index.html, llms.txt and sitemap.xml")
+    + "".join(f"  <url><loc>{x}</loc></url>\n" for x in pages) + "</urlset>\n")
+
+
+(ROOT / "feed.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Notes by {e(p["name"])}</title>
+<link>{url}</link>
+<description>{e(p["first_line"])}</description>
+''' + "".join(f'''<item><title>{e(titles[s])}</title><link>{url}notes/{s}.html</link><guid>{url}notes/{s}.html</guid><description>{about(s)}</description></item>
+''' for s in p["posts"]) + "</channel></rss>\n")
+print("Built index.html, llms.txt, sitemap.xml and feed.xml")
 
 # Résumé -----------------------------------------------------------------
 if not shutil.which("tectonic"):

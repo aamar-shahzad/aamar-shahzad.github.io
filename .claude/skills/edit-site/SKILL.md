@@ -20,7 +20,7 @@ Read `CLAUDE.md` first. It lists the files and the fixed rules.
 - No slogans, no "it is not X, it is Y", no em dashes, no words such as "seamless" or "leverage".
 - Say a thing once. Before adding a line, search the site for it.
 - Add only what is true and can be explained. Do not guess a number, a date or a reason.
-- Check product limits on the vendor's own page and name the month.
+- Check product limits on the vendor's own page, link it and tell the reader to check again. Use no dates.
 
 ## Write a note
 
@@ -37,6 +37,7 @@ Pick the form by the content: a sequence diagram for messages between parts, box
 
 - Items of the same kind use the same grid. Jobs, education and certificates share one: name, place and dates on the left, details on the right.
 - Do not leave a narrow column next to an empty one.
+- In a note, the menu, the text and the diagrams share one left edge. The contents list stands on the right on wide screens.
 - Same gap between items of the same kind, and a larger gap between sections.
 - Wide diagrams may be wider than the text. On a phone they stack or become a numbered list.
 

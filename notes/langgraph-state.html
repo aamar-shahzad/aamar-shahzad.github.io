@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep your LangGraph state small</title>
+<meta name="description" content="LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.">
+<link rel="canonical" href="https://aamar-shahzad.github.io/notes/langgraph-state.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keep your LangGraph state small">
+<meta property="og:description" content="LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.">
+<meta property="og:url" content="https://aamar-shahzad.github.io/notes/langgraph-state.html">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="note.css?v=006fdc58">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keep your LangGraph state small", "description": "LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.", "url": "https://aamar-shahzad.github.io/notes/langgraph-state.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="me" href="../">Aamar Shahzad</a><nav aria-label="Main"><ul><li><a href="../index.html#problems">Problems</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="./" aria-current="true">Notes</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav></div></header>
+<main id="main">
+<article>
+<h1>Keep your LangGraph state small</h1>
+<p class="meta">4 min read</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#what-one-large-result-does">What one large result does</a></li><li><a href="#a-reducer-decides-how-a-change-is-joined">A reducer decides how a change is joined</a></li><li><a href="#where-each-thing-belongs">Where each thing belongs</a></li><li><a href="#cutting-messages-two-different-things">Cutting messages: two different things</a></li><li><a href="#three-settings-that-help">Three settings that help</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-you-do-not-need-this">When you do not need this</a></li></ul></details>
+<script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
+
+<p>In LangGraph, every node reads one shared state and returns a change to it. With a checkpointer, LangGraph also saves that state as the graph runs. This is what lets a chat continue tomorrow, or wait for a person to answer.</p>
+<p>It is also easy to fill the state with things that the next step does not need. I measured what that costs.</p>
+<h2 id="what-one-large-result-does">What one large result does</h2>
+<p>The test graph has two nodes: a tool that returns 50 KB of rows, and a short answer. I ran it for up to 40 turns with three ways to keep the result. Change them and compare:</p>
+<figure class="wide play" id="lab-state" hidden></figure>
+<p>After 40 turns, the state that keeps everything holds 2 MB. The storage holds 123 MB. The list is saved again each time it changes, so every early result is stored many times.</p>
+<div class="tw"><table><thead><tr><th>What the state keeps</th><th>State after 40 turns</th><th>Stored, save at each step</th><th>Stored, save at the end of a turn</th></tr></thead><tbody><tr><td>Every full result</td><td>2,004 KB</td><td>123,388 KB</td><td>41,121 KB</td></tr><tr><td>The last six entries</td><td>100 KB</td><td>13,890 KB</td><td>3,986 KB</td></tr><tr><td>A file name and a short summary</td><td>6 KB</td><td>469 KB</td><td>148 KB</td></tr></tbody></table></div>
+<p>Measured with LangGraph 1.3.6 and its in-memory checkpointer. A database stores it in another form, so your sizes will differ.</p>
+<h2 id="a-reducer-decides-how-a-change-is-joined">A reducer decides how a change is joined</h2>
+<p>Each key in the state can have a reducer. It is a small function that takes the old value and the new one, and returns what to keep. Without one, the new value replaces the old.</p>
+<div class="tw"><table><thead><tr><th>Key</th><th>Rule</th><th>Good for</th></tr></thead><tbody><tr><td>No reducer</td><td>The new value replaces the old</td><td>The current question, a status</td></tr><tr><td><code>operator.add</code></td><td>Both lists are joined</td><td>Results from nodes that run side by side</td></tr><tr><td><code>add_messages</code></td><td>Joined, and a message with a known id is replaced</td><td>The conversation</td></tr><tr><td>Your own function</td><td>What you write</td><td>A limit, or no duplicates</td></tr></tbody></table></div>
+<p>Here is a state that cannot grow without limit. I ran it for nine turns, and it kept six notes:</p>
+<pre><code>from typing import Annotated, TypedDict
+from langgraph.graph import StateGraph, START, END
+
+def keep_six(old, new):
+    return (old + new)[-6:]
+
+class State(TypedDict):
+    question: str                          # replaced on every turn
+    notes: Annotated[list[str], keep_six]  # joined, then cut to six
+
+def find_orders(state):
+    rows = query_orders(state[&quot;question&quot;])
+    name = save_file(rows)                 # S3, a database, a disk
+    return {&quot;notes&quot;: [f&quot;{name}: {len(rows)} rows, total {sum(rows)}&quot;]}
+
+graph = StateGraph(State)
+graph.add_node(&quot;find_orders&quot;, find_orders)
+graph.add_edge(START, &quot;find_orders&quot;)
+graph.add_edge(&quot;find_orders&quot;, END)</code></pre>
+<p>If two nodes run side by side and write to the same key without a reducer, LangGraph stops with <code>InvalidUpdateError</code>. That error is useful. It tells you to decide how the two results belong together.</p>
+<h2 id="where-each-thing-belongs">Where each thing belongs</h2>
+<figure class="dg wide"><div class="zones z3" role="group" aria-label="Three places. The state holds the question, the last messages and file names. Outside storage holds full results and uploads. The model call gets a cut list of messages and one summary."><div class="zone"><p class="zt">Outside</p><ul><li class="key"><b class="n">1</b><strong>Full results</strong><span>rows, pages, images</span></li><li class=""><b class="n">2</b><strong>Uploads</strong><span>what the user sent</span></li></ul></div><div class="zone"><span class="zl">name only</span><p class="zt">State</p><ul><li class=""><b class="n">3</b><strong>Question</strong><span>replaced each turn</span></li><li class="key"><b class="n">4</b><strong>Messages</strong><span>the ones still needed</span></li><li class="key"><b class="n">5</b><strong>File names</strong><span>with a short summary</span></li></ul></div><div class="zone"><span class="zl">cut to fit</span><p class="zt">Model call</p><ul><li class=""><b class="n">6</b><strong>Summary</strong><span>of the older part</span></li><li class="key"><b class="n">7</b><strong>Last messages</strong><span>within a token limit</span></li></ul></div></div><figcaption>A node reads the full result from outside when it needs it. The model sees the summary and can ask for more.</figcaption></figure>
+<h2 id="cutting-messages-two-different-things">Cutting messages: two different things</h2>
+<div class="tw"><table><thead><tr><th>After it</th><th>Trim before the call</th><th>Remove from the state</th></tr></thead><tbody><tr><td>LangGraph function</td><td><code>trim_messages</code></td><td><code>RemoveMessage</code></td></tr><tr><td>The model sees less</td><td>Yes</td><td>Yes</td></tr><tr><td>The state gets smaller</td><td>No</td><td>Yes</td></tr><tr><td>Older saves are deleted</td><td>No</td><td>No</td></tr><tr><td>You can still look back</td><td>Yes, all in the state</td><td>Only in older saves</td></tr></tbody></table></div>
+<p>This is easy to mix up. Trimming before the call lowers the model bill, but the state goes on growing. If you remove old messages, write a summary first, and never separate a tool call from its result. Many models refuse a conversation where one of the two is missing.</p>
+<h2 id="three-settings-that-help">Three settings that help</h2>
+<ul><li><strong>Save at the end of a turn.</strong> Pass <code>durability="exit"</code>. In the test it stored about a third. The price: if the process crashes in the middle of a turn, that turn is lost.</li><li><strong>Do not save what is only needed now.</strong> A key marked <code>UntrackedValue</code> is never written to a checkpoint.</li><li><strong>Save only the change.</strong> <code>DeltaChannel</code> does this for lists that only grow. It was still in beta when I wrote this, so its format may change.</li></ul>
+<h2 id="what-goes-wrong">What goes wrong</h2>
+<div class="tw"><table><thead><tr><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Every turn is a little slower</td><td>Look at the size of the state first</td></tr><tr><td>Two nodes write to one key and the graph stops</td><td>Give the key a reducer</td></tr><tr><td>The list doubles</td><td>A node returned the full list, not only the new items</td></tr><tr><td>Private data stays in old saves</td><td>Keep it out of the state, and delete old threads on a schedule</td></tr><tr><td>The agent forgot something important</td><td>Move it from the messages to a key of its own</td></tr></tbody></table></div>
+<h2 id="when-you-do-not-need-this">When you do not need this</h2>
+<p>Short chats with small results are fine as they are. Measure the state once. If it stays under a few kilobytes after a long chat, leave it alone. For more on what to send to the model, see <a href="smart-context.html">smart context</a>.</p>
+<script src="play.js?v=67af834a"></script>
+
+<nav class="more" aria-label="More notes"><a class="previous" href="fails-halfway.html"><span>Previous</span>What to do when the model fails halfway through an answer</a><a class="next" href="smart-context.html"><span>Next</span>Smart context beats large context</a><a class="every" href="./">All notes</a></nav>
+
+<footer>Written by <a href="../index.html">Aamar Shahzad</a>. Questions or corrections: <a href="mailto:s_aamar@yahoo.com">s_aamar@yahoo.com</a>.</footer>
+</article>
+</main>
+<script>
+// diagrams: build each one when it scrolls into view
+document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.dg').forEach(function (el) { seen.observe(el); });
+} else {
+  document.querySelectorAll('.dg').forEach(function (el) { el.classList.add('on'); });
+}
+</script>
+</body>
+</html>

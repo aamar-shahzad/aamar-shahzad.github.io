@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aamar-shahzad.github.io/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/ask-question.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/build-evals.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/lambdas-as-tools.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/fails-halfway.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/prompt-tests.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/same-message-twice.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/agents-on-aws.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/heavy-lifting.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/tools-not-retrieval.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/smart-context.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://aamar-shahzad.github.io/notes/runtime-loss.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aamar-shahzad.github.io/</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/ask-question.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/runtime-loss.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/fails-halfway.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/langgraph-state.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/smart-context.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/heavy-lifting.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/lambdas-as-tools.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/tools-not-retrieval.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/build-evals.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/prompt-tests.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/agents-on-aws.html</loc></url>
+  <url><loc>https://aamar-shahzad.github.io/notes/same-message-twice.html</loc></url>
 </urlset>

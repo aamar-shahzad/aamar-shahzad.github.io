@@ -128,8 +128,8 @@
     },
     {
       "problem": "The demo works, but production does not",
-      "solution": "I test every change on saved cases, so one fix does not break old answers.",
-      "steps": ["Real question", "Saved case", "Old and new prompt", "Compare", "Release"],
+      "solution": "I test every change on a dataset of test cases, so one fix does not break old answers.",
+      "steps": ["Real question", "Test case", "Baseline and new", "Compare", "Release"],
       "post": "prompt-tests"
     },
     {
@@ -172,7 +172,7 @@
       "problem": "The model bill is too high",
       "solution": "I keep large data out of the model, cache what repeats and send easy work to cheaper models.",
       "steps": ["Large result", "Saved to a file", "One line in context", "Smaller bill"],
-      "post": "smart-context"
+      "post": "smart-context", "also": "langgraph-state"
     },
     {
       "problem": "The agent could show private data",
@@ -277,13 +277,18 @@
       "link": "https://academy.langchain.com/certificates/y7xl8vfsxj"
     }
   ],
-  "posts": ["ask-question", "build-evals", "lambdas-as-tools", "fails-halfway", "prompt-tests", "same-message-twice", "agents-on-aws", "heavy-lifting", "tools-not-retrieval", "smart-context", "runtime-loss"],
+  "topics": {
+    "Agents that ask and recover": ["ask-question", "runtime-loss", "fails-halfway"],
+    "State and context": ["langgraph-state", "smart-context", "heavy-lifting"],
+    "Tools and live data": ["lambdas-as-tools", "tools-not-retrieval"],
+    "Testing and running": ["build-evals", "prompt-tests", "agents-on-aws", "same-message-twice"]
+  },
   "cv": {
     "headline": "Senior Software Developer, AI agents and full stack",
     "summary": "I build AI agents and the software around them. I take ideas to a working prototype fast, then take the prototype to production.",
     "problems": [
       "Unclear need: gather requirements, build a prototype people can try, take it to production",
-      "Wrong or changing answers: live data through tools, maths in code, tests on saved cases before each release",
+      "Wrong or changing answers: live data through tools, maths in code, regression tests on a dataset before each release",
       "Existing systems the AI cannot use: APIs and libraries turned into agent tools, with the same access rules"
     ],
     "skill_rows": {
