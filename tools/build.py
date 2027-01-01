@@ -155,10 +155,10 @@ for name in ("note.css", "play.js"):
 about = lambda s: re.search(r'<meta name="description" content="([^"]*)"', (NOTES / f"{s}.html").read_text()).group(1)
 first = (NOTES / f'{p["posts"][0]}.html').read_text()
 top = re.sub(r'(?s)<script type="application/ld\+json">.*?</script>\n', "", first[:first.index("<body>")])
-for old_text, new_text in ((e(titles[p["posts"][0]]), f'Notes by {e(p["name"])}'), (about(p["posts"][0]), NOTES_LINE), (f'notes/{p["posts"][0]}.html', "notes/")):
+for old_text, new_text in ((e(titles[p["posts"][0]]), f'Notes by {e(p["name"])}'), (about(p["posts"][0]), NOTES_LINE), (f'notes/{p["posts"][0]}.html', "notes/"), (f'media/{p["posts"][0]}.png', "media/og.png")):
     top = top.replace(old_text, new_text)
 lists = "\n".join(f'<section><h2>{e(topic)}</h2><ul class="all">' + "".join(
-    f'<li><a href="{s}.html">{e(titles[s])}</a><p>{about(s)}</p><span class="meta">{minutes[s]}</span></li>' for s in slugs) + "</ul></section>"
+    f'<li><img src="../media/{s}.svg" width="1080" height="320" alt="" loading="lazy"><div><a href="{s}.html">{e(titles[s])}</a><p>{about(s)}</p><span class="meta">{minutes[s]}</span></div></li>' for s in slugs) + "</ul></section>"
     for topic, slugs in p["topics"].items())
 (NOTES / "index.html").write_text(f'''{top.replace('content="article"', 'content="website"')}<body>
 <a class="skip" href="#main">Skip to content</a>

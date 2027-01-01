@@ -10,14 +10,14 @@
 <meta property="og:title" content="Keep your LangGraph state small">
 <meta property="og:description" content="LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/langgraph-state.html">
-<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/langgraph-state.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=927012b6">
+<link rel="stylesheet" href="note.css?v=bdc02b08">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keep your LangGraph state small", "description": "LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.", "url": "https://aamar-shahzad.github.io/notes/langgraph-state.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keep your LangGraph state small", "description": "LangGraph saves the state at every step. What you put into it decides how much you store, and how much you send to the model.", "url": "https://aamar-shahzad.github.io/notes/langgraph-state.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/langgraph-state.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
 <article>
 <h1>Keep your LangGraph state small</h1>
 <p class="meta">5 min read</p>
+<img class="cover" src="../media/langgraph-state.svg" width="1080" height="320" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#what-one-large-result-does">What one large result does</a></li><li><a href="#a-reducer-decides-how-a-change-is-joined">A reducer decides how a change is joined</a></li><li><a href="#where-each-thing-belongs">Where each thing belongs</a></li><li><a href="#cutting-messages-two-different-things">Cutting messages: two different things</a></li><li><a href="#three-settings-that-help">Three settings that help</a></li><li><a href="#one-message-remembered-four-times">One message, remembered four times</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#when-you-do-not-need-this">When you do not need this</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>LangGraph can save the state at every step, so large values are stored again and again.</li><li>In my test, a 2 MB state left 123 MB in storage after 40 turns. With file names in place of full results it was 0.5 MB.</li><li>Keep large results outside, and decide for each key how it may grow.</li></ul></div>

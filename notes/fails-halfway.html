@@ -10,14 +10,14 @@
 <meta property="og:title" content="What to do when the model fails halfway through an answer">
 <meta property="og:description" content="When to retry a model call, when to switch models, and when to do neither.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/fails-halfway.html">
-<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/fails-halfway.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=927012b6">
+<link rel="stylesheet" href="note.css?v=bdc02b08">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What to do when the model fails halfway through an answer", "description": "When to retry a model call, when to switch models, and when to do neither.", "url": "https://aamar-shahzad.github.io/notes/fails-halfway.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What to do when the model fails halfway through an answer", "description": "When to retry a model call, when to switch models, and when to do neither.", "url": "https://aamar-shahzad.github.io/notes/fails-halfway.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/fails-halfway.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
 <article>
 <h1>What to do when the model fails halfway through an answer</h1>
 <p class="meta">5 min read</p>
+<img class="cover" src="../media/fails-halfway.svg" width="1080" height="320" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#decide-before-you-retry">Decide before you retry</a></li><li><a href="#roll-the-conversation-back">Roll the conversation back</a></li><li><a href="#one-bad-turn-start-to-finish">One bad turn, start to finish</a></li><li><a href="#which-error-gets-which-answer">Which error gets which answer</a></li><li><a href="#stop-asking-a-provider-that-is-down">Stop asking a provider that is down</a></li><li><a href="#what-ten-minutes-of-trouble-cost">What ten minutes of trouble cost</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>A model can fail after the answer has started. Code that only retries failed requests does not see it.</li><li>Retry only while the user has seen no text, and go back to the saved chat first.</li><li>Skip a model that is down. In my simulation, that cut the usual wait from 9 to 5 seconds.</li></ul></div>

@@ -10,14 +10,14 @@
 <meta property="og:title" content="Smart context beats large context">
 <meta property="og:description" content="Every model call sends the whole conversation again. What you keep in it decides the cost.">
 <meta property="og:url" content="https://aamar-shahzad.github.io/notes/smart-context.html">
-<meta property="og:image" content="https://aamar-shahzad.github.io/media/og.png">
+<meta property="og:image" content="https://aamar-shahzad.github.io/media/smart-context.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=927012b6">
+<link rel="stylesheet" href="note.css?v=bdc02b08">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Smart context beats large context", "description": "Every model call sends the whole conversation again. What you keep in it decides the cost.", "url": "https://aamar-shahzad.github.io/notes/smart-context.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/og.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Smart context beats large context", "description": "Every model call sends the whole conversation again. What you keep in it decides the cost.", "url": "https://aamar-shahzad.github.io/notes/smart-context.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/smart-context.png", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
 <article>
 <h1>Smart context beats large context</h1>
 <p class="meta">6 min read</p>
+<img class="cover" src="../media/smart-context.svg" width="1080" height="320" alt="">
 <details class="toc"><summary>On this page</summary><ul><li><a href="#you-pay-for-the-same-text-on-every-call">You pay for the same text on every call</a></li><li><a href="#manage-context-the-way-an-operating-system-manages-memory">Manage context the way an operating system manages memory</a></li><li><a href="#when-the-conversation-itself-gets-long">When the conversation itself gets long</a></li><li><a href="#put-the-stable-part-first">Put the stable part first</a></li><li><a href="#a-cache-that-costs-more-than-no-cache">A cache that costs more than no cache</a></li><li><a href="#give-each-part-a-budget">Give each part a budget</a></li><li><a href="#split-context-across-agents">Split context across agents</a></li><li><a href="#when-one-agent-is-better">When one agent is better</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>An agent sends the whole conversation with each call, so you pay for old text every time.</li><li>Save large results to a file and keep one line about them.</li><li>Put the parts that never change first, and set the cache marker right after them. In the wrong place, a cache costs more than none.</li></ul></div>
