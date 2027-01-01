@@ -103,6 +103,36 @@ def long_task(steps=20, fail=0.05, transient=0.3, clear_error=True):
     return (1 - still) ** steps
 
 
+def cache_marker(requests=200, stable=6000, changing=800, write=1.25, read=0.1):
+    """Input cost in tokens at full price. Writing to the cache costs 1.25 times as much, reading 0.1 times.
+    The changing part holds the current time, so a cached prefix that includes it is never the same twice."""
+    no_cache = requests * (stable + changing)
+    after_the_time = requests * (stable + changing) * write
+    after_the_stable_part = stable * write + (requests - 1) * stable * read + requests * changing
+    return {"no cache": no_cache, "marker after the time": round(after_the_time), "marker after the stable part": round(after_the_stable_part)}
+
+
+def errors_that_talk():
+    """Six ordinary mistakes in a script that reads gym members. Which error messages repeat a member's data?"""
+    import datetime, json
+    member = {"name": "Mia Berg", "phone": "555-0142", "paid": "12,50", "joined": "31/02/2026"}
+    scripts = {
+        "a number with a comma": lambda: float(member["paid"]),
+        "columns in the wrong order": lambda: int(member["name"]),
+        "a date that does not exist": lambda: datetime.datetime.strptime(member["joined"], "%d/%m/%Y"),
+        "a look-up by name": lambda: {"Tom Vale": 1}[member["name"]],
+        "a phone number as a list position": lambda: [1, 2][int(member["phone"].replace("-", ""))],
+        "a missing column": lambda: member["email"],
+    }
+    seen = {}
+    for what, script in scripts.items():
+        try:
+            script()
+        except Exception as error:
+            seen[what] = (type(error).__name__, str(error), any(v in str(error) for v in member.values()))
+    return seen
+
+
 if __name__ == "__main__":
     print("same message twice, read then work:", same_message_twice(claim=False))
     print("same message twice, claim first:   ", same_message_twice(claim=True))
@@ -115,3 +145,6 @@ if __name__ == "__main__":
     print("20 steps, no retry:            ", round(0.95 ** 20, 3))
     print("20 steps, retry, vague error:  ", round(long_task(clear_error=False), 3))
     print("20 steps, retry, clear error:  ", round(long_task(), 3))
+    print("cache marker:", cache_marker())
+    for what, (kind, text, leaks) in errors_that_talk().items():
+        print("error:", what, "|", kind, "|", text, "| repeats data:", leaks)

@@ -25,8 +25,8 @@
 <main id="main">
 <article>
 <h1>Stop letting the model do the heavy lifting</h1>
-<p class="meta">4 min read</p>
-<details class="toc"><summary>On this page</summary><ul><li><a href="#one-question-two-ways">One question, two ways</a></li><li><a href="#keep-the-data-out-of-the-model">Keep the data out of the model</a></li><li><a href="#one-question-step-by-step">One question, step by step</a></li><li><a href="#what-the-sandbox-must-not-allow">What the sandbox must not allow</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li><li><a href="#four-ways-to-get-a-number">Four ways to get a number</a></li><li><a href="#when-to-let-the-model-read">When to let the model read</a></li></ul></details>
+<p class="meta">5 min read</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#one-question-two-ways">One question, two ways</a></li><li><a href="#keep-the-data-out-of-the-model">Keep the data out of the model</a></li><li><a href="#one-question-step-by-step">One question, step by step</a></li><li><a href="#what-the-sandbox-must-not-allow">What the sandbox must not allow</a></li><li><a href="#error-messages-can-carry-private-data">Error messages can carry private data</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li><li><a href="#four-ways-to-get-a-number">Four ways to get a number</a></li><li><a href="#when-to-let-the-model-read">When to let the model read</a></li></ul></details>
 <script>if (matchMedia('(min-width: 70rem)').matches) document.querySelector('.toc').open = true;</script>
 <div class="short"><p>In short</p><ul><li>Do not send large data to a model. Let it write a short script that reads the data.</li><li>In my test, 40,000 orders did not fit into one million tokens. The script and its result are a few lines.</li><li>Run the script in a sandbox with no network, no keys and a time limit.</li></ul></div>
 
@@ -54,6 +54,11 @@ print(json.dumps({&quot;refunds&quot;: len(hit), &quot;total&quot;: round(sum(hi
 <p>The list of columns in turn 2 is not part of the Python error. The sandbox adds it. That one line saves the model a guess.</p>
 <h2 id="what-the-sandbox-must-not-allow">What the sandbox must not allow</h2>
 <div class="tw"><table><thead><tr><th>Limit</th><th>What it stops</th></tr></thead><tbody><tr><td>No network</td><td>Sending your data somewhere else</td></tr><tr><td>No keys or passwords inside</td><td>A script that prints them</td></tr><tr><td>Read-only copy of the data</td><td>A script that changes or deletes rows</td></tr><tr><td>Time and memory limit</td><td>A loop that never ends</td></tr><tr><td>New sandbox for each user</td><td>One user reading another user&#x27;s files</td></tr></tbody></table></div>
+<h2 id="error-messages-can-carry-private-data">Error messages can carry private data</h2>
+<p>The sandbox keeps the rows away from the model. The error message can bring them back. I ran six ordinary mistakes on a made-up list of gym members, and three of the messages repeated a member's data:</p>
+<div class="tw"><table><thead><tr><th>Mistake in the script</th><th>What Python says</th></tr></thead><tbody><tr><td>Columns in the wrong order</td><td>invalid literal for int() with base 10: &#x27;Mia Berg&#x27;</td></tr><tr><td>A number with a comma</td><td>could not convert string to float: &#x27;12,50&#x27;</td></tr><tr><td>A look-up by name</td><td>KeyError: &#x27;Mia Berg&#x27;</td></tr></tbody></table></div>
+<p>If you log every error, your logs now hold names and payments, often for longer than the data itself. Write only the kind of error and the line number to the log. The model needs more to repair the script, so send it the column names and the expected format, not the value. The six mistakes are in <a href="tests.py">tests.py</a>.</p>
+<p><strong>The price:</strong> a log without values is harder to debug. Keep a made-up file with the same columns, so you can repeat the error without real data.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <ul><li><strong>The script is wrong but runs.</strong> A misspelled status gives a total of 0, and the model reports it with confidence. Return the row count with every total, so that 0 rows looks suspicious.</li><li><strong>The model guesses the columns.</strong> Give it the column names and two sample rows first.</li><li><strong>The same question comes back every day.</strong> Then stop generating the script. Make it a tested tool.</li></ul>
 <h2 id="four-ways-to-get-a-number">Four ways to get a number</h2>
