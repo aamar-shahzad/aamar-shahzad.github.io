@@ -10,7 +10,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 - `index.html`: the profile page. Built, so do not edit it by hand.
 - `notes/*.html` and `notes/note.css`: notes linked from the Problems section. `notes/example.py` and `notes/tests.py` produce the measured numbers in them, on made-up data. Change the code first, then the number.
 - The email is stored in two parts and joined by a small script in the page, so that simple address collectors do not find it. Do not write the full address in a page or a text file. The résumé shows it.
-- `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: the same white A on blue.
+- `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: the same white A on blue, built from blocks with a yellow bar. It is drawn on a grid of 4 units, so it stays sharp at 16 pixels. Run the build after a change, so browsers fetch the new icon.
 - `media/`: `og.png` is the picture shown when a link to the site is shared. Each note has its own cover, a field of many small marks in one deep colour, where the thing that matters is yellow (`#ffc62e`) and shows the main point of the note. It has the same name as the note: `name.jpg` is on the pages, `name-share.jpg` with the title is for shared links.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.

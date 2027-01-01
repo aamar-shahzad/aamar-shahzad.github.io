@@ -148,13 +148,17 @@ css = (ROOT / "tools" / "page.css").read_text().rstrip("\n")
 ''')
 
 # Notes ------------------------------------------------------------------
-# A new address for each version of the styles and the script, so that no browser mixes old and new.
+# A new address for each version of the styles, the script and the icons, so that no browser mixes old and new.
 NOTES = ROOT / "notes"
 for name in ("note.css", "play.js"):
     mark = hashlib.sha256((NOTES / name).read_bytes()).hexdigest()[:8]
     for s in p["posts"]:
         file = NOTES / f"{s}.html"
         file.write_text(re.sub(rf'"{re.escape(name)}(\?v=\w+)?"', f'"{name}?v={mark}"', file.read_text()))
+for name in ("favicon.ico", "favicon.svg", "apple-touch-icon.png"):
+    mark = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:8]
+    for file in [ROOT / "index.html"] + [NOTES / f"{s}.html" for s in p["posts"]]:
+        file.write_text(re.sub(rf'"((?:\.\./)?{re.escape(name)})(\?v=\w+)?"', rf'"\1?v={mark}"', file.read_text()))
 about = lambda s: re.search(r'<meta name="description" content="([^"]*)"', (NOTES / f"{s}.html").read_text()).group(1)
 first = (NOTES / f'{p["posts"][0]}.html').read_text()
 top = re.sub(r'(?s)<script type="application/ld\+json">.*?</script>\n', "", first[:first.index("<body>")])
