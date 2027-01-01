@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=7e2812f0">
+<link rel="stylesheet" href="note.css?v=7560d354">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The same message will arrive twice", "description": "How to stop a queue from doing the same expensive work two times.", "url": "https://aamar-shahzad.github.io/notes/same-message-twice.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/same-message-twice-share.jpg", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -90,7 +90,7 @@ send_email(to, result, idempotency_key=job_id)</code></pre>
 <ul><li><strong>The queue hides a message for less time than the work takes.</strong> The message comes back while the first worker is still busy. For Lambda with SQS, AWS recommends a visibility timeout of at least six times the function timeout.</li><li><strong>One bad message fails the whole batch.</strong> Nine finished messages come back with it. Report the failed ones on their own.</li><li><strong>Nowhere for broken messages to go.</strong> A message that always fails returns until it expires. After a few tries, move it to a dead-letter queue and raise an alarm.</li></ul>
 <h2 id="why-not-exactly-once-or-a-cache">Why not exactly once, or a cache?</h2>
 <ul><li><strong>Why not use a queue that delivers exactly once?</strong> That covers the queue, not your worker. The worker can still crash after the email and before it confirms the message.</li><li><strong>Why not keep the claims in a cache?</strong> A cache can lose them. If a duplicate costs money, keep the claim in the database that holds the job.</li></ul>
-<script src="play.js?v=2e340dd4"></script>
+<script src="play.js?v=93d79b4d"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="agents-on-aws.html"><span>Previous</span>Running an AI agent on AWS with live data</a><a class="next" href="silent-bugs.html"><span>Next</span>Eight agent bugs your error log will not show</a><a class="every" href="./">All notes</a></nav>
 

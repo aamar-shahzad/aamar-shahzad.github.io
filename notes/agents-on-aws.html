@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=7e2812f0">
+<link rel="stylesheet" href="note.css?v=7560d354">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Running an AI agent on AWS with live data", "description": "Where the agent should run, how it knows the user, and how existing APIs become its tools.", "url": "https://aamar-shahzad.github.io/notes/agents-on-aws.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/agents-on-aws-share.jpg", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -77,7 +77,7 @@
 <div class="tw"><table><thead><tr><th>What the user sees</th><th>Look here first</th></tr></thead><tbody><tr><td>Nothing for many seconds</td><td>A cold start, or a slow first tool</td></tr><tr><td>&quot;No access&quot; for someone who should have it</td><td>The name of the claim in the token</td></tr><tr><td>The answer stops in the middle</td><td>A time limit between the app and the agent</td></tr><tr><td>The agent forgot the conversation</td><td>The session ended and nothing was saved outside it</td></tr><tr><td>The answer is right but slow</td><td>Tools that run one after another</td></tr></tbody></table></div>
 <h2 id="rag-sign-in-and-limits">RAG, sign-in and limits</h2>
 <ul><li><strong>Why not RAG?</strong> For documents, use it. For data that changes, a search index is a copy that gets old, and someone has to keep it up to date. <a href="tools-not-retrieval.html">Tools read the source</a>.</li><li><strong>Is the token check at the door enough?</strong> No. It proves who the user is, not what they may see. Each tool still checks that.</li><li><strong>What limits the number of users?</strong> Often the model quota and your own database, before the compute. Set a limit per user, and a timeout on every tool.</li></ul>
-<script src="play.js?v=2e340dd4"></script>
+<script src="play.js?v=93d79b4d"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="prompt-tests.html"><span>Previous</span>Test a prompt change like a code change</a><a class="next" href="same-message-twice.html"><span>Next</span>The same message will arrive twice</a><a class="every" href="./">All notes</a></nav>
 

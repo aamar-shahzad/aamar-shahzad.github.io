@@ -3,7 +3,7 @@
   var S = function (v) { return Math.round(v).toLocaleString('en-US'); };
   var dot = function (x, y, r, c, t) { return '<g class="' + (c || '') + '"><circle class="dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '"/>' + (t ? '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + t + '</text>' : '') + '</g>'; };
   var mid = function (n, u) { return '<circle class="mid" cx="200" cy="200" r="48"/><text class="num" x="200" y="207" text-anchor="middle">' + n + '</text><text class="unit" x="200" y="224" text-anchor="middle">' + u + '</text>'; };
-  var svg = function (w, h, b) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + b + '</svg>'; };
+  var svg = function (w, h, b, left) { return '<svg viewBox="' + (left || 0) + ' 0 ' + (w - (left || 0)) + ' ' + h + '" aria-hidden="true">' + b + '</svg>'; };
   var trail = function (list) { return '<ol class="trail">' + list.map(function (x) { return '<li class="' + (x[2] || '') + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ol>'; };
   var pick = function (key, label, options, value) { return { key: key, label: label, options: options, value: value }; };
   var range = function (key, label, min, max, step, value, unit) { return { key: key, label: label, min: min, max: max, step: step, value: value, unit: unit || '' }; };
@@ -74,14 +74,14 @@
     var base = Math.max(2, n) * 58 + 18;
     b += '<line class="axis" x1="14" y1="' + base + '" x2="386" y2="' + base + '"/>' + [0, 50, 100, 150, 200].map(function (v) { return '<text class="small" x="' + x(v) + '" y="' + (base + 20) + '" text-anchor="' + (v ? v === 200 ? 'end' : 'middle' : 'start') + '">' + v + ' s</text>'; }).join('');
     var paid = s.c ? 1 : n;
-    return [svg(400, base + 30, b), n === 1 ? 'One worker, one paid call, one email. The job ends before the message comes back.' : s.c ? n + ' workers got the message, but only one did the work. One paid call, one email.' : n + ' workers did the same job. ' + paid + ' paid calls and ' + paid + ' emails, and no error in the logs.'];
+    return [svg(400, base + 30, b, 13), n === 1 ? 'One worker, one paid call, one email. The job ends before the message comes back.' : s.c ? n + ' workers got the message, but only one did the work. One paid call, one email.' : n + ' workers did the same job. ' + paid + ' paid calls and ' + paid + ' emails, and no error in the logs.'];
   }, 'Made-up times. The message comes back each time the hiding time ends, until the first worker deletes it.');
 
   // Silent bugs: with the bug and after the fix
   lab('silent', [pick('b', 'The bug', ['Email sent again', 'Job paid twice', 'Answer shown twice', 'Cache raises the bill', 'Storage fills up', 'Memory repeats', 'Private data in the log', 'Test fails for no reason'], 0)], function (s) {
     var d = [['Emails to one person', 4, 1, '', 'The step ran again after each of the three answers.'], ['Jobs paid twice, of 1,000', 650, 0, '', 'Two workers read "waiting" at the same time.'], ['Times the answer appears', 2, 1, '', 'Two agents stream the same text.'], ['Tokens billed for 200 requests', 1700000, 286900, '', 'The cached text contains the time, so it is never the same twice.'], ['Storage after 40 turns', 123, .5, ' MB', 'Every step saves all large results again.'], ['Memories after 10 questions', 23, 10, '', 'The code saves after each model call, not once per question.'], ['Messages with private data, of 6', 3, 0, '', 'The error message repeats the value that broke the script.'], ['False alarms', 77, 4, '%', 'The model does not give the same answer each time.']][s.b];
     var row = function (y, name, v, c) { return '<text x="14" y="' + y + '">' + name + '</text><rect class="bar ' + c + '" x="14" y="' + (y + 12) + '" width="' + Math.max(3, 260 * v / d[1]).toFixed(1) + '" height="44" rx="3"/><text class="big" x="' + (26 + Math.max(3, 260 * v / d[1])).toFixed(1) + '" y="' + (y + 41) + '">' + (v < 1 && v ? v : S(v)) + d[3] + '</text>'; };
-    return [svg(400, 270, '<text class="small" x="14" y="24">' + d[0] + '</text>' + row(64, 'With the bug', d[1], 'miss') + row(166, 'After the fix', d[2], 'hit')), d[4]];
+    return [svg(400, 270, '<text class="small" x="14" y="24">' + d[0] + '</text>' + row(64, 'With the bug', d[1], 'miss') + row(166, 'After the fix', d[2], 'hit'), 13), d[4]];
   }, 'Results from small tests with made-up data. The cache numbers are a calculation and the false alarms are a simulation.');
 
   // First questions: each answer adds a part or removes one
@@ -117,7 +117,7 @@
       });
       b += '<text class="small ' + (on ? '' : 'gone') + '" x="' + (x + 13.5) + '" y="318" text-anchor="middle">' + (i + 1) + '</text>';
     }
-    return [svg(400, 330, b + '<line class="axis" x1="14" y1="301" x2="390" y2="301"/>'), 'In ' + s.n + (s.n === 1 ? ' call' : ' calls') + ' the model reads ' + S(sum) + ' tokens.' + (s.k ? ' With the list in the chat it would read ' + S(sum + s.n * 18998) + '.' : ' The list is ' + S(s.n * 19018) + ' of them.')];
+    return [svg(400, 330, b + '<line class="axis" x1="14" y1="301" x2="390" y2="301"/>', 13), 'In ' + s.n + (s.n === 1 ? ' call' : ' calls') + ' the model reads ' + S(sum) + ' tokens.' + (s.k ? ' With the list in the chat it would read ' + S(sum + s.n * 18998) + '.' : ' The list is ' + S(s.n * 19018) + ' of them.')];
   }, 'One bar per call, with the numbers from above: ' + key('light', 'instructions') + ', ' + key('grey', 'the order list') + ' and ' + key('blue', 'new text') + '.');
 
   // Heavy lifting: the data against the context window, both drawn by area

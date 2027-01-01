@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=7e2812f0">
+<link rel="stylesheet" href="note.css?v=7560d354">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What to do when the model fails halfway through an answer", "description": "When to retry a model call, when to switch models, and when to do neither.", "url": "https://aamar-shahzad.github.io/notes/fails-halfway.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/fails-halfway-share.jpg", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -87,7 +87,7 @@ raise AllModelsFailed()</code></pre>
 <p>One side effect: after the provider recovers, some users still get the second model for up to 30 seconds.</p>
 <h2 id="retries-sent-emails-and-a-test">Retries, sent emails and a test</h2>
 <ul><li><strong>Why not retry five times?</strong> One retry covers a short problem. The second model covers a long one.</li><li><strong>What about actions the agent already took?</strong> A restored conversation does not undo a sent email. Tools that change something need their own protection: <a href="same-message-twice.html">the same message will arrive twice</a>.</li><li><strong>How do you know it works?</strong> Write one log line at the end of each turn: the model that answered, the number of tries and the reason for each failure. Then test it by making the first model fail on purpose.</li></ul>
-<script src="play.js?v=2e340dd4"></script>
+<script src="play.js?v=93d79b4d"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="runtime-loss.html"><span>Previous</span>Why agents fail on long tasks</a><a class="next" href="langgraph-state.html"><span>Next</span>Keep your LangGraph state small</a><a class="every" href="./">All notes</a></nav>
 

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="note.css?v=7e2812f0">
+<link rel="stylesheet" href="note.css?v=7560d354">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Notes by Aamar Shahzad">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build LLM evaluations you can trust", "description": "How to find what to measure, test the judge, choose the number of cases, and build a small platform around it.", "url": "https://aamar-shahzad.github.io/notes/build-evals.html", "inLanguage": "en", "image": "https://aamar-shahzad.github.io/media/build-evals-share.jpg", "author": {"@type": "Person", "@id": "https://aamar-shahzad.github.io/#person", "name": "Aamar Shahzad", "url": "https://aamar-shahzad.github.io/"}}</script>
 </head>
@@ -111,7 +111,7 @@ def compare(old, new):
 <div class="tw"><table><thead><tr><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Everything passes</td><td>The cases are too easy. Add runs that failed</td></tr><tr><td>The score rises, users still complain</td><td>You measure the wrong thing. Read 50 new runs</td></tr><tr><td>The judge changed, so all scores moved</td><td>Fix the judge&#x27;s model and prompt, and test it again after a change</td></tr><tr><td>You wrote the prompt to fit the cases</td><td>Keep some cases aside and look at them only before a release</td></tr><tr><td>The full run is slow and expensive</td><td>Run cases side by side, and reuse answers that did not change</td></tr></tbody></table></div>
 <h2 id="when-you-do-not-need-this">When you do not need this</h2>
 <p>If the output has one right answer and code can check it, normal tests are enough. If ten people use the agent, read all their runs. Build the platform when you change prompts often and can no longer read everything.</p>
-<script src="play.js?v=2e340dd4"></script>
+<script src="play.js?v=93d79b4d"></script>
 
 <nav class="more" aria-label="More notes"><a class="previous" href="tools-not-retrieval.html"><span>Previous</span>Tools instead of retrieval for live data</a><a class="next" href="prompt-tests.html"><span>Next</span>Test a prompt change like a code change</a><a class="every" href="./">All notes</a></nav>
 
