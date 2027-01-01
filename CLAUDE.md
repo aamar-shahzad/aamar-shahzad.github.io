@@ -11,7 +11,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 - `notes/*.html` and `notes/note.css`: notes linked from the Problems section. `notes/example.py` and `notes/tests.py` produce the measured numbers in them, on made-up data. Change the code first, then the number.
 - The email is stored in two parts and joined by a small script in the page, so that simple address collectors do not find it. Do not write the full address in a page or a text file. The résumé shows it.
 - `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: the same white A on blue.
-- `media/`: `og.png` is the picture shown when a link to the site is shared. Each note has its own cover, a small lit scene with plain blocks where the picture shows the main point of the note. It has the same name as the note: `name.jpg` is on the pages, `name-share.jpg` with the title is for shared links.
+- `media/`: `og.png` is the picture shown when a link to the site is shared. Each note has its own cover, a field of many small marks in one deep colour, where the thing that matters is yellow (`#ffc62e`) and shows the main point of the note. It has the same name as the note: `name.jpg` is on the pages, `name-share.jpg` with the title is for shared links.
 - `llms.txt`: the same profile as plain text, for AI agents.
 - `robots.txt` and `sitemap.xml`: for search engines.
 - `profile.html`: a redirect kept for old links.
@@ -19,7 +19,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 ## Rules
 
 - Plain HTML and CSS. No framework, and no JavaScript unless a feature needs it.
-- `index.html` has no script. The résumé is one page and one column, with no tables, icons or rating bars, so any program reads it in the right order. Dates sit at the right edge and skill names start at one fixed column. After a change, check the order with `pdftotext`. No phone number and no company details in it. Only use a number that is true and already public.
+- `index.html` has no script except the one line that joins the email address. The résumé is one page and one column, with no tables, icons or rating bars, so any program reads it in the right order. Dates sit at the right edge and skill names start at one fixed column. After a change, check the order with `pdftotext`. No phone number and no company details in it. Only use a number that is true and already public.
 - Each note has one small script that builds a diagram when it scrolls into view. With scripting off, every diagram shows complete and still.
 - Each note has a diagram the reader can change. They live in `notes/play.js`, one `lab(...)` call each, except the question circle, which is inside `notes/ask-question.html`. A figure that needs the script stays hidden without it, and the text must make sense alone. Say one clear result in a sentence under the diagram.
 - Eight skill groups at most. `notes` links a group to the notes that show it; a group without a fitting note uses `see` to point to another part of the page.
@@ -29,7 +29,7 @@ A static personal site, served by GitHub Pages from the root of `main`. What is 
 - Use colours and fonts only through the tokens in `:root`. No gradients, glows or decorative images.
 - No videos.
 - Large type is for what Aamar can do, in common words, with the details under it. A job title is not a skill, and filler such as "clear communication" stays out. Product names go in the tools list. Add a skill only if it is true.
-- Blue is the only colour: the first screen and links on hover. No slogans; the first screen is the name and one plain sentence.
+- Blue is the only colour of the pages themselves: the first screen and links on hover. Covers and diagrams may use more. No slogans; the first screen is the name and one plain sentence.
 - Keep the page short: skills, problems I solve (each links to a note), experience, education and contact. One line per job, plus at most five short lines on the kind of work. No projects and no case studies.
 - About the current employer, show the job title, company name, city, years and the general kind of work any engineer could describe. Never name or describe its products, features, customers, internal systems or numbers.
 - Each note has at least one diagram of the whole flow, with numbered steps and real contents in the labels. Made-up data says so. A measured number names its source.
